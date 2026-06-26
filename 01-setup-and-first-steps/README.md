@@ -1,51 +1,51 @@
 <!--
 ---
 id: CopilotCLI-01
-title: !translate First Steps
-description: !translate Experience GitHub Copilot CLI through hands-on demos, then learn when to use interactive, plan, and programmatic modes.
+title: !translate はじめの一歩
+description: !translate ハンズオンデモを通して GitHub Copilot CLI を体験し、Interactive、Plan、Programmatic の各モードを使い分けられるようになりましょう。
 audience: Developers / Students / Terminal users
 slug: first-steps
 weight: 2
 ---
 -->
 
-![Chapter 01: First Steps](assets/chapter-header.png)
+![Chapter 01: はじめの一歩](assets/chapter-header.png)
 
-> **Watch AI find bugs instantly, explain confusing code, and generate working scripts. Then learn three different ways to use GitHub Copilot CLI.**
+> **AI が一瞬でバグを見つけ、わかりにくいコードを説明し、動くスクリプトを生成する様子を体験しましょう。そのあとで、GitHub Copilot CLI を使う 3 つの方法を学びます。**
 
-This chapter is where the magic starts! You'll experience firsthand why developers describe GitHub Copilot CLI as having a senior engineer on speed dial. You'll watch AI find security bugs in seconds, get complex code explained in plain English, and generate working scripts instantly. Then you'll master the three interaction modes (Interactive, Plan, and Programmatic) so you know exactly which one to use for any task.
+この章から、いよいよ本格的に使い始めます。GitHub Copilot CLI を「すぐ相談できるシニアエンジニアのようだ」と開発者が表現する理由を、実際に体験できます。AI が数秒でセキュリティ上のバグを見つけたり、複雑なコードをわかりやすく説明したり、動くスクリプトをその場で生成したりする様子を見ていきましょう。そのうえで、3 つの対話モード（Interactive、Plan、Programmatic）を使いこなし、どんな作業でどのモードを選べばよいか判断できるようになります。
 
-> ⚠️ **Prerequisites**: Make sure you've completed **[Chapter 00: Quick Start](../00-quick-start/README.md)** first. You'll need GitHub Copilot CLI installed and authenticated before running the demos below.
+> ⚠️ **前提条件**: 先に **[Chapter 00: Quick Start](../00-quick-start/README.md)** を完了してください。以下のデモを実行するには、GitHub Copilot CLI のインストールと認証が済んでいる必要があります。
 
-## 🎯 Learning Objectives
+## 🎯 学習目標
 
-By the end of this chapter, you'll be able to:
+この章を終えるころには、次のことができるようになります。
 
-- Experience the productivity boost GitHub Copilot CLI provides through hands-on demos
-- Choose the right mode (Interactive, Plan, or Programmatic) for any task
-- Use slash commands to control your sessions
+- ハンズオンデモを通して GitHub Copilot CLI の生産性向上を体感する
+- 作業に応じて適切なモード（Interactive、Plan、Programmatic）を選べるようになる
+- slash command を使ってセッションを操作できるようになる
 
-> ⏱️ **Estimated Time**: ~45 minutes (15 min reading + 30 min hands-on)
-
----
-
-# Your First Copilot CLI Experience
-
-<img src="assets/first-copilot-experience.png" alt="Developer sitting at a desk with code on the monitor and glowing particles representing AI assistance" width="800"/>
-
-Jump right in and see what Copilot CLI can do.
+> ⏱️ **想定時間**: 約 45 分（読む時間 15 分 + ハンズオン 30 分）
 
 ---
 
-## Getting Comfortable: Your First Prompts
+# 最初の Copilot CLI 体験
 
-Before diving into the impressive demos, let's start with some simple prompts you can try right now. **No code repository needed**! Just open a terminal and start Copilot CLI:
+<img src="assets/first-copilot-experience.png" alt="モニターにコードが表示されたデスクで、AI 支援を表す光の粒が浮かんでいる開発者" width="800"/>
+
+まずは試して、Copilot CLI に何ができるのかを見てみましょう。
+
+---
+
+## まずは慣れてみる: 最初のプロンプト
+
+印象的なデモに入る前に、まずは今すぐ試せるシンプルなプロンプトから始めましょう。**コードリポジトリは不要**です。ターミナルを開いて、Copilot CLI を起動してください。
 
 ```bash
 copilot
 ```
 
-Try these beginner-friendly prompts:
+初心者向けのプロンプト例はこちらです。
 
 ```
 > Explain what a dataclass is in Python in simple terms
@@ -57,61 +57,61 @@ Try these beginner-friendly prompts:
 > Give me 5 best practices for writing clean Python code
 ```
 
-Don't use Python? No problem! Just ask questions about your language of choice.
+Python を使っていなくても大丈夫です。自分が使っている言語について、そのまま質問してみてください。
 
-Notice how natural it feels. Just ask questions like you would to a colleague. When you're done exploring, type `/exit` to leave the session.
+とても自然に使えることがわかるはずです。同僚に話しかけるような感覚で質問するだけです。試し終わったら、`/exit` を入力してセッションを終了します。
 
-**The key insight**: GitHub Copilot CLI is conversational. You don't need special syntax to get started. Just ask questions in plain English.
+**ここでのポイント**: GitHub Copilot CLI は会話型です。最初から特別な構文を覚える必要はありません。自然な英語でそのまま質問するだけで始められます。
 
-## See It In Action
+## 実際の動きを見てみよう
 
-Now let's see why developers are calling this "having a senior engineer on speed dial."
+それでは、なぜ開発者がこれを「すぐ相談できるシニアエンジニア」と呼んでいるのかを見ていきましょう。
 
-> 📖 **Reading the Examples**: Lines starting with `>` are prompts you type inside an interactive Copilot CLI session. Lines without a `>` prefix are shell commands you run in your terminal.
+> 📖 **例の読み方**: `>` で始まる行は、Interactive な Copilot CLI セッション内で入力するプロンプトです。`>` のない行は、ターミナルで実行する shell command です。
 
-> 💡 **About Example Outputs**: The sample outputs shown throughout this course are illustrative. Because Copilot CLI's responses vary each time, your results will differ in wording, formatting, and detail. Focus on the *type* of information returned, not the exact text.
+> 💡 **出力例について**: このコースに掲載しているサンプル出力は、あくまでイメージです。Copilot CLI の応答は毎回変わるため、実際の結果は文言、書式、詳細さが異なります。正確な文面ではなく、**どのような種類の情報が返ってくるか**に注目してください。
 
-### Demo 1: Code Review in Seconds
+### Demo 1: 数秒でコードレビュー
 
-The course includes sample files with intentional code quality issues. If you're working on your local machine and haven't already cloned the repo, please run the `git clone` command below, navigate to the `copilot-cli-for-beginners` folder, and then run the `copilot` command.
+このコースには、意図的にコード品質上の問題を含んだサンプルファイルが用意されています。ローカル環境で作業していて、まだこのリポジトリを clone していない場合は、以下の `git clone` command を実行し、`copilot-cli-for-beginners` フォルダへ移動してから `copilot` command を実行してください。
 
 ```bash
-# Clone the course repository if you're working locally and haven't already
+# ローカルで作業していて、まだ clone していない場合はコース用リポジトリを取得
 git clone https://github.com/github/copilot-cli-for-beginners
 cd copilot-cli-for-beginners
 
-# Start Copilot
+# Copilot を起動
 copilot
 ```
 
-Once inside the interactive Copilot CLI session, run the following:
+Interactive な Copilot CLI セッションに入ったら、次を実行します。
 
 ```
 > Review @samples/book-app-project/book_app.py for code quality issues and suggest improvements
 ```
 
-> 💡 **What's the `@` symbol used for?** The `@` symbol tells Copilot CLI to read a file. You'll learn all about this in Chapter 02. For now, just copy the command exactly as shown.
+> 💡 **`@` 記号は何に使うの？** `@` 記号は、Copilot CLI にファイルを読ませるためのものです。これについては Chapter 02 で詳しく学びます。ここでは、まず表示どおりにそのままコピーしてください。
 
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 動作イメージを見る</summary>
 
 ![Code Review Demo](assets/code-review-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は毎回異なります。使用する model、tools、応答内容はここに表示されているものとは異なる場合があります。*
 
 </details>
 
 ---
 
-**The takeaway**: A professional code review in seconds. Manual review would take...well...more time than that!
+**このデモのポイント**: プロ品質のコードレビューが数秒で得られます。手動でレビューするより、もちろんずっと速いです。
 
 ---
 
-### Demo 2: Explain Confusing Code
+### Demo 2: わかりにくいコードを説明してもらう
 
-Ever stared at code wondering what it does? Try this in your Copilot CLI session:
+「このコードは何をしているのだろう」と悩んだことはありませんか。Copilot CLI セッションで次を試してみてください。
 
 ```
 > Explain what @samples/book-app-project/books.py does in simple terms
@@ -120,53 +120,53 @@ Ever stared at code wondering what it does? Try this in your Copilot CLI session
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 動作イメージを見る</summary>
 
 ![Explain Code Demo](assets/explain-code-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は毎回異なります。使用する model、tools、応答内容はここに表示されているものとは異なる場合があります。*
 
 </details>
 
 ---
 
-**What happens**: (your output will differ) Copilot CLI reads the file, understands the code, and explains it in plain English.
+**どうなるか**: （実際の出力は異なります）Copilot CLI がファイルを読み、コードを理解し、平易な英語で説明してくれます。
 
 ```
-This is a book collection management module using Python dataclasses.
+これは Python の dataclass を使った蔵書管理モジュールです。
 
-Think of it like a digital bookshelf:
-- Book is a dataclass - a simple way to store book information (title, author, year, read status)
-- BookCollection manages the entire collection and handles saving/loading
+デジタル本棚のようなものだと考えてください。
+- Book は dataclass で、本の情報（title、author、year、read status）をシンプルに保持します
+- BookCollection はコレクション全体を管理し、保存と読み込みを担当します
 
-Key components:
+主な構成要素:
 
-1. @dataclass decorator (line 8)
-   - Automatically creates __init__, __repr__, etc.
-   - Clean way to define data structures in Python
+1. @dataclass decorator（8 行目）
+   - __init__ や __repr__ などを自動生成します
+   - Python でデータ構造をきれいに定義する方法です
 
-2. BookCollection class (line 16)
-   - Maintains a list of Book objects
-   - Handles persistence with JSON file I/O
-   - load_books() reads from data.json
-   - save_books() writes to data.json using asdict()
+2. BookCollection class（16 行目）
+   - Book object の一覧を保持します
+   - JSON file I/O で永続化を行います
+   - load_books() は data.json から読み込みます
+   - save_books() は asdict() を使って data.json に書き込みます
 
-3. Book operations:
-   - add_book() - creates and saves new books
-   - find_book_by_title() - searches collection
-   - mark_as_read() - updates read status
-   - find_by_author() - filters by author name
+3. 本に対する操作:
+   - add_book() - 新しい本を作成して保存する
+   - find_book_by_title() - コレクション内を検索する
+   - mark_as_read() - read status を更新する
+   - find_by_author() - author 名で絞り込む
 
-Common pattern: Read from JSON → Work with Python objects → Write back to JSON
+よくある流れ: JSON から読み込む → Python object として扱う → JSON に書き戻す
 ```
 
-**The takeaway**: Complex code explained like a patient mentor would explain it.
+**このデモのポイント**: 複雑なコードも、丁寧なメンターに教わるような感覚で理解できます。
 
 ---
 
-### Demo 3: Generate Working Code
+### Demo 3: 動くコードを生成する
 
-Need a function you'd otherwise spend 15 minutes googling? Still in your session:
+本来なら 15 分ほど検索して調べそうな関数が必要な場面でも、同じセッションのまま次を試せます。
 
 ```
 > Write a Python function that takes a list of books and returns statistics: 
@@ -176,90 +176,90 @@ Need a function you'd otherwise spend 15 minutes googling? Still in your session
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 動作イメージを見る</summary>
 
 ![Generate Code Demo](assets/generate-code-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は毎回異なります。使用する model、tools、応答内容はここに表示されているものとは異なる場合があります。*
 
 </details>
 
 ---
 
-**What happens**: A complete, working function in seconds that you can copy-paste-run.
+**どうなるか**: そのままコピーして実行できる、完全に動く関数が数秒で得られます。
 
-When you're done exploring, exit the session:
+試し終わったら、セッションを終了します。
 
 ```
 > /exit
 ```
 
-**The takeaway**: Instant gratification, and you stayed in one continuous session the whole time.
+**このデモのポイント**: すぐに結果が得られ、しかも最初から最後まで 1 つの連続したセッションの中で作業できます。
 
 ---
 
-# Modes and Commands
+# モードと command
 
-<img src="assets/modes-and-commands.png" alt="Futuristic control panel with glowing screens, dials, and equalizers representing Copilot CLI modes and commands" width="800"/>
+<img src="assets/modes-and-commands.png" alt="Copilot CLI のモードと command を表す、発光する画面やダイヤルが並んだ未来的なコントロールパネル" width="800"/>
 
-You've just seen what Copilot CLI can do. Now let's understand *how* to use these capabilities effectively. The key is knowing which of the three interaction modes to use for different situations.
+ここまでで、Copilot CLI に何ができるかを見てきました。次は、**どう使い分けるか**を理解しましょう。重要なのは、状況に応じて 3 つの対話モードを使い分けることです。
 
-> 💡 **Note**: Copilot CLI also has an **Autopilot** mode where it works through tasks without waiting for your input. It's powerful but requires granting full permissions and uses premium requests autonomously. This course focuses on the three modes below. We'll point you to Autopilot once you're comfortable with the basics.
-
----
-
-## 🧩 Real-World Analogy: Dining Out
-
-Think of using GitHub Copilot CLI like going out to eat. From planning the trip to placing your order, different situations call for different approaches:
-
-| Mode | Dining Analogy | When to Use |
-|------|----------------|-------------|
-| **Plan** | GPS route to the restaurant | Complex tasks - map out the route, review stops, agree on the plan, then drive |
-| **Interactive** | Talking to the waiter | Exploration and iteration - ask questions, customize, get real-time feedback |
-| **Programmatic** | Drive-through ordering | Quick, specific tasks - stay in your environment, get a result fast |
-
-Just like dining out, you'll naturally learn when each approach feels right.
-
-<img src="assets/ordering-food-analogy.png" alt="Three Ways to Use GitHub Copilot CLI - Plan Mode (GPS route to restaurant), Interactive Mode (talking to waiter), Programmatic Mode (drive-through)" width="800"/>
-
-*Choose your mode based on the task: Plan for mapping it out first, Interactive for back-and-forth collaboration, Programmatic for quick one-shot results*
-
-### Which Mode Should I Start With?
-
-**Start with Interactive mode.** 
-- You can experiment and ask follow-up questions
-- Context builds naturally through conversation
-- Mistakes are easy to correct with `/clear`
-
-Once you're comfortable, try:
-- **Programmatic mode** (`copilot -p "<your prompt>"`) for quick, one-off questions
-- **Plan mode** (`/plan`) when you need to plan things out in more detail before coding
+> 💡 **補足**: Copilot CLI には **Autopilot** モードもあり、入力を待たずにタスクを進めてくれます。強力ですが、フル権限の許可が必要で、premium request も自律的に消費します。このコースでは、まず以下の 3 つのモードに集中します。基本に慣れたあとで Autopilot も紹介します。
 
 ---
 
-## The Three Modes
+## 🧩 身近なたとえ: 外食
 
-### Mode 1: Interactive Mode (start here)
+GitHub Copilot CLI を使う感覚は、外食に出かけることに少し似ています。お店を決めて向かい、注文するまでの中で、場面ごとに合うやり方が変わります。
 
-<img src="assets/interactive-mode.png" alt="Interactive Mode - Like talking to a waiter who can answer questions and adjust the order" width="250"/>
+| Mode | 外食でのたとえ | 使う場面 |
+|------|----------------|----------|
+| **Plan** | お店までの GPS ルート | 複雑なタスク向け。道順を整理し、立ち寄り先を確認し、計画に合意してから進む |
+| **Interactive** | 店員さんと会話して注文する | 探索や試行錯誤向け。質問し、調整し、その場でフィードバックを得る |
+| **Programmatic** | ドライブスルーで注文する | 素早く明確なタスク向け。その場の環境を離れず、すばやく結果を得る |
 
-**Best for**: Exploration, iteration, multi-turn conversations. Like talking to a waiter who can answer questions, take feedback, and adjust the order on the fly.
+外食で自然に使い分けるのと同じように、どの場面でどのモードが合うかは、使ううちに自然とわかってきます。
 
-Start an interactive session:
+<img src="assets/ordering-food-analogy.png" alt="GitHub Copilot CLI の 3 つの使い方 - Plan Mode（お店までの GPS ルート）、Interactive Mode（店員さんと会話）、Programmatic Mode（ドライブスルー）" width="800"/>
+
+*タスクに応じてモードを選びましょう。まず整理したいなら Plan、やり取りしながら進めたいなら Interactive、1 回で結果がほしいなら Programmatic です。*
+
+### 最初はどのモードから始めるべき？
+
+**最初は Interactive mode がおすすめです。**
+- 試しながら、あとから追加で質問できます
+- 会話の流れの中で context が自然に積み上がります
+- 間違えても `/clear` で簡単にやり直せます
+
+慣れてきたら、次も試してみてください。
+- **Programmatic mode**（`copilot -p "<your prompt>"`）: すばやい単発の質問向け
+- **Plan mode**（`/plan`）: コードを書く前に、もう少し詳しく計画したいとき向け
+
+---
+
+## 3 つのモード
+
+### Mode 1: Interactive Mode（まずはここから）
+
+<img src="assets/interactive-mode.png" alt="Interactive Mode - 質問に答えたり、注文をその場で調整してくれる店員さんとの会話のような使い方" width="250"/>
+
+**向いている場面**: 探索、試行錯誤、複数ターンの会話。質問に答え、フィードバックを受け取り、その場で調整してくれる店員さんと会話するイメージです。
+
+Interactive session を開始します。
 
 ```bash
 copilot
 ```
 
-As you've seen up to this point, you'll see a prompt where you can type naturally. To get help on available commands, just type:
+ここまで見てきたとおり、自然な文章を入力できるプロンプトが表示されます。使える command を確認したいときは、次を入力してください。
 
 ```
 > /help
 ```
 
-**Key insight**: Interactive mode maintains context. Each message builds on previous ones, just like a real conversation.
+**ここでのポイント**: Interactive mode は context を保持します。現実の会話と同じように、それぞれのメッセージが前のやり取りの上に積み重なっていきます。
 
-#### Interactive Mode Example
+#### Interactive Mode の例
 
 ```bash
 copilot
@@ -273,17 +273,17 @@ copilot
 > /exit
 ```
 
-Notice how each prompt builds on the previous answer. You're having a conversation, not starting over each time.
+それぞれのプロンプトが、前の応答を踏まえて続いていることに注目してください。毎回ゼロから始めているのではなく、会話として進めています。
 
 ---
 
 ### Mode 2: Plan Mode
 
-<img src="assets/plan-mode.png" alt="Plan Mode - Like planning a route before a trip using GPS" width="250"/>
+<img src="assets/plan-mode.png" alt="Plan Mode - 出発前に GPS でルートを確認するような使い方" width="250"/>
 
-**Best for**: Complex tasks where you want to review the approach before execution. Similar to planning a route before a trip using GPS.
+**向いている場面**: 実行前に進め方を確認したい複雑なタスク。旅行の前に GPS でルートを確認する感覚に近いです。
 
-Plan mode helps you create a step-by-step plan before writing any code. Use the `/plan` command, press **Shift+Tab** to cycle into Plan Mode:
+Plan mode を使うと、コードを書く前に step-by-step の計画を作れます。`/plan` command を使うか、**Shift+Tab** を押して Plan Mode に切り替えます。
 
 ```bash
 copilot
@@ -291,242 +291,242 @@ copilot
 > /plan Add a "mark as read" command to the book app
 ```
 
-> 💡 **Tip**: **Shift+Tab** cycles between modes: Interactive → Plan → Autopilot. Press it anytime during an interactive session to switch modes without typing a command.
+> 💡 **Tip**: **Shift+Tab** を押すと、Interactive → Plan → Autopilot の順にモードが切り替わります。Interactive session の途中でも、command を入力せずにいつでも切り替えられます。
 
-You can also launch Copilot CLI directly in plan mode using the `--plan` flag:
+`--plan` flag を使って、最初から Copilot CLI を plan mode で起動することもできます。
 
 ```bash
 copilot --plan
 ```
 
-**Plan mode output:** (your output may differ)
+**Plan mode の出力例:** （実際の出力は異なる場合があります）
 
 ```
-📋 Implementation Plan
+📋 実装計画
 
-Step 1: Update the command handler in book_app.py
-  - Add new elif branch for "mark" command
-  - Create handle_mark_as_read() function
+Step 1: book_app.py の command handler を更新する
+  - "mark" command 用の新しい elif branch を追加する
+  - handle_mark_as_read() 関数を作成する
 
-Step 2: Implement the handler function
-  - Prompt user for book title
-  - Call collection.mark_as_read(title)
-  - Display success/failure message
+Step 2: handler 関数を実装する
+  - ユーザーに本の title を入力してもらう
+  - collection.mark_as_read(title) を呼び出す
+  - 成功/失敗メッセージを表示する
 
-Step 3: Update help text
-  - Add "mark" to available commands list
-  - Document the command usage
+Step 3: help text を更新する
+  - 利用可能な command 一覧に "mark" を追加する
+  - command の使い方を記載する
 
-Step 4: Test the flow
-  - Add a book
-  - Mark it as read
-  - Verify status changes in list output
+Step 4: 一連の流れをテストする
+  - 本を 1 冊追加する
+  - その本を既読にする
+  - list 出力で status が変わっていることを確認する
 
-Proceed with implementation? [Y/n]
+実装を進めますか？ [Y/n]
 ```
 
-**Key insight**: Plan mode lets you review and modify the approach before any code is written. Once a plan is complete, you can even tell Copilot CLI to save it to a file for later reference. For example, "Save this plan to `mark_as_read_plan.md`" would create a markdown file with the plan details.
+**ここでのポイント**: Plan mode では、コードが書かれる前に進め方を確認したり修正したりできます。計画がまとまったら、あとで見返せるようにファイルへ保存するよう Copilot CLI に頼むこともできます。たとえば `Save this plan to mark_as_read_plan.md` と伝えると、計画内容を markdown file として保存できます。
 
-> 💡 **Want something more complex?** Try: `/plan Add search and filter capabilities to the book app`. Plan mode scales from simple features to full applications.
+> 💡 **もう少し複雑な例を試したいなら**: `/plan Add search and filter capabilities to the book app` を試してみてください。Plan mode は、ちょっとした機能追加からアプリ全体の設計まで対応できます。
 
-> 📚 **Autopilot mode**: You may have noticed Shift+Tab cycles through a third mode called **Autopilot**. In autopilot mode, Copilot works through an entire plan without waiting for your input after each step — like handing a task to a colleague and saying "let me know when you're finished." The typical workflow is plan → accept → autopilot, which means you need to be good at writing plans first. You can also launch directly into autopilot with `copilot --autopilot`. Get comfortable with Interactive and Plan modes first, then see the [official docs](https://docs.github.com/copilot/concepts/agents/copilot-cli/autopilot) when you're ready.
+> 📚 **Autopilot mode**: Shift+Tab を押すと、3 つ目のモードとして **Autopilot** があることに気づいたかもしれません。Autopilot mode では、各 step ごとに入力を待たず、Copilot が計画全体を進めてくれます。イメージとしては、同僚に「終わったら教えて」と仕事を渡す感覚です。一般的な流れは plan → accept → autopilot なので、まずは plan を上手に作れることが大切です。`copilot --autopilot` で直接起動することもできます。まずは Interactive と Plan に慣れてから、準備ができたら [official docs](https://docs.github.com/copilot/concepts/agents/copilot-cli/autopilot) を参照してください。
 
 ---
 
 ### Mode 3: Programmatic Mode
 
-<img src="assets/programmatic-mode.png" alt="Programmatic Mode - Like using a drive-through for a quick order" width="250"/>
+<img src="assets/programmatic-mode.png" alt="Programmatic Mode - 店員さんと会話せずにすばやく注文するドライブスルーのような使い方" width="250"/>
 
-**Best for**: Automation, scripts, CI/CD, single-shot commands. Like using a drive-through for a quick order without needing to talk to a waiter.
+**向いている場面**: 自動化、scripts、CI/CD、単発 command。店員さんと会話せずにすばやく注文するドライブスルーのような感覚です。
 
-Use the `-p` flag for one-time commands that don't need interaction:
+対話が不要な 1 回きりの command には `-p` flag を使います。
 
 ```bash
-# Generate code
+# コードを生成
 copilot -p "Write a function that checks if a number is even or odd"
 
-# Get quick help
+# すばやく質問
 copilot -p "How do I read a JSON file in Python?"
 ```
 
-**Key insight**: Programmatic mode gives you a quick answer and exits. No conversation, just input → output.
+**ここでのポイント**: Programmatic mode は、すばやく答えを返して終了します。会話はなく、入力 → 出力というシンプルな流れです。
 
 <details>
-<summary>📚 <strong>Going Further: Using Programmatic Mode in Scripts</strong> (click to expand)</summary>
+<summary>📚 <strong>さらに先へ: Programmatic Mode を script で使う</strong>（クリックで展開）</summary>
 
-Once you're comfortable, you can use `-p` in shell scripts:
+慣れてきたら、shell script の中で `-p` を使うこともできます。
 
 ```bash
 #!/bin/bash
 
-# Generate commit messages automatically
+# commit message を自動生成
 COMMIT_MSG=$(copilot -p "Generate a commit message for: $(git diff --staged)")
 git commit -m "$COMMIT_MSG"
 
-# Review a file
+# ファイルをレビュー
 copilot --allow-all -p "Review @myfile.py for issues"
 ```
-> ⚠️ **About `--allow-all`**: This flag skips all permission prompts, letting Copilot CLI read files, run commands, and access URLs without asking first. This is necessary for programmatic mode (`-p`) since there's no interactive session to approve actions. Only use `--allow-all` with prompts you've written yourself and in directories you trust. Never use it with untrusted input or in sensitive directories.
+> ⚠️ **`--allow-all` について**: この flag を付けると、Copilot CLI はファイルの読み取り、command の実行、URL へのアクセスなどを、毎回確認せずに行えるようになります。Programmatic mode（`-p`）では対話的に承認できないため、この設定が必要です。必ず自分で書いた prompt と、信頼できる directory でだけ使ってください。信頼できない入力や機密性の高い directory では使わないでください。
 
 </details>
 
 ---
 
-## Essential Slash Commands
+## 最初に覚えたい slash command
 
-These commands are great to learn initially as you're getting started with Copilot CLI:
+Copilot CLI を使い始める段階では、まず次の command を覚えるのがおすすめです。
 
-| Command | What It Does | When to Use |
-|---------|--------------|-------------|
-| `/ask` | Ask a quick question without it affecting your conversation history | When you want a quick answer without derailing your current task |
-| `/clear` | Clear conversation and start fresh | When switching topics |
-| `/help` | Show all available commands | When you forget a command |
-| `/model` | Show or switch AI model | When you want to change the AI model |
-| `/plan` | Plan your work out before coding | For more complex features |
-| `/research` | Deep research using GitHub and web sources | When you need to investigate a topic before coding |
-| `/exit` | End the session | When you're done |
+| Command | できること | 使う場面 |
+|---------|------------|----------|
+| `/ask` | 会話履歴に影響させずに、ちょっとした質問をする | 今のタスクを崩さずに短く確認したいとき |
+| `/clear` | 会話を消して最初からやり直す | 話題を切り替えるとき |
+| `/help` | 使える command を一覧表示する | command を忘れたとき |
+| `/model` | AI model を表示または切り替える | AI model を変更したいとき |
+| `/plan` | コードを書く前に進め方を整理する | 複雑な機能を扱うとき |
+| `/research` | GitHub や web source を使って深く調査する | コードを書く前に調べたいテーマがあるとき |
+| `/exit` | セッションを終了する | 作業が終わったとき |
 
-> 💡 **`/ask` vs regular chat**: Normally every message you send becomes part of the ongoing conversation and affects future responses. `/ask` is an "off the record" shortcut — perfect for quick one-off questions like `/ask What does YAML mean?` without polluting your session context.
+> 💡 **`/ask` と通常の chat の違い**: 通常は、送ったメッセージがすべて会話の一部として残り、以後の応答にも影響します。`/ask` は「この質問だけ別扱いにする」ための近道です。たとえば `/ask What does YAML mean?` のような単発の確認をしたいときに、session context を汚さず使えます。
 
-> 💡 **Tab-completion**: When typing a slash command, press **Tab** to auto-complete the command name or cycle through available subcommands and arguments. This is especially handy when you can't remember the exact name of a command.
+> 💡 **Tab-completion**: slash command を入力中に **Tab** を押すと、command 名を自動補完したり、利用可能な subcommand や引数を順番に切り替えたりできます。正式な command 名を思い出せないときに便利です。
 
-That's it for getting started! As you become comfortable, you can explore additional commands.
+これで最初の準備は十分です。慣れてきたら、ほかの command も少しずつ試してみてください。
 
-> 📚 **Official Documentation**: [CLI command reference](https://docs.github.com/copilot/reference/cli-command-reference) for the complete list of commands and flags.
+> 📚 **Official Documentation**: すべての command と flag を確認したい場合は、[CLI command reference](https://docs.github.com/copilot/reference/cli-command-reference) を参照してください。
 
 <details>
-<summary>📚 <strong>Additional Commands</strong> (click to expand)</summary>
+<summary>📚 <strong>追加の command</strong>（クリックで展開）</summary>
 
-> 💡 The essential commands above cover a lot of what you'll do on a daily use. This reference is here for when you're ready to explore more.
+> 💡 上の基本 command だけでも、日常的な作業の多くをこなせます。この一覧は、さらに広げて使いたくなったときのための参考です。
 
 ### Agent Environment
 
-| Command | What It Does |
-|---------|--------------|
-| `/agent` | Browse and select from available agents |
-| `/env` | Show loaded environment details — what instructions, MCP servers, skills, agents, and plugins are active |
-| `/init` | Initialize Copilot instructions for your repository |
-| `/mcp` | Manage MCP server configuration |
-| `/settings` | Open an interactive dialog to browse and edit all user settings in one place |
-| `/skills` | Manage skills for enhanced capabilities |
+| Command | できること |
+|---------|------------|
+| `/agent` | 利用可能な agent を参照して選択する |
+| `/env` | 読み込まれている environment の詳細を表示する。どの instructions、MCP servers、skills、agents、plugins が有効か確認できる |
+| `/init` | repository 用の Copilot instructions を初期化する |
+| `/mcp` | MCP server の設定を管理する |
+| `/settings` | ユーザー設定を 1 か所で参照・編集できる対話ダイアログを開く |
+| `/skills` | skills を管理して機能を拡張する |
 
-> 💡 Agents are covered in [Chapter 04](../04-agents-custom-instructions/README.md), skills are covered in [Chapter 05](../05-skills/README.md), and MCP servers are covered in [Chapter 06](../06-mcp-servers/README.md).
+> 💡 agents は [Chapter 04](../04-agents-custom-instructions/README.md)、skills は [Chapter 05](../05-skills/README.md)、MCP servers は [Chapter 06](../06-mcp-servers/README.md) で扱います。
 
 ### Models and Subagents
 
-| Command | What It Does |
-|---------|--------------|
-| `/delegate` | Hand off task to GitHub Copilot cloud agent |
-| `/fleet` | Split a complex task into parallel subtasks for faster completion |
-| `/model` | Show or switch AI model |
-| `/tasks` | View background subagents and detached shell sessions |
+| Command | できること |
+|---------|------------|
+| `/delegate` | タスクを GitHub Copilot cloud agent に委譲する |
+| `/fleet` | 複雑なタスクを並列 subtasks に分割して高速化する |
+| `/model` | AI model を表示または切り替える |
+| `/tasks` | バックグラウンドの subagents や detached shell sessions を表示する |
 
 ### Code
 
-| Command | What It Does |
-|---------|--------------|
-| `/diff` | Review the changes made in the current directory |
-| `/pr` | Operate on pull requests for the current branch |
-| `/research` | Run deep research investigation using GitHub and web sources |
-| `/review` | Run the code-review agent to analyze changes |
-| `/terminal-setup` | Enable multiline input support (shift+enter and ctrl+enter) |
+| Command | できること |
+|---------|------------|
+| `/diff` | 現在の directory にある変更内容を確認する |
+| `/pr` | 現在の branch の pull request を操作する |
+| `/research` | GitHub と web source を使って詳細な調査を実行する |
+| `/review` | code-review agent を実行して変更内容を分析する |
+| `/terminal-setup` | multiline input（shift+enter と ctrl+enter）を有効にする |
 
 ### Permissions
 
-| Command | What It Does |
-|---------|--------------|
-| `/add-dir <directory>` | Add a directory to allowed list |
-| `/allow-all [on\|off\|show]` | Auto-approve all permission prompts; use `on` to enable, `off` to disable, `show` to check current status |
-| `/yolo` | Quick alias for `/allow-all on` — auto-approves all permission prompts. |
-| `/cwd`, `/cd [directory]` | View or change working directory |
-| `/list-dirs` | Show all allowed directories |
+| Command | できること |
+|---------|------------|
+| `/add-dir <directory>` | 許可済み一覧に directory を追加する |
+| `/allow-all [on\|off\|show]` | すべての permission prompt を自動承認する。`on` で有効化、`off` で無効化、`show` で現在の状態を確認 |
+| `/yolo` | `/allow-all on` の短縮 alias。すべての permission prompt を自動承認する |
+| `/cwd`, `/cd [directory]` | working directory を表示または変更する |
+| `/list-dirs` | 許可されている directory をすべて表示する |
 
-> ⚠️ **Use with caution**: `/allow-all` and `/yolo` skip confirmation prompts. Great for trusted projects, but be careful with untrusted code.
+> ⚠️ **注意して使ってください**: `/allow-all` と `/yolo` は確認 prompt を省略します。信頼できる project では便利ですが、信頼できないコードに対しては慎重に使ってください。
 
 ### Session
 
-| Command | What It Does |
-|---------|--------------|
-| `/clear` | Abandons the current session (no history saved) and starts a fresh conversation |
-| `/compact` | Summarize conversation to reduce context usage (optionally add focus instructions, e.g. `/compact focus on the bug list`) |
-| `/context` | Show context window token usage and visualization |
-| `/keep-alive` | Prevent your system from sleeping while Copilot CLI is active — handy for long-running tasks on a laptop |
-| `/memory [on\|off\|show]` | Enable, disable, or view persistent memory — facts and preferences remembered across all sessions |
-| `/new` | Ends the current session (saving it to history for search/resume) and starts a fresh conversation. |
-| `/resume` | Switch to a different session (optionally specify session ID or name) |
-| `/rename` | Rename the current session (omit the name to auto-generate one) |
-| `/rewind` | Open a timeline picker to roll back to any earlier point in the conversation |
-| `/usage` | Display session usage metrics and statistics, including quota progress bars |
-| `/session` | Show session info and workspace summary; use `/session delete`, `/session delete <id>`, or `/session delete-all` to remove sessions |
-| `/share` | Export session as a markdown file, GitHub gist, or self-contained HTML file |
-| `/every <interval> <prompt>` | Schedule a prompt to run on a recurring interval (e.g., `/every 1h summarize new commits`). Use natural language for the interval. `/loop` is an alias for `/every`. |
-| `/after <time> <prompt>` | Schedule a prompt to run once after a delay (e.g., `/after 30m run tests`). Use natural language for the time. |
+| Command | できること |
+|---------|------------|
+| `/clear` | 現在の session を破棄し（履歴は保存されません）、新しい会話を開始する |
+| `/compact` | 会話を要約して context 使用量を減らす（必要なら `/compact focus on the bug list` のように重点も指定可能） |
+| `/context` | context window の token 使用量と可視化を表示する |
+| `/keep-alive` | Copilot CLI 使用中に system が sleep しないようにする。長時間タスクを laptop で動かすときに便利 |
+| `/memory [on\|off\|show]` | persistent memory を有効化、無効化、または表示する。session をまたいで覚えておく facts や preferences を扱う |
+| `/new` | 現在の session を終了し（履歴として保存）、新しい会話を開始する |
+| `/resume` | 別の session に切り替える（必要に応じて session ID や名前を指定可能） |
+| `/rename` | 現在の session の名前を変更する（名前を省略すると自動生成される） |
+| `/rewind` | 会話の過去の任意の時点へ戻るための timeline picker を開く |
+| `/usage` | quota progress bar を含む、session の使用量メトリクスと統計を表示する |
+| `/session` | session 情報と workspace の概要を表示する。`/session delete`、`/session delete <id>`、`/session delete-all` で session を削除できる |
+| `/share` | session を markdown file、GitHub gist、または自己完結型 HTML file として export する |
+| `/every <interval> <prompt>` | prompt を定期実行する（例: `/every 1h summarize new commits`）。interval は自然言語で指定できる。`/loop` は `/every` の alias |
+| `/after <time> <prompt>` | 遅延後に prompt を 1 回だけ実行する（例: `/after 30m run tests`）。time は自然言語で指定できる |
 
 ### Display
 
-| Command | What It Does |
-|---------|--------------|
-| `/statusline` (or `/footer`) | Customize which items appear in the status bar at the bottom of the session (directory, branch, effort, context window, quota) |
-| `/theme` | View or set terminal theme |
-| `/voice` | Dictate your prompt using local speech-to-text — speak naturally instead of typing |
+| Command | できること |
+|---------|------------|
+| `/statusline`（または `/footer`） | session 下部の status bar に表示する項目（directory、branch、effort、context window、quota）をカスタマイズする |
+| `/theme` | terminal theme を表示または設定する |
+| `/voice` | ローカルの speech-to-text を使って prompt を音声入力する。typing の代わりに自然に話せる |
 
 ### Help and Feedback
 
-| Command | What It Does |
-|---------|--------------|
-| `/app` | Open the GitHub app (or browser fallback) directly from the CLI |
-| `/changelog` | Display changelog for CLI versions |
-| `/feedback` | Submit feedback to GitHub |
-| `/help` | Show all available commands |
+| Command | できること |
+|---------|------------|
+| `/app` | CLI から直接 GitHub app を開く（使えない場合は browser fallback） |
+| `/changelog` | CLI version ごとの changelog を表示する |
+| `/feedback` | GitHub へ feedback を送信する |
+| `/help` | 利用可能な command をすべて表示する |
 
 ### Quick Shell Commands
 
-Run shell commands directly without AI by prefixing with `!`:
+`!` を先頭につけると、AI を介さずに shell command を直接実行できます。
 
 ```bash
 copilot
 
 > !git status
-# Runs git status directly, bypassing the AI
+# AI を介さずに git status を直接実行
 
 > !python -m pytest tests/
-# Runs pytest directly
+# pytest を直接実行
 ```
 
-### Switching Models
+### Model の切り替え
 
-Copilot CLI supports multiple AI models from OpenAI, Anthropic, Google, and others. The models available to you depend on your subscription level and region. Use `/model` to see your options and switch between them:
+Copilot CLI は OpenAI、Anthropic、Google など複数の AI models をサポートしています。利用できる model は、subscription の内容や region によって異なります。使える選択肢を確認したり切り替えたりするには、`/model` を使います。
 
 ```bash
 copilot
 > /model
 
-# Shows available models and lets you pick one. Select Sonnet 4.5.
+# 利用可能な model が表示され、そこから選択できます。Sonnet 4.5 を選んでみましょう。
 ```
 
-> 💡 **Tip**: Some models cost more "premium requests" than others. Models marked **1x** (like Claude Sonnet 4.5) are a great default. They're capable and efficient. Higher-multiplier models use your premium request quota faster, so save those for when you really need them.
+> 💡 **Tip**: model によって消費する "premium requests" の量が異なります。**1x** と表示される model（たとえば Claude Sonnet 4.5）は、能力と効率のバランスがよく、標準の選択肢としておすすめです。倍率の高い model は premium request quota を早く消費するので、本当に必要な場面で使うとよいでしょう。
 
-> 💡 **Not sure which model to pick?** Select **`Auto`** from the model picker to let Copilot automatically choose the best available model for each session. This is a great default if you're just getting started and don't want to think about model selection.
+> 💡 **どの model を選べばよいかわからない場合**: model picker で **`Auto`** を選ぶと、Copilot が各 session に最適な利用可能 model を自動で選んでくれます。model 選択に悩みたくない始めたばかりの段階では、よい初期設定です。
 
-> 💡 **Model family shortcuts**: You can also type a short family alias — like `opus`, `sonnet`, `haiku`, `gpt`, or `gemini` — directly in the `/model` picker instead of scrolling through the full list. Copilot will pick the best available model in that family for you.
+> 💡 **model family shortcut**: `/model` picker では、長い一覧をスクロールしなくても、`opus`、`sonnet`、`haiku`、`gpt`、`gemini` のような短い family alias を直接入力できます。Copilot がその family の中から、使える最適な model を選んでくれます。
 
 </details>
 
 ---
 
-# Practice
+# 練習
 
-<img src="../assets/practice.png" alt="Warm desk setup with monitor showing code, lamp, coffee cup, and headphones ready for hands-on practice" width="800"/>
+<img src="../assets/practice.png" alt="コードを表示したモニター、ランプ、コーヒーカップ、ヘッドホンが置かれた、ハンズオンに向いた落ち着いたデスク環境" width="800"/>
 
-Time to put what you've learned into action.
+ここからは、学んだことを実際に試してみましょう。
 
 ---
 
-## ▶️ Try It Yourself
+## ▶️ 自分で試してみよう
 
 ### Interactive Exploration
 
-Start Copilot and use follow-up prompts to iteratively improve the book app:
+Copilot を起動し、follow-up prompt を使いながら book app を段階的に改善してみましょう。
 
 ```bash
 copilot
@@ -542,34 +542,34 @@ copilot
 
 ### Plan a Feature
 
-Use `/plan` to have Copilot CLI map out an implementation before writing any code:
+コードを書く前に、`/plan` を使って Copilot CLI に実装方針を整理してもらいます。
 
 ```bash
 copilot
 
 > /plan Add a search feature to the book app that can find books by title or author
 
-# Review the plan
-# Approve or modify
-# Watch it implement step by step
+# 計画を確認
+# 承認または修正
+# step-by-step で実装される様子を確認
 ```
 
-### Automate with Programmatic Mode
+### Programmatic Mode で自動化する
 
-The `-p` flag lets you run Copilot CLI directly from your terminal without entering interactive mode. Copy and paste the following script into your terminal (not inside Copilot) from the repository root to review all Python files in the book app.
+`-p` flag を使うと、Interactive mode に入らずに terminal から直接 Copilot CLI を実行できます。以下の script を repository root で terminal にそのままコピー＆ペーストしてください（Copilot の中ではなく terminal で実行します）。book app 内のすべての Python file をレビューできます。
 
 ```bash
-# Review all Python files in the book app
+# book app 内のすべての Python file をレビュー
 for file in samples/book-app-project/*.py; do
   echo "Reviewing $file..."
   copilot --allow-all -p "Quick code quality review of @$file - critical issues only"
 done
 ```
 
-**PowerShell (Windows):**
+**PowerShell（Windows）:**
 
 ```powershell
-# Review all Python files in the book app
+# book app 内のすべての Python file をレビュー
 Get-ChildItem samples/book-app-project/*.py | ForEach-Object {
   $relativePath = "samples/book-app-project/$($_.Name)";
   Write-Host "Reviewing $relativePath...";
@@ -579,58 +579,58 @@ Get-ChildItem samples/book-app-project/*.py | ForEach-Object {
 
 ---
 
-After completing the demos, try these variations:
+デモを一通り終えたら、次のバリエーションも試してみてください。
 
-1. **Interactive Challenge**: Start `copilot` and explore the book app. Ask about `@samples/book-app-project/books.py` and request improvements 3 times in a row.
+1. **Interactive Challenge**: `copilot` を起動して book app を探索します。`@samples/book-app-project/books.py` について質問し、改善案を 3 回連続で依頼してみましょう。
 
-2. **Plan Mode Challenge**: Run `/plan Add rating and review features to the book app`. Read the plan carefully. Does it make sense?
+2. **Plan Mode Challenge**: `/plan Add rating and review features to the book app` を実行します。計画を注意深く読み、本当に筋が通っているか確認してみてください。
 
-3. **Programmatic Challenge**: Run `copilot --allow-all -p "List all functions in @samples/book-app-project/book_app.py and describe what each does"`. Did it work on the first try?
+3. **Programmatic Challenge**: `copilot --allow-all -p "List all functions in @samples/book-app-project/book_app.py and describe what each does"` を実行します。1 回でうまくいくでしょうか。
 
 ---
 
-## 💡 Tip: Control Your CLI Session from Web or Mobile
+## 💡 Tip: CLI Session を Web や Mobile から操作する
 
-GitHub Copilot CLI supports **remote sessions**, letting you monitor and interact with a running CLI session from a web browser (on desktop or mobile) or the GitHub Mobile app without being physically at your terminal.
+GitHub Copilot CLI は **remote session** をサポートしており、手元の terminal の前にいなくても、browser（desktop / mobile）や GitHub Mobile app から実行中の CLI session を監視したり操作したりできます。
 
-Start a remote session with the `--remote` flag:
+`--remote` flag で remote session を開始します。
 
 ```bash
 copilot --remote
 ```
 
-Copilot CLI will display a link and provide access to a QR code. Open the link on your phone or in a desktop browser tab to watch the session in real time, send follow-up prompts, review plans, and steer the agent remotely. Sessions are user-specific so you can only access your own Copilot CLI sessions.
+Copilot CLI にリンクと QR code が表示されます。スマートフォンまたは desktop browser のタブでそのリンクを開くと、session の様子をリアルタイムで確認したり、follow-up prompt を送ったり、plan を見直したり、離れた場所から agent の進行を調整したりできます。session はユーザー単位なので、自分の Copilot CLI session のみアクセスできます。
 
-You can also enable remote access from inside an active session at any time:
+アクティブな session の途中から remote access を有効にすることもできます。
 
 ```
 > /remote
 ```
 
-Additional details about remote sessions can be found in the [Copilot CLI docs](https://docs.github.com/copilot/how-tos/copilot-cli/steer-remotely).
+remote session の詳細は、[Copilot CLI docs](https://docs.github.com/copilot/how-tos/copilot-cli/steer-remotely) を参照してください。
 
 ---
 
-## 📝 Assignment
+## 📝 課題
 
-### Main Challenge: Improve the Book App Utilities
+### Main Challenge: Book App Utilities を改善する
 
-The hands-on examples focused on reviewing and refactoring `book_app.py`. Now practice the same skills on a different file, `utils.py`:
+これまでのハンズオンでは `book_app.py` のレビューとリファクタリングに取り組みました。今度は別の file、`utils.py` を使って同じスキルを練習してみましょう。
 
-1. Start an interactive session: `copilot`
-2. Ask Copilot CLI to summarize the file: "Summarize @samples/book-app-project/utils.py and explain what each function in this file does"
-3. Ask it to add input validation: "Add validation to `get_user_choice()` so it handles empty input and non-numeric entries"
-4. Ask it to improve error handling: "What happens if `get_book_details()` receives an empty string for the title? Add guards for that."
-5. Ask for a docstring: "Add a comprehensive docstring to `get_book_details()` with parameter descriptions and return values"
-6. Observe how context carries between prompts. Each improvement builds on the last
-7. Exit with `/exit`
+1. Interactive session を開始する: `copilot`
+2. Copilot CLI に file の要約を依頼する: `Summarize @samples/book-app-project/utils.py and explain what each function in this file does`
+3. 入力バリデーションの追加を依頼する: `Add validation to get_user_choice() so it handles empty input and non-numeric entries`
+4. error handling の改善を依頼する: `What happens if get_book_details() receives an empty string for the title? Add guards for that.`
+5. docstring の追加を依頼する: `Add a comprehensive docstring to get_book_details() with parameter descriptions and return values`
+6. prompt 間で context が引き継がれる様子を確認する。各改善が前の内容を踏まえて積み上がっていきます
+7. `/exit` で終了する
 
-**Success criteria**: You should have an improved `utils.py` with input validation, error handling, and a docstring, all built through a multi-turn conversation.
+**成功条件**: input validation、error handling、docstring が追加された改善版の `utils.py` を、複数ターンの会話を通じて作成できていること。
 
 <details>
-<summary>💡 Hints (click to expand)</summary>
+<summary>💡 ヒント（クリックで展開）</summary>
 
-**Sample prompts to try:**
+**試せる prompt 例:**
 ```bash
 > @samples/book-app-project/utils.py What does each function in this file do?
 > Add validation to get_user_choice() so it handles empty input and non-numeric entries
@@ -638,72 +638,72 @@ The hands-on examples focused on reviewing and refactoring `book_app.py`. Now pr
 > Add a comprehensive docstring to get_book_details() with parameter descriptions and return values
 ```
 
-**Common issues:**
-- If Copilot CLI asks clarifying questions, just answer them naturally
-- The context carries forward, so each prompt builds on the previous
-- Use `/clear` if you want to start over
+**よくあるつまずき:**
+- Copilot CLI から確認の質問をされたら、そのまま自然に答えれば大丈夫です
+- context は引き継がれるので、各 prompt が前のやり取りを土台にできます
+- 最初からやり直したいときは `/clear` を使います
 
 </details>
 
-### Bonus Challenge: Compare the Modes
+### Bonus Challenge: モードを比較する
 
-The examples used `/plan` for a search feature and `-p` for batch reviews. Now try all three modes on a single new task: adding a `list_by_year()` method to the `BookCollection` class:
+これまでの例では、検索機能には `/plan` を、まとめてレビューする処理には `-p` を使いました。今度は 1 つの新しいタスク、`BookCollection` class への `list_by_year()` method 追加を題材に、3 つのモードすべてを試してみましょう。
 
-1. **Interactive**: `copilot` → ask it to design and build the method step by step
+1. **Interactive**: `copilot` を起動し、method の設計と実装を step-by-step で依頼する
 2. **Plan**: `/plan Add a list_by_year(start, end) method to BookCollection that filters books by publication year range`
 3. **Programmatic**: `copilot --allow-all -p "@samples/book-app-project/books.py Add a list_by_year(start, end) method that returns books published between start and end year inclusive"`
 
-**Reflection**: Which mode felt most natural? When would you use each?
+**振り返り**: どのモードが一番自然に感じましたか。どのような場面で使いたいと思いましたか。
 
 ---
 
 <details>
-<summary>🔧 <strong>Common Mistakes & Troubleshooting</strong> (click to expand)</summary>
+<summary>🔧 <strong>よくあるミスと troubleshooting</strong>（クリックで展開）</summary>
 
-### Common Mistakes
+### よくあるミス
 
-| Mistake | What Happens | Fix |
-|---------|--------------|-----|
-| Typing `exit` instead of `/exit` | Copilot CLI treats "exit" as a prompt, not a command | Slash commands always start with `/` |
-| Using `-p` for multi-turn conversations | Each `-p` call is isolated with no memory of previous calls | Use interactive mode (`copilot`) for conversations that build on context |
-| Forgetting quotes around prompts with `$` or `!` | Shell interprets special characters before Copilot CLI sees them | Wrap prompts in quotes: `copilot -p "What does $HOME mean?"` |
-| Pressing Esc once to cancel a running task | A single Esc no longer cancels in-flight work (to prevent accidents) | Press **Esc twice** to cancel while Copilot CLI is processing |
+| Mistake | 起こること | 対処法 |
+|---------|------------|--------|
+| `exit` と入力してしまい `/exit` を使わない | Copilot CLI は `exit` を command ではなく prompt として扱う | slash command は必ず `/` で始まります |
+| 複数ターンの会話に `-p` を使う | `-p` は毎回独立して実行され、前回の内容を覚えません | context を積み上げる会話には Interactive mode（`copilot`）を使います |
+| `$` や `!` を含む prompt を quotes なしで入力する | Copilot CLI が受け取る前に shell が特殊文字を解釈してしまう | `copilot -p "What does $HOME mean?"` のように prompt を quotes で囲みます |
+| 実行中タスクを止めるために Esc を 1 回だけ押す | 事故防止のため、Esc 1 回では実行中の処理はキャンセルされません | Copilot CLI が処理中の間に **Esc を 2 回** 押します |
 
-### Troubleshooting
+### troubleshooting
 
-**"Model not available"** - Your subscription may not include all models. Use `/model` to see what's available.
+**"Model not available"** - subscription に含まれていない model の可能性があります。`/model` で利用可能なものを確認してください。
 
-**"Context too long"** - Your conversation has used the full context window. Use `/clear` to reset, or start a new session.
+**"Context too long"** - 会話で context window を使い切っています。`/clear` でリセットするか、新しい session を開始してください。
 
-**"Rate limit exceeded"** - Wait a few minutes and try again. Consider using programmatic mode for batch operations with delays.
+**"Rate limit exceeded"** - 数分待ってから再試行してください。まとめて処理する場合は、間隔を空けつつ Programmatic mode を使う方法も検討してください。
 
 </details>
 
 ---
 
-# Summary
+# まとめ
 
-## 🔑 Key Takeaways
+## 🔑 この章の要点
 
-1. **Interactive mode** is for exploration and iteration - context carries forward. It's like having a conversation with someone who remembers what you've said up to that point.
-2. **Plan mode** is normally for more involved tasks. Review before implementation.
-3. **Programmatic mode** is for automation. No interaction needed.
-4. **Essential commands** (`/ask`, `/help`, `/clear`, `/plan`, `/research`, `/model`, `/exit`) cover most daily use.
+1. **Interactive mode** は探索と試行錯誤のためのものです。context が引き継がれます。ここまでの会話を覚えている相手と話しているような感覚です。
+2. **Plan mode** は、通常はより複雑なタスク向けです。実装前に進め方を確認できます。
+3. **Programmatic mode** は自動化向けです。対話は不要です。
+4. **基本 command**（`/ask`、`/help`、`/clear`、`/plan`、`/research`、`/model`、`/exit`）を覚えれば、日常的な利用の多くをカバーできます。
 
-> 📋 **Quick Reference**: See the [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) for a complete list of commands and shortcuts.
-
----
-
-## ➡️ What's Next
-
-Now that you understand the three modes, let's learn how to give Copilot CLI context about your code.
-
-In **[Chapter 02: Context and Conversations](../02-context-conversations/README.md)**, you'll learn:
-
-- The `@` syntax for referencing files and directories
-- Session management with `--resume` and `--continue`
-- How context management makes Copilot CLI truly powerful
+> 📋 **Quick Reference**: すべての command と shortcut を確認したい場合は、[GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) を参照してください。
 
 ---
 
-**[← Back to Course Home](../README.md)** | **[Continue to Chapter 02 →](../02-context-conversations/README.md)**
+## ➡️ 次に進む
+
+3 つのモードが理解できたので、次は Copilot CLI にコードの context を伝える方法を学びましょう。
+
+**[Chapter 02: Context and Conversations](../02-context-conversations/README.md)** では、次を学びます。
+
+- file や directory を参照するための `@` 構文
+- `--resume` と `--continue` を使った session 管理
+- context 管理によって Copilot CLI が本当に強力になる理由
+
+---
+
+**[← コースホームに戻る](../README.md)** | **[Chapter 02 に進む →](../02-context-conversations/README.md)**

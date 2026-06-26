@@ -1,8 +1,8 @@
 <!--
 ---
 id: CopilotCLI-00
-title: !translate Quick Start
-description: !translate Install GitHub Copilot CLI, sign in with your GitHub account, and verify that everything works.
+title: !translate クイックスタート
+description: !translate GitHub Copilot CLI をインストールし、GitHub account でサインインして、正しく動作することを確認しましょう。
 audience: Developers / Students / Terminal users
 slug: quick-start
 weight: 1
@@ -11,72 +11,72 @@ weight: 1
 
 ![Chapter 00: Quick Start](assets/chapter-header.png)
 
-Welcome! In this chapter, you'll get GitHub Copilot CLI (Command Line Interface) installed, signed in with your GitHub account, and verified that everything works. This is a quick setup chapter. Once you're up and running, the real demos start in Chapter 01!
+ようこそ。この章では、GitHub Copilot CLI（Command Line Interface）をインストールし、GitHub account でサインインし、正しく動作することを確認します。ここは短いセットアップ用の章です。準備ができたら、本格的なデモは Chapter 01 から始まります。
 
-## 🎯 Learning Objectives
+## 🎯 学習目標
 
-By the end of this chapter, you'll have:
+この章を終えるころには、次の状態になっています。
 
-- Installed GitHub Copilot CLI
-- Signed in with your GitHub account
-- Verified it works with a simple test
+- GitHub Copilot CLI をインストールできている
+- GitHub account でサインインできている
+- 簡単なテストで動作確認ができている
 
-> ⏱️ **Estimated Time**: ~10 minutes (5 min reading + 5 min hands-on)
+> ⏱️ **想定時間**: 約 10 分（読む時間 5 分 + ハンズオン 5 分）
 
 ---
 
-## ✅ Prerequisites
+## ✅ 前提条件
 
-- **GitHub Account** with Copilot access. [See subscription options](https://github.com/features/copilot/plans). Students/Teachers can access Copilot Pro for [free via GitHub Education](https://education.github.com/pack).
-- **Terminal basics**: Comfortable with commands like `cd` and `ls`
+- Copilot access のある **GitHub Account**。[subscription options](https://github.com/features/copilot/plans) を確認してください。Students / Teachers は [GitHub Education](https://education.github.com/pack) から無料で Copilot Pro を利用できます。
+- **ターミナルの基本操作**: `cd` や `ls` のような command を無理なく使えること
 
-### What "Copilot Access" Means
+### "Copilot Access" とは何か
 
-GitHub Copilot CLI requires an active Copilot subscription. You can check your status at [github.com/settings/copilot](https://github.com/settings/copilot). You should see one of:
+GitHub Copilot CLI を使うには、有効な Copilot subscription が必要です。利用状況は [github.com/settings/copilot](https://github.com/settings/copilot) で確認できます。次のいずれかが表示されるはずです。
 
-- **Copilot Individual** - Personal subscription
-- **Copilot Business** - Through your organization
-- **Copilot Enterprise** - Through your enterprise
-- **GitHub Education** - Free for verified students/teachers
+- **Copilot Individual** - 個人向け subscription
+- **Copilot Business** - organization 経由で利用
+- **Copilot Enterprise** - enterprise 経由で利用
+- **GitHub Education** - 認証済みの学生 / 教員向け無料利用
 
-If you see "You don't have access to GitHub Copilot," you'll need to use the free option, subscribe to a plan, or join an organization that provides access.
+もし "You don't have access to GitHub Copilot" と表示される場合は、無料枠を使うか、plan に加入するか、access を提供している organization に参加する必要があります。
 
 ---
 
 ## Installation
 
-> ⏱️ **Time estimate**: Installation takes 2-5 minutes. Authentication adds another 1-2 minutes.
+> ⏱️ **目安時間**: Installation は 2〜5 分程度です。Authentication にはさらに 1〜2 分ほどかかります。
 
-### GitHub Codespaces (Zero Setup)
+### GitHub Codespaces（セットアップ不要）
 
-If you don't want to install any of the prerequisites you can use GitHub Codespaces, which has the GitHub Copilot CLI ready to go (you'll need to sign in), and pre-installs Python and pytest.
+前提ツールを自分でインストールしたくない場合は、GitHub Codespaces を使えます。GitHub Copilot CLI はすでに利用できる状態で用意されており（サインインは必要です）、Python と pytest も事前にインストールされています。
 
-1. [Fork this repository](https://github.com/github/copilot-cli-for-beginners/fork) to your GitHub account
-2. Select **Code** > **Codespaces** > **Create codespace on main**
-3. Wait a few minutes for the container to build
-4. You're ready to go! The terminal will open automatically in the Codespace environment.
+1. この repository を自分の GitHub account に [Fork](https://github.com/github/copilot-cli-for-beginners/fork) する
+2. **Code** > **Codespaces** > **Create codespace on main** を選ぶ
+3. container の build が終わるまで数分待つ
+4. 準備完了です。terminal は Codespace environment で自動的に開きます
 
-> 💡 **Verify in Codespace**: Run `cd samples/book-app-project && python book_app.py help` to confirm Python and the sample app are working.
+> 💡 **Codespace での確認**: `cd samples/book-app-project && python book_app.py help` を実行し、Python と sample app が動くことを確認してください。
 
 ### Local Installation
 
-Follow these steps if you'd like to run Copilot CLI on your local machine with the course samples.
+course sample と一緒にローカル環境で Copilot CLI を使いたい場合は、次の手順に従ってください。
 
-1. Clone the repo to get the course samples on your machine:
+1. course sample を手元に置くため、repo を clone します。
 
     ```bash
     git clone https://github.com/github/copilot-cli-for-beginners
     cd copilot-cli-for-beginners
     ```
 
-2. Install Copilot CLI using one of the following options.
+2. 次のいずれかの方法で Copilot CLI を install します。
 
-    > 💡 **Not sure which to pick?** Use `npm` if you have Node.js installed. Otherwise, choose the option that matches your system.
+    > 💡 **どれを選べばよいかわからない場合**: Node.js が入っているなら `npm` が手軽です。そうでなければ、自分の system に合う方法を選んでください。
 
     ### All Platforms (npm)
 
     ```bash
-    # If you have Node.js installed, this is a quick way to get the CLI
+    # Node.js が入っているなら、これが手早い方法です
     npm install -g @github/copilot
     ```
 
@@ -99,11 +99,11 @@ Follow these steps if you'd like to run Copilot CLI on your local machine with t
     ```
 
 <details>
-<summary>Optional: Enable shell tab completion</summary>
+<summary>Optional: shell の tab completion を有効にする</summary>
 
-Shell tab completion lets you press **Tab** to complete `copilot` subcommands, command options, and some option values. This is optional, but it can be handy once you're comfortable using the CLI.
+shell の tab completion を有効にすると、**Tab** キーで `copilot` の subcommand、command option、一部の option value を補完できます。必須ではありませんが、CLI に慣れてきたら便利です。
 
-Copilot CLI currently supports completion scripts for Bash, Zsh, and Fish:
+Copilot CLI は現在、Bash、Zsh、Fish の completion script をサポートしています。
 
 ```shell
 # Bash, current session only
@@ -119,7 +119,7 @@ copilot completion zsh > "${fpath[1]}/_copilot"
 copilot completion fish > ~/.config/fish/completions/copilot.fish
 ```
 
-Restart your shell after adding persistent completion. PowerShell is supported for running Copilot CLI on Windows, but `copilot completion` currently supports only Bash, Zsh, and Fish.
+persistent completion を追加したあとは、shell を再起動してください。Windows で Copilot CLI を実行するための PowerShell はサポートされていますが、`copilot completion` が現在対応しているのは Bash、Zsh、Fish のみです。
 
 </details>
 
@@ -127,49 +127,49 @@ Restart your shell after adding persistent completion. PowerShell is supported f
 
 ## Authentication
 
-Open a terminal window at the root of the `copilot-cli-for-beginners` repository, start the CLI and allow access to the folder.
+`copilot-cli-for-beginners` repository の root で terminal を開き、CLI を起動して folder への access を許可してください。
 
 ```bash
 copilot
 ```
 
-You'll be asked to trust the folder containing the repository (if you haven't already). You can trust it one time or across all future sessions.
+まだ許可していない場合は、repository を含む folder を信頼するかどうか確認されます。1 回だけ信頼することも、今後のすべての session で信頼することもできます。
 
-<img src="assets/copilot-trust.png" alt="Trusting files in a folder with the Copilot CLI" width="800"/>
+<img src="assets/copilot-trust.png" alt="Copilot CLI で folder 内の file を信頼する画面" width="800"/>
 
-After trusting the folder, you can sign in with your GitHub account.
+folder を信頼したら、GitHub account でサインインできます。
 
 ```
 > /login
 ```
 
-**What happens next:**
+**次に起こること:**
 
-1. Copilot CLI displays a one-time code (like `ABCD-1234`)
-2. Your browser opens to GitHub's device authorization page. Sign in to GitHub if you haven't already.
-3. Enter the code when prompted
-4. Select "Authorize" to grant GitHub Copilot CLI access
-5. Return to your terminal - you're now signed in!
+1. Copilot CLI に one-time code（例: `ABCD-1234`）が表示される
+2. browser で GitHub の device authorization page が開く。まだサインインしていなければ GitHub にサインインする
+3. 表示された code を入力する
+4. "Authorize" を選び、GitHub Copilot CLI への access を許可する
+5. terminal に戻ると、サインイン完了です
 
-<img src="assets/auth-device-flow.png" alt="Device Authorization Flow - showing the 5-step process from terminal login to signed-in confirmation" width="800"/>
+<img src="assets/auth-device-flow.png" alt="Device Authorization Flow - terminal での login から signed-in 確認までの 5 step を示した図" width="800"/>
 
-*The device authorization flow: your terminal generates a code, you verify it in the browser, and Copilot CLI is authenticated.*
+*device authorization flow では、terminal で code が生成され、それを browser で確認することで Copilot CLI が認証されます。*
 
-**Tip**: The sign-in persists across sessions. You only need to do this once unless your token expires or you explicitly sign out.
+**Tip**: サインイン状態は session をまたいで保持されます。token の有効期限が切れるか、明示的に sign out しない限り、これを毎回行う必要はありません。
 
 ---
 
-## Verify It Works
+## 動作確認
 
-### Step 1: Test Copilot CLI
+### Step 1: Copilot CLI を試す
 
-Now that you're signed in, let's verify that Copilot CLI is working for you. In the terminal, start the CLI if you haven't already:
+サインインできたので、次は Copilot CLI が正しく動くことを確認しましょう。まだ起動していない場合は、terminal で CLI を開始してください。
 
 ```bash
 > Say hello and tell me what you can help with
 ```
 
-After you receive a response, you can exit the CLI:
+応答を受け取ったら、CLI を終了できます。
 
 ```bash
 > /exit
@@ -178,46 +178,46 @@ After you receive a response, you can exit the CLI:
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 動作イメージを見る</summary>
 
 ![Hello Demo](assets/hello-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は毎回異なります。使用する model、tools、応答内容はここに表示されているものとは異なる場合があります。*
 
 </details>
 
 ---
 
-**Expected output**: A friendly response listing Copilot CLI's capabilities.
+**想定される出力**: Copilot CLI が何を支援できるかを、親しみやすく紹介する応答が返ってきます。
 
-### Step 2: Run the Sample Book App
+### Step 2: Sample Book App を実行する
 
-The course provides a sample app that you'll explore and improve throughout the course using the CLI *(You can see the code for this in /samples/book-app-project)*. Check that the *Python book collection terminal app* works before you get started. Run `python` or `python3` depending on your system.
+この course では、CLI を使って確認・改善していく sample app が用意されています（コードは `/samples/book-app-project` にあります）。作業を始める前に、*Python book collection terminal app* が動くことを確認してください。system に応じて `python` または `python3` を使ってください。
 
-> **Note:** The primary examples shown throughout the course use Python (`samples/book-app-project`) so you'll need to have [Python 3.10+](https://www.python.org/downloads/) available on your local machine if you chose that option (the Codespace already has it installed). JavaScript (`samples/book-app-project-js`) and C# (`samples/book-app-project-cs`) versions are also available if you prefer to work with those languages. Each sample has a README with instructions for running the app in that language.
+> **Note:** この course 全体で使う主要な例は Python（`samples/book-app-project`）です。そのため、ローカル環境を選んだ場合は [Python 3.10+](https://www.python.org/downloads/) が必要です（Codespace にはすでに入っています）。JavaScript（`samples/book-app-project-js`）と C#（`samples/book-app-project-cs`）の version も用意されています。どの sample にも、その言語で app を動かすための手順を説明した README があります。
 
 ```bash
 cd samples/book-app-project
 python book_app.py list
 ```
 
-**Expected output**: A list of 5 books including "The Hobbit", "1984", and "Dune".
+**想定される出力**: "The Hobbit"、"1984"、"Dune" を含む 5 冊の本の一覧が表示されます。
 
-### Step 3: Try Copilot CLI with the Book App
+### Step 3: Book App に対して Copilot CLI を使ってみる
 
-Navigate back to the repository root first (if you ran Step 2):
+先に repository root に戻ってください（Step 2 を実行した場合）。
 
 ```bash
-cd ../..   # Back to the repository root if needed
+cd ../..   # 必要なら repository root に戻る
 copilot 
 > What does @samples/book-app-project/book_app.py do?
 ```
 
-**Expected output**: A summary of the book app's main functions and commands.
+**想定される出力**: book app の主な function や command を要約した説明が返ってきます。
 
-If you see an error, check the [troubleshooting section](#troubleshooting) below.
+error が出た場合は、下の [troubleshooting section](#troubleshooting) を確認してください。
 
-Once you're done you can exit the Copilot CLI:
+終わったら Copilot CLI を終了できます。
 
 ```bash
 > /exit
@@ -225,40 +225,40 @@ Once you're done you can exit the Copilot CLI:
 
 ---
 
-## ✅ You're Ready!
+## ✅ 準備完了
 
-That's it for installation. The real fun starts in Chapter 01, where you'll:
+Installation はこれで完了です。本格的に面白くなるのは Chapter 01 からで、そこで次のことを行います。
 
-- Watch AI review the book app and find code quality issues instantly
-- Learn three different ways to use Copilot CLI
-- Generate working code from plain English
+- AI が book app をレビューし、コード品質上の問題をすぐに見つける様子を見る
+- Copilot CLI の 3 つの使い方を学ぶ
+- 平易な英語から動くコードを生成する
 
-**[Continue to Chapter 01: First Steps →](../01-setup-and-first-steps/README.md)**
+**[Chapter 01: First Steps に進む →](../01-setup-and-first-steps/README.md)**
 
 ---
 
-## Troubleshooting
+## troubleshooting
 
 ### "copilot: command not found"
 
-The CLI isn't installed. Try a different installation method:
+CLI が install されていません。別の installation method を試してください。
 
 ```bash
-# If brew failed, try npm:
+# brew がうまくいかなかった場合は npm を試す:
 npm install -g @github/copilot
 
-# Or the install script:
+# または install script:
 curl -fsSL https://gh.io/copilot-install | bash
 ```
 
 ### "You don't have access to GitHub Copilot"
 
-1. Verify you have a Copilot subscription at [github.com/settings/copilot](https://github.com/settings/copilot)
-2. Check that your organization permits CLI access if using a work account
+1. [github.com/settings/copilot](https://github.com/settings/copilot) で Copilot subscription が有効か確認する
+2. 仕事用 account を使っている場合は、organization が CLI access を許可しているか確認する
 
 ### "Authentication failed"
 
-Re-authenticate:
+もう一度 authenticate してください。
 
 ```bash
 copilot
@@ -267,35 +267,35 @@ copilot
 
 ### Browser doesn't open automatically
 
-Manually visit [github.com/login/device](https://github.com/login/device) and enter the code shown in your terminal.
+[github.com/login/device](https://github.com/login/device) に手動でアクセスし、terminal に表示された code を入力してください。
 
 ### Token expired
 
-Simply run `/login` again:
+`/login` をもう一度実行するだけで大丈夫です。
 
 ```bash
 copilot
 > /login
 ```
 
-### Still stuck?
+### まだ解決しない場合
 
-- Check the [GitHub Copilot CLI documentation](https://docs.github.com/copilot/concepts/agents/about-copilot-cli)
-- Search [GitHub Issues](https://github.com/github/copilot-cli/issues)
-
----
-
-## 🔑 Key Takeaways
-
-1. **A GitHub Codespace is a quick way to get started** - Python, pytest, and GitHub Copilot CLI are all pre-installed so you can jump right into the demos
-2. **Multiple installation methods** - Choose what works for your system (Homebrew, WinGet, npm, or install script)
-3. **One-time authentication** - Login persists until token expires
-4. **The book app works** - You'll use `samples/book-app-project` throughout the entire course
-
-> 📚 **Official Documentation**: [Install Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli/cli-getting-started) for installation options and requirements.
-
-> 📋 **Quick Reference**: See the [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) for a complete list of commands and shortcuts.
+- [GitHub Copilot CLI documentation](https://docs.github.com/copilot/concepts/agents/about-copilot-cli) を確認する
+- [GitHub Issues](https://github.com/github/copilot-cli/issues) を検索する
 
 ---
 
-**[Continue to Chapter 01: First Steps →](../01-setup-and-first-steps/README.md)**
+## 🔑 この章の要点
+
+1. **GitHub Codespace は素早く始める方法** - Python、pytest、GitHub Copilot CLI が事前に install されているので、すぐにデモへ進めます
+2. **複数の installation method がある** - Homebrew、WinGet、npm、install script から自分の system に合うものを選べます
+3. **Authentication は基本 1 回だけ** - token の期限が切れるまで login 状態は保持されます
+4. **book app は今後ずっと使う** - course 全体を通して `samples/book-app-project` を利用します
+
+> 📚 **Official Documentation**: installation option と requirement については [Install Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli/cli-getting-started) を参照してください。
+
+> 📋 **Quick Reference**: command と shortcut の一覧は [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) を参照してください。
+
+---
+
+**[Chapter 01: First Steps に進む →](../01-setup-and-first-steps/README.md)**
