@@ -13,6 +13,28 @@ class Book:
     read: bool = False
 
 
+def get_book_statistics(books: List[Book]) -> dict[str, int | Book | None]:
+    """Return summary statistics for a list of books."""
+    if not books:
+        return {
+            "total_count": 0,
+            "read_count": 0,
+            "unread_count": 0,
+            "oldest_book": None,
+            "newest_book": None,
+        }
+
+    read_count = sum(1 for book in books if book.read)
+
+    return {
+        "total_count": len(books),
+        "read_count": read_count,
+        "unread_count": len(books) - read_count,
+        "oldest_book": min(books, key=lambda book: book.year),
+        "newest_book": max(books, key=lambda book: book.year),
+    }
+
+
 class BookCollection:
     def __init__(self):
         self.books: List[Book] = []
@@ -21,18 +43,21 @@ class BookCollection:
     def load_books(self):
         """Load books from the JSON file if it exists."""
         try:
-            with open(DATA_FILE, "r") as f:
+            with open(DATA_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 self.books = [Book(**b) for b in data]
         except FileNotFoundError:
             self.books = []
         except json.JSONDecodeError:
-            print("Warning: data.json is corrupted. Starting with empty collection.")
+            print(
+                "Warning: data.json is corrupted. "
+                "Starting with empty collection."
+            )
             self.books = []
 
     def save_books(self):
         """Save the current book collection to JSON."""
-        with open(DATA_FILE, "w") as f:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
             json.dump([asdict(b) for b in self.books], f, indent=2)
 
     def add_book(self, title: str, author: str, year: int) -> Book:

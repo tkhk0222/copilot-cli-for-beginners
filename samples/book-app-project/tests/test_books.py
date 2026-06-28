@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 import books
-from books import BookCollection
+from books import Book, BookCollection, get_book_statistics
 
 
 @pytest.fixture(autouse=True)
@@ -51,3 +51,31 @@ def test_remove_book_invalid():
     collection = BookCollection()
     result = collection.remove_book("Nonexistent Book")
     assert result is False
+
+
+def test_get_book_statistics():
+    stats = get_book_statistics(
+        [
+            Book("The Hobbit", "J.R.R. Tolkien", 1937, read=True),
+            Book("Dune", "Frank Herbert", 1965, read=False),
+            Book("Project Hail Mary", "Andy Weir", 2021, read=True),
+        ]
+    )
+
+    assert stats["total_count"] == 3
+    assert stats["read_count"] == 2
+    assert stats["unread_count"] == 1
+    assert stats["oldest_book"].title == "The Hobbit"
+    assert stats["newest_book"].title == "Project Hail Mary"
+
+
+def test_get_book_statistics_empty_list():
+    stats = get_book_statistics([])
+
+    assert stats == {
+        "total_count": 0,
+        "read_count": 0,
+        "unread_count": 0,
+        "oldest_book": None,
+        "newest_book": None,
+    }
