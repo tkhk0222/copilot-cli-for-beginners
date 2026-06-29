@@ -1,8 +1,8 @@
 <!--
 ---
 id: CopilotCLI-05
-title: !translate Automate Repetitive Tasks
-description: !translate Create and use Agent Skills so GitHub Copilot CLI can apply task-specific instructions and team best practices automatically.
+title: !translate 繰り返し作業を自動化する
+description: !translate Agent Skills を作成して使い、GitHub Copilot CLI がタスク固有の instructions や team の best practices を自動で適用できるようにします。
 audience: Developers / Students / Terminal users
 slug: automate-repetitive-tasks
 weight: 6
@@ -11,110 +11,105 @@ weight: 6
 
 ![Chapter 05: Skills System](assets/chapter-header.png)
 
-> **What if Copilot could automatically apply your team's best practices without you having to explain them every time?**
+> **毎回説明しなくても、Copilot が team の best practices を自動で適用してくれたらどうでしょうか？**
 
-In this chapter, you'll learn about Agent Skills: folders of instructions that Copilot automatically loads when relevant to your task. While agents change *how* Copilot thinks, skills teach Copilot *specific ways to complete tasks*. You'll create a security audit skill that Copilot applies whenever you ask about security, build team-standard review criteria that ensure consistent code quality, and learn how skills work across Copilot CLI, VS Code, and the GitHub Copilot cloud agent.
+この章では Agent Skills について学びます。これは、あなたの task に関連するときに Copilot が自動で読み込む instructions の folder です。agents が Copilot の *考え方* を変えるのに対し、skills は *特定の task をどう完了するか* を教えます。security について質問したときに Copilot が適用する security audit skill を作り、安定した code quality を保つための team 標準 review 基準を作り、さらに skills が Copilot CLI、VS Code、GitHub Copilot cloud agent でどう動くかも学びます。
 
+## 🎯 学習目標
 
-## 🎯 Learning Objectives
+この章を終えるころには、次のことができるようになります。
 
-By the end of this chapter, you'll be able to:
+- Agent Skills の仕組みと使いどころを理解する
+- SKILL.md file で custom skills を作成する
+- 共有 repository の community skills を使う
+- skills / agents / MCP の使い分けを理解する
 
-- Understand how Agent Skills work and when to use them
-- Create custom skills with SKILL.md files
-- Use community skills from shared repositories
-- Know when to use skills vs agents vs MCP
-
-> ⏱️ **Estimated Time**: ~55 minutes (20 min reading + 35 min hands-on)
+> ⏱️ **想定時間**: 約 55 分（読む時間 20 分 + hands-on 35 分）
 
 ---
 
-## 🧩 Real-World Analogy: Power Tools
+## 🧩 現実世界のたとえ: Power Tools
 
-A general-purpose drill is useful, but specialized attachments make it powerful. 
-<img src="assets/power-tools-analogy.png" alt="Power Tools - Skills Extend Copilot's Capabilities" width="800"/>
+汎用的な drill だけでも便利ですが、用途に応じた attachment を付けることで、もっと強力になります。
+<img src="assets/power-tools-analogy.png" alt="Power Tools - Skills が Copilot の capabilities を拡張する" width="800"/>
 
+skills も同じです。作業に応じて drill bit を付け替えるように、Copilot にも task ごとの skills を追加できます。
 
-Skills work the same way. Just like swapping drill bits for different jobs, you can add skills to Copilot for different tasks:
-
-| Skill Attachment | Purpose |
+| Skill Attachment | 用途 |
 |------------|---------|
-| `commit` | Generate consistent commit messages |
-| `security-audit` | Check for OWASP vulnerabilities |
-| `generate-tests` | Create comprehensive pytest tests |
-| `code-checklist` | Apply team code quality standards |
+| `commit` | 一貫した commit message を生成する |
+| `security-audit` | OWASP vulnerability を確認する |
+| `generate-tests` | 包括的な pytest tests を作成する |
+| `code-checklist` | team の code quality 基準を適用する |
 
-
-
-*Skills are specialized attachments that extend what Copilot can do*
+*skills は、Copilot にできることを広げる専門的な attachment です*
 
 ---
 
-# How Skills Work
+# Skills の仕組み
 
-<img src="assets/how-skills-work.png" alt="Glowing RPG-style skill icons connected by light trails on a starfield background representing Copilot skills" width="800"/>
+<img src="assets/how-skills-work.png" alt="Copilot skills を表す、光る RPG 風 skill icon が星空の背景に光の軌跡でつながっている図" width="800"/>
 
-Learn what skills are, why they matter, and how they differ from agents and MCP.
+skills とは何か、なぜ重要なのか、そして agents や MCP とどう違うのかを学びましょう。
 
 ---
 
-## *New to Skills?* Start Here!
+## *Skills は初めてですか？* ここから始めましょう
 
-1. **See what skills are already available:**
+1. **すでに使える skills を確認する**
    ```bash
    copilot
    > /skills list
    ```
-   This shows all skills Copilot can find, including any **built-in skills** that ship with the CLI itself, plus skills from your project and personal folders.
+   これで Copilot が見つけられるすべての skills が表示されます。CLI 自体に含まれている **built-in skills** に加え、project folder や personal folder にある skills も含まれます。
 
-   > 💡 **Built-in skills**: The Copilot CLI comes with skills pre-installed out of the box. For example, the `customizing-copilot-cloud-agents-environment` skill provides a guide for customizing the Copilot cloud agent's environment. You don't need to create or install anything to use these. Run `/skills list` to see what's available.
+   > 💡 **Built-in skills**: Copilot CLI には、最初から使える skills が同梱されています。たとえば `customizing-copilot-cloud-agents-environment` skill は、Copilot cloud agent の environment を custom するための guide を提供します。これらを使うために自分で作成したり install したりする必要はありません。`/skills list` を実行して、何が使えるか確認してください。
 
-2. **Look at a real skill file:** Check out our provided [code-checklist SKILL.md](../.github/skills/code-checklist/SKILL.md) to see the pattern. It's just YAML frontmatter plus markdown instructions.
+2. **実際の skill file を見る**: 用意済みの [code-checklist SKILL.md](../.github/skills/code-checklist/SKILL.md) を確認してください。YAML frontmatter と markdown instructions だけのシンプルな構成です。
 
-3. **Understand the core concept:** Skills are task-specific instructions that Copilot loads *automatically* when your prompt matches the skill's description. You don't need to activate them, just ask naturally.
+3. **中核となる考え方を理解する**: skills は task 固有の instructions で、prompt が skill の description と一致すると Copilot が *自動的に* 読み込みます。手動で有効化する必要はなく、自然に依頼するだけで動きます。
 
+## Skills を理解する
 
-## Understanding Skills
-
-Agent Skills are folders containing instructions, scripts, and resources that Copilot **automatically loads when relevant** to your task. Copilot reads your prompt, checks if any skills match, and applies the relevant instructions automatically.
+Agent Skills は、instructions、scripts、resources をまとめた folder で、task に **関連するとき自動で読み込まれます**。Copilot は prompt を読み、skill が一致するかを確認し、関係する instructions を自動で適用します。
 
 ```bash
 copilot
 
-> Check books.py against our quality checklist
-# Copilot detects this matches your "code-checklist" skill
-# and automatically applies its Python quality checklist
+> books.py を quality checklist に照らして確認して
+# Copilot はこれが "code-checklist" skill に一致すると判断し
+# Python quality checklist を自動で適用する
 
-> Generate tests for the BookCollection class
-# Copilot loads your "pytest-gen" skill
-# and applies your preferred test structure
+> BookCollection class の tests を生成して
+# Copilot は "pytest-gen" skill を読み込み
+# 好みの test structure を適用する
 
-> What are the code quality issues in this file?
-# Copilot loads your "code-checklist" skill
-# and checks against your team's standards
+> この file の code quality 上の問題は何？
+# Copilot は "code-checklist" skill を読み込み
+# team の standards に照らして確認する
 ```
 
-> 💡 **Key Insight**: Skills are **automatically triggered** based on your prompt matching the skill's description. Just ask naturally and Copilot applies relevant skills behind the scenes. You can also invoke skills directly as well which you'll learn about next.
+> 💡 **Key Insight**: skills は、prompt が skill の description に一致すると **自動 trigger** されます。自然に依頼するだけで、Copilot が裏側で関連する skills を適用します。後で学ぶように、skills を直接呼び出すこともできます。
 
-> 🧰 **Ready-to-use templates**: Check out the [.github/skills](../.github/skills/) folder for simple copy-paste skills you can try out.
+> 🧰 **すぐ使える template**: そのまま copy-paste して試せる簡単な skills は [.github/skills](../.github/skills/) folder を見てください。
 
-### Direct Slash Command Invocation
+### Slash Command で直接呼び出す
 
-While auto-triggering is the primary way skills work, you can also **invoke skills directly** using their name as a slash command:
+skills の基本は auto-trigger ですが、名前を slash command として使って **直接呼び出す** こともできます。
 
 ```bash
-> /generate-tests Create tests for the user authentication module
+> /generate-tests user authentication module の tests を作成して
 
-> /code-checklist Check books.py for code quality issues
+> /code-checklist books.py の code quality issues を確認して
 
-> /security-audit Check the API endpoints for vulnerabilities
+> /security-audit API endpoints の vulnerability を確認して
 ```
 
-This gives you explicit control when you want to ensure a specific skill is used.
+これにより、特定の skill を確実に使いたいときに明示的に制御できます。
 
-#### Combining Multiple Skills in One Message
+#### 1 つの message で複数の skills を組み合わせる
 
-You can invoke **more than one skill in a single message**, and the skill slash command can appear anywhere in your prompt — not just at the beginning. This is handy when you want two different checks done in one go:
+**1 つの message の中で複数の skills を呼び出す** こともできます。skill の slash command は prompt の先頭だけでなく、文の途中や末尾にも書けます。異なる 2 つの確認をまとめて行いたいときに便利です。
 
 ```bash
 > Check @samples/book-app-project/book_app.py with /code-checklist and also run /generate-tests for it
@@ -122,19 +117,19 @@ You can invoke **more than one skill in a single message**, and the skill slash 
 > Review the auth module /security-audit then /code-checklist the result
 ```
 
-Copilot will apply each named skill in the same response, saving you from sending multiple separate messages.
+Copilot は、指定された各 skill を同じ response の中で適用するので、message を分けて何度も送る必要がありません。
 
-> 💡 **Tip**: Put the skill slash commands wherever they feel most natural in your sentence. You can put them at the start, middle, or end of your message.
+> 💡 **Tip**: skill の slash command は、文の中で自然に置ける場所に書いて構いません。先頭、中間、末尾のどこでも使えます。
 
-> 📝 **Skills vs Agents Invocation**: Don't confuse skill invocation with agent invocation:
-> - **Skills**: `/skill-name <prompt>`, e.g., `/code-checklist Check this file`
-> - **Agents**: `/agent` (select from list) or `copilot --agent <name>` (command line)
+> 📝 **Skills と Agents の呼び出しの違い**: skill の呼び出しと agent の呼び出しは混同しないでください。
+> - **Skills**: `/skill-name <prompt>` 例: `/code-checklist Check this file`
+> - **Agents**: `/agent`（一覧から選択）または `copilot --agent <name>`（command line）
 >
-> If you have both a skill and an agent with the same name (e.g., "code-reviewer"), typing `/code-reviewer` invokes the **skill**, not the agent.
+> もし同じ名前の skill と agent（例: `code-reviewer`）が両方ある場合、`/code-reviewer` と入力すると呼ばれるのは **skill** であり、agent ではありません。
 
-### How Do I Know a Skill Was Used?
+### Skill が使われたかどうかを知るには？
 
-You can ask Copilot directly:
+Copilot に直接たずねられます。
 
 ```bash
 > What skills did you use for that response?
@@ -144,70 +139,71 @@ You can ask Copilot directly:
 
 ### Skills vs Agents vs MCP
 
-Skills are just one piece of GitHub Copilot's extensibility model. Here's how they compare to agents and MCP servers.
+skills は、GitHub Copilot の拡張モデルの一部にすぎません。agents や MCP server とどう違うのかを見てみましょう。
 
-> *Don't worry about MCP quite yet. We'll cover it in [Chapter 06](../06-mcp-servers/). It's included here so you can see how skills fit into the overall picture.*
+> *MCP についてはまだ気にしなくて大丈夫です。[Chapter 06](../06-mcp-servers/) で詳しく扱います。ここでは、skills が全体像のどこに位置するのかを見せるためにだけ登場させています。*
 
-<img src="assets/skills-agents-mcp-comparison.png" alt="Comparison diagram showing the differences between Agents, Skills, and MCP Servers and how they combine into your workflow" width="800"/>
+<img src="assets/skills-agents-mcp-comparison.png" alt="Agents、Skills、MCP Servers の違いと、それらが workflow の中でどう組み合わさるかを示す比較 diagram" width="800"/>
 
-| Feature | What It Does | When to Use |
+| Feature | できること | 使う場面 |
 |---------|--------------|-------------|
-| **Agents** | Changes how AI thinks | Need specialized expertise across many tasks |
-| **Skills** | Provides task-specific instructions | Specific, repeatable tasks with detailed steps |
-| **MCP** | Connects external services | Need live data from APIs |
+| **Agents** | AI の考え方を変える | 多くの task をまたいで専門性が必要なとき |
+| **Skills** | task 固有の instructions を与える | 手順が明確で繰り返し発生する task |
+| **MCP** | 外部 service と接続する | API から live data を取得したいとき |
 
-Use agents for broad expertise, skills for specific task instructions, and MCP for external data. An agent can use one or more skills during a conversation. For example, when you ask an agent to check your code, it might apply both a `security-audit` skill and a `code-checklist` skill automatically.
+幅広い専門性には agents、個別 task の instructions には skills、外部 data には MCP を使います。1 つの agent が conversation 中に 1 つ以上の skill を使うこともあります。たとえば code の確認を agent に頼むと、`security-audit` skill と `code-checklist` skill の両方が自動適用されることがあります。
 
-> 📚 **Learn More**: See the official [About Agent Skills](https://docs.github.com/copilot/concepts/agents/about-agent-skills) documentation for the complete reference on skill formats and best practices.
+> 📚 **Learn More**: skill format や best practices の完全な reference は、公式の [About Agent Skills](https://docs.github.com/copilot/concepts/agents/about-agent-skills) を参照してください。
 
 ---
 
-## From Manual Prompts to Automatic Expertise
+## 手動 prompt から自動化された専門知識へ
 
-Before diving into how to create skills, let's see *why* they're worth learning. Once you see the consistency gains, the "how" will make more sense.
+skills の作り方に入る前に、まず *なぜ* 学ぶ価値があるのかを見ておきましょう。一貫性の向上が見えると、「どう作るか」も理解しやすくなります。
 
-### Before Skills: Inconsistent Reviews
+### Skills がない場合: review が安定しない
 
-Every code review, you might forget something:
-
-```bash
-copilot
-
-> Review this code for issues
-# Generic review - might miss your team's specific concerns
-```
-
-Or you write a long prompt every time:
-
-```bash
-> Review this code checking for bare except clauses, missing type hints,
-> mutable default arguments, missing context managers for file I/O,
-> functions over 50 lines, print statements in production code...
-```
-
-Time: **30+ seconds** to type. Consistency: **varies by memory**.
-
-### After Skills: Automatic Best Practices
-
-With a `code-checklist` skill installed, just ask naturally:
+code review のたびに、何かを見落としてしまうかもしれません。
 
 ```bash
 copilot
 
-> Check the book collection code for quality issues
+> この code の問題を review して
+# generic な review なので、team 固有の観点を見逃すかもしれない
 ```
 
-**What happens behind the scenes**:
-1. Copilot sees "code quality" and "issues" in your prompt
-2. Checks skill descriptions, finds your `code-checklist` skill matches
-3. Automatically loads your team's quality checklist
-4. Applies all checks without you listing them
+あるいは毎回、長い prompt を自分で書くことになります。
 
-<img src="assets/skill-auto-discovery-flow.png" alt="How Skills Auto-Trigger - 4-step flow showing how Copilot automatically matches your prompt to the right skill" width="800"/>
+```bash
+> bare except clauses、missing type hints、
+> mutable default arguments、file I/O での missing context managers、
+> 50 lines を超える functions、production code の print statements...
+> を確認しながらこの code を review して
+```
 
-*Just ask naturally. Copilot matches your prompt to the right skill and applies it automatically.*
+時間: **入力に 30+ 秒**。一貫性: **記憶頼みでばらつく**。
 
-**Output**:
+### Skills がある場合: best practices が自動適用される
+
+`code-checklist` skill が install されていれば、自然にこう頼むだけです。
+
+```bash
+copilot
+
+> book collection の code に quality issues がないか確認して
+```
+
+**裏側で起きていること**:
+1. Copilot が prompt 内の "code quality" や "issues" を見る
+2. skill の description を確認し、`code-checklist` skill が一致すると判断する
+3. team の quality checklist を自動で読み込む
+4. 自分で列挙しなくても、すべての確認項目を適用する
+
+<img src="assets/skill-auto-discovery-flow.png" alt="Skills の auto-trigger の仕組み - Copilot が prompt を適切な skill に自動で対応付ける 4-step flow" width="800"/>
+
+*自然に依頼するだけで大丈夫です。Copilot が prompt に合う skill を見つけて自動適用します。*
+
+**出力例**:
 ```
 ## Code Checklist: books.py
 
@@ -231,24 +227,24 @@ copilot
 3 items need attention before merge
 ```
 
-**The difference**: Your team's standards are applied automatically, every time, without typing them out.
+**違い**: team の standards が、毎回自動で、打ち込まなくても適用されます。
 
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際の動きを見る</summary>
 
 ![Skill Trigger Demo](assets/skill-trigger-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*demo の出力は環境によって変わります。使用する model、tools、response はここに示したものと異なる場合があります。*
 
 </details>
 
 ---
 
-## Consistency at Scale: Team PR Review Skill
+## 大規模でも一貫性を保つ: Team PR Review Skill
 
-Imagine your team has a 10-point PR checklist. Without a skill, every developer must remember all 10 points, and someone always forgets one of them. With a `pr-review` skill, the entire team gets consistent reviews:
+team に 10 項目の PR checklist があると想像してください。skill がなければ、各 developer がその 10 項目を覚えておく必要があり、毎回だれかが 1 つくらい見落とします。`pr-review` skill があれば、team 全体で一貫した review を行えます。
 
 ```bash
 copilot
@@ -256,7 +252,7 @@ copilot
 > Can you review this PR?
 ```
 
-Copilot automatically loads your team's `pr-review` skill and checks all 10 points:
+Copilot は team の `pr-review` skill を自動で読み込み、10 項目すべてを確認します。
 
 ```
 PR Review: feature/user-auth
@@ -280,55 +276,55 @@ PR Review: feature/user-auth
 - [FAIL] API changes need OpenAPI spec update
 ```
 
-**The power**: Every team member applies the same standards automatically. New hires don't need to memorize the checklist because the skill handles it.
+**この仕組みの強み**: team の誰もが同じ standards を自動で適用できます。新しく参加した人も checklist を暗記する必要はなく、skill がそれを担ってくれます。
 
 ---
 
-# Creating Custom Skills
+# Custom Skills を作る
 
-<img src="assets/creating-managing-skills.png" alt="Human and robotic hands building a wall of glowing LEGO-like blocks representing skill creation and management" width="800"/>
+<img src="assets/creating-managing-skills.png" alt="skill の作成と管理を表す、光る LEGO のような block の壁を一緒に組み立てる human と robotic hand" width="800"/>
 
-Build your own skills from SKILL.md files.
+SKILL.md files から、自分だけの skills を作ってみましょう。
 
 ---
 
-## Skill Locations
+## Skill の保存場所
 
-Skills are stored in `.github/skills/` (project-specific) or `~/.copilot/skills/` (user level).
+skills は `.github/skills/`（project 固有）または `~/.copilot/skills/`（user level）に保存します。
 
-### How Copilot Finds Skills
+### Copilot が Skill を見つける仕組み
 
-Copilot automatically scans these locations for skills:
+Copilot は次の場所を自動で scan して skills を見つけます。
 
-| Location | Scope |
+| 場所 | 適用範囲 |
 |----------|-------|
-| `.github/skills/` | Project-specific (shared with team via git) |
-| `~/.copilot/skills/` | User-specific (your personal skills) |
+| `.github/skills/` | project 固有（git 経由で team と共有） |
+| `~/.copilot/skills/` | user 固有（個人用 skills） |
 
-### Skill Structure
+### Skill の構造
 
-Each skill lives in its own folder with a `SKILL.md` file. You can optionally include scripts, examples, or other resources:
+各 skill は専用の folder に置かれ、その中に `SKILL.md` file があります。必要に応じて scripts、examples、その他の resources を含めることもできます。
 
 ```
 .github/skills/
 └── my-skill/
-    ├── SKILL.md           # Required: Skill definition and instructions
-    ├── examples/          # Optional: Example files Copilot can reference
+    ├── SKILL.md           # Required: Skill 定義と instructions
+    ├── examples/          # Optional: Copilot が参照できる example files
     │   └── sample.py
-    └── scripts/           # Optional: Scripts the skill can use
+    └── scripts/           # Optional: skill が利用できる scripts
         └── validate.sh
 ```
 
-> 💡 **Tip**: The directory name should match the `name` in your SKILL.md frontmatter (lowercase with hyphens).
+> 💡 **Tip**: directory 名は、SKILL.md frontmatter 内の `name` と一致させるのが理想です（小文字 + hyphen）。
 
 ### SKILL.md Format
 
-Skills use a simple markdown format with YAML frontmatter:
+skills は、YAML frontmatter を持つシンプルな markdown format で定義します。
 
 ```markdown
 ---
 name: code-checklist
-description: Comprehensive code quality checklist with security, performance, and maintainability checks
+description: security、performance、maintainability を確認する包括的な code quality checklist
 license: MIT
 ---
 
@@ -364,27 +360,27 @@ Provide issues as a numbered list with severity:
 
 **YAML Properties:**
 
-| Property | Required | Description |
+| Property | 必須 | 説明 |
 |----------|----------|-------------|
-| `name` | **Yes** | Unique identifier (lowercase, hyphens for spaces) |
-| `description` | **Yes** | What the skill does and when Copilot should use it |
-| `license` | No | License that applies to this skill |
+| `name` | **Yes** | 一意な identifier（小文字、space の代わりに hyphen） |
+| `description` | **Yes** | skill が何をするか、そして Copilot がいつ使うべきか |
+| `license` | No | この skill に適用される license |
 
-> 📖 **Official docs**: [About Agent Skills](https://docs.github.com/copilot/concepts/agents/about-agent-skills)
+> 📖 **公式ドキュメント**: [About Agent Skills](https://docs.github.com/copilot/concepts/agents/about-agent-skills)
 
-### Creating Your First Skill
+### 最初の Skill を作る
 
-Let's build a security audit skill that checks for OWASP Top 10 vulnerabilities:
+OWASP Top 10 vulnerabilities を確認する security audit skill を作ってみましょう。
 
 ```bash
-# Create skill directory
+# skill directory を作成
 mkdir -p .github/skills/security-audit
 
-# Create the SKILL.md file
+# SKILL.md file を作成
 cat > .github/skills/security-audit/SKILL.md << 'EOF'
 ---
 name: security-audit
-description: Security-focused code review checking OWASP (Open Web Application Security Project) Top 10 vulnerabilities
+description: OWASP (Open Web Application Security Project) Top 10 vulnerabilities を確認する security-focused code review
 ---
 
 # Security Audit
@@ -422,15 +418,15 @@ For each issue found, provide:
 4. Recommended fix
 EOF
 
-# Test your skill (skills load automatically based on your prompt)
+# skill を test する（skills は prompt に応じて自動で読み込まれる）
 copilot
 
-> @samples/book-app-project/ Check this code for security vulnerabilities
-# Copilot detects "security vulnerabilities" matches your skill
-# and automatically applies its OWASP checklist
+> @samples/book-app-project/ この code に security vulnerabilities がないか確認して
+# Copilot は "security vulnerabilities" が skill に一致すると判断し
+# OWASP checklist を自動で適用する
 ```
 
-**Expected output** (your results will vary):
+**想定される出力**（結果は環境によって異なります）:
 
 ```
 Security Audit: book-app-project
@@ -449,9 +445,9 @@ Security Audit: book-app-project
 
 ---
 
-## Writing Good Skill Descriptions
+## 良い Skill Description の書き方
 
-The `description` field in your SKILL.md is crucial! It's how Copilot decides whether to load your skill:
+SKILL.md の `description` field はとても重要です。Copilot が skill を読み込むべきかどうかを判断する手がかりになるからです。
 
 ```markdown
 ---
@@ -462,46 +458,46 @@ description: Use for security reviews, vulnerability scanning,
 ---
 ```
 
-> 💡 **Tip**: Include keywords that match how you naturally ask questions. If you say "security review," include "security review" in the description.
+> 💡 **Tip**: 自分が普段どう質問するかに合う keyword を含めてください。たとえば "security review" と言いがちなら、description にも "security review" を入れておくとよいです。
 
-### Combining Skills with Agents
+### Skills と Agents を組み合わせる
 
-Skills and agents work together. The agent provides expertise, the skill provides specific instructions:
+skills と agents は一緒に使えます。agent が専門性を与え、skill が具体的な instructions を与えます。
 
 ```bash
-# Start with a code-reviewer agent
+# code-reviewer agent から始める
 copilot --agent code-reviewer
 
-> Check the book app for quality issues
-# code-reviewer agent's expertise combines
-# with your code-checklist skill's checklist
+> book app の quality issues を確認して
+# code-reviewer agent の専門性と
+# code-checklist skill の checklist が組み合わさる
 ```
 
 ---
 
-# Managing and Sharing Skills
+# Skills を管理・共有する
 
-Discover installed skills, find community skills, and share your own.
+install 済み skills の確認、community skills の発見、自分の skill の共有方法を学びましょう。
 
-<img src="assets/managing-sharing-skills.png" alt="Managing and Sharing Skills - showing the discover, use, create, and share cycle for CLI skills" width="800" />
+<img src="assets/managing-sharing-skills.png" alt="CLI skills の discover、use、create、share の cycle を示す Managing and Sharing Skills の図" width="800" />
 
 ---
 
-## Managing Skills with the `/skills` Command
+## `/skills` Command で Skills を管理する
 
-Use the `/skills` command to manage your installed skills:
+install した skills の管理には `/skills` command を使います。
 
-| Command | What It Does |
+| Command | できること |
 |---------|--------------|
-| `/skills list` | Show all installed skills |
-| `/skills info <name>` | Get details about a specific skill |
-| `/skills add <name>` | Enable a skill (from a repository or marketplace) |
-| `/skills remove <name>` | Disable or uninstall a skill |
-| `/skills reload` | Reload skills after editing SKILL.md files |
+| `/skills list` | install 済み skills をすべて表示する |
+| `/skills info <name>` | 特定の skill の詳細を表示する |
+| `/skills add <name>` | skill を有効化する（repository または marketplace から） |
+| `/skills remove <name>` | skill を無効化または uninstall する |
+| `/skills reload` | SKILL.md files を編集した後に skills を再読み込みする |
 
-> 💡 **Remember**: You don't need to "activate" skills for each prompt. Once installed, skills are **automatically triggered** when your prompt matches their description. These commands are for managing which skills are available, not for using them.
+> 💡 **覚えておきたい点**: 各 prompt ごとに skills を「有効化」する必要はありません。install されていれば、prompt が description と一致したときに **自動 trigger** されます。これらの commands は、skills を使うためのものではなく、どの skills を利用可能にするかを管理するためのものです。
 
-### Example: View Your Skills
+### 例: 自分の Skills を見る
 
 ```bash
 copilot
@@ -525,102 +521,102 @@ Description: Security-focused code review checking OWASP Top 10 vulnerabilities
 ---
 
 <details>
-<summary>See it in action!</summary>
+<summary>実際の動きを見る</summary>
 
 ![List Skills Demo](assets/list-skills-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*demo の出力は環境によって変わります。使用する model、tools、response はここに示したものと異なる場合があります。*
 
 </details>
 
 ---
 
-### When to Use `/skills reload`
+### `/skills reload` を使うタイミング
 
-After creating or editing a skill's SKILL.md file, run `/skills reload` to pick up the changes without restarting Copilot:
+skill の SKILL.md file を作成または編集した後は、Copilot を再起動しなくても変更を反映できるように `/skills reload` を実行します。
 
 ```bash
-# Edit your skill file
-# Then in Copilot:
+# skill file を編集
+# その後 Copilot 内で:
 > /skills reload
 Skills reloaded successfully.
 ```
 
-> 💡 **Good to know**: Skills remain effective even after using `/compact` to summarize your conversation history. No need to reload after compacting.
+> 💡 **知っておくと便利**: conversation history を要約する `/compact` を使った後でも、skills は引き続き有効です。compact のたびに reload し直す必要はありません。
 
 ---
 
-## Finding and Using Community Skills
+## Community Skills を見つけて使う
 
-### Using Plugins to Install Skills
+### Plugins を使って Skills を install する
 
-> 💡 **What are plugins?** Plugins are installable packages that can bundle skills, agents, and MCP server configurations together. Think of them as "app store" extensions for Copilot CLI.
+> 💡 **plugins とは？** plugins は、skills、agents、MCP server configurations をまとめて配布できる install 可能 package です。Copilot CLI のための "app store" 拡張のようなものと考えてください。
 
-The `/plugin` command lets you browse and install these packages:
+`/plugin` command を使うと、こうした package を参照して install できます。
 
 ```bash
 copilot
 
 > /plugin list
-# Shows installed plugins
+# install 済み plugins を表示
 
 > /plugin marketplace
-# Browse available plugins
+# 利用可能な plugins を参照
 
 > /plugin install <plugin-name>
-# Install a plugin from the marketplace
+# marketplace から plugin を install
 ```
 
-To keep your local plugin catalog current, refresh it with:
+local の plugin catalog を最新状態に保つには、次を実行します。
 
 ```bash
 copilot plugin marketplace update
 ```
 
-Plugins can bundle multiple capabilities together. A single plugin might include related skills, agents, and MCP server configurations that work together.
+plugins は複数の capability をまとめて配布できます。1 つの plugin に、互いに連携する skills、agents、MCP server configurations が含まれることもあります。
 
 ### Community Skill Repositories
 
-Pre-made skills are also available from community repositories:
+既製の skills は community repositories からも入手できます。
 
-- **[Awesome Copilot](https://github.com/github/awesome-copilot)** - Official GitHub Copilot resources including skills documentation and examples
+- **[Awesome Copilot](https://github.com/github/awesome-copilot)** - skills の documentation や examples を含む公式 GitHub Copilot resources
 
-### Installing a Community Skill with GitHub CLI
+### GitHub CLI で Community Skill を install する
 
-The easiest way to install a skill from a GitHub repository is using the `gh skill install` command (requires [GitHub CLI v2.90.0+](https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli/)):
+GitHub repository から skill を install する最も簡単な方法は、`gh skill install` command を使うことです（[GitHub CLI v2.90.0+](https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli/) が必要）。
 
 ```bash
-# Browse and interactively select a skill from awesome-copilot
+# awesome-copilot から参照して対話的に skill を選ぶ
 gh skill install github/awesome-copilot
 
-# Or install a specific skill directly
+# または特定の skill を直接 install する
 gh skill install github/awesome-copilot ai-ready
 
-# Install for personal use across all projects (user scope)
+# すべての project で使える個人用として install する（user scope）
 gh skill install github/awesome-copilot ai-ready --scope user
 ```
 
-> ⚠️ **Review before installing**: Always read a skill's `SKILL.md` before installing it. Skills control what Copilot does, and a malicious skill could instruct it to run harmful commands or modify code in unexpected ways.
+> ⚠️ **install 前に確認する**: skill を install する前に、必ずその `SKILL.md` を読んでください。skills は Copilot の動きを制御するため、悪意ある skill であれば有害な command を実行させたり、想定外の code 変更を指示したりする可能性があります。
 
 ---
 
 # Practice
 
-<img src="../assets/practice.png" alt="Warm desk setup with monitor showing code, lamp, coffee cup, and headphones ready for hands-on practice" width="800"/>
+<img src="../assets/practice.png" alt="monitor に code が表示され、lamp、coffee cup、headphones が並ぶ、hands-on practice 向けの温かみある desk setup" width="800"/>
 
-Apply what you've learned by building and testing your own skills.
+学んだ内容を使って、自分の skills を作り、test してみましょう。
 
 ---
 
-## ▶️ Try It Yourself
+## ▶️ 自分で試してみよう
 
-### Build More Skills
+### さらに Skills を作る
 
-Here are two more skills showing different patterns. Follow the same `mkdir` + `cat` workflow from "Creating Your First Skill" above or copy and paste the skills into the proper location. More examples are available in [.github/skills](../.github/skills).
+次の 2 つは、異なる pattern を示す追加の skills です。上の「最初の Skill を作る」で紹介した `mkdir` + `cat` の workflow をそのまま使うか、適切な場所に copy-paste してください。ほかの example は [.github/skills](../.github/skills) にあります。
 
 ### pytest Test Generation Skill
 
-A skill that ensures consistent pytest structure across your codebase:
+codebase 全体で一貫した pytest structure を保つための skill です。
 
 ```bash
 mkdir -p .github/skills/pytest-gen
@@ -628,7 +624,7 @@ mkdir -p .github/skills/pytest-gen
 cat > .github/skills/pytest-gen/SKILL.md << 'EOF'
 ---
 name: pytest-gen
-description: Generate comprehensive pytest tests with fixtures and edge cases
+description: fixtures と edge cases を含む包括的な pytest tests を生成する
 ---
 
 # pytest Test Generation
@@ -659,7 +655,7 @@ EOF
 
 ### Team PR Review Skill
 
-A skill that enforces consistent PR review standards across your team:
+team 全体で一貫した PR review standards を適用するための skill です。
 
 ```bash
 mkdir -p .github/skills/pr-review
@@ -705,45 +701,45 @@ Provide results as:
 EOF
 ```
 
-### Go Further
+### さらに進める
 
-1. **Skill Creation Challenge**: Create a `quick-review` skill that does a 3-point checklist:
+1. **Skill Creation Challenge**: 3 項目だけを見る `quick-review` skill を作ってみましょう。
    - Bare except clauses
    - Missing type hints
    - Unclear variable names
 
-   Test it by asking: "Do a quick review of books.py"
+   次のように依頼して test します: `"Do a quick review of books.py"`
 
-2. **Skill Comparison**: Time yourself writing a detailed security review prompt manually. Then just ask "Check for security issues in this file" and let your security-audit skill load automatically. How much time did the skill save?
+2. **Skill Comparison**: 詳細な security review prompt を手書きするのにかかる時間を測ってみてください。その後、`"Check for security issues in this file"` とだけ依頼し、security-audit skill を自動で読み込ませます。skill によってどれだけ時間を節約できたでしょうか。
 
-3. **Team Skill Challenge**: Think about your team's code review checklist. Could you encode it as a skill? Write down 3 things the skill should always check.
+3. **Team Skill Challenge**: 自分の team の code review checklist を考えてみましょう。skill として表現できそうですか？ 常に確認したい項目を 3 つ書き出してみてください。
 
-**Self-Check**: You understand skills when you can explain why the `description` field matters (it's how Copilot decides whether to load your skill).
+**Self-Check**: `description` field がなぜ重要か説明できれば、skills を理解できています（Copilot が skill を読み込むかどうかを判断する材料だからです）。
 
 ---
 
 ## 📝 Assignment
 
-### Main Challenge: Build a Book Summary Skill
+### メイン課題: Book Summary Skill を作る
 
-The examples above created `pytest-gen` and `pr-review` skills. Now practice creating a completely different kind of skill: one for generating formatted output from data.
+上の examples では `pytest-gen` と `pr-review` skills を作りました。次はまったく別の種類の skill を作ってみましょう。data から整形済み output を生成する skill です。
 
-1. List your current skills: Run Copilot and pass it `/skills list`. You can also use `ls .github/skills/` to see project skills or `ls ~/.copilot/skills/` for personal skills.
-2. Create a `book-summary` skill at `.github/skills/book-summary/SKILL.md` that generates a formatted markdown summary of the book collection
-3. Your skill should have:
-   - Clear name and description (description is crucial for matching!)
-   - Specific formatting rules (e.g., markdown table with title, author, year, read status)
-   - Output conventions (e.g., use ✅/❌ for read status, sort by year)
-4. Test the skill: `@samples/book-app-project/data.json Summarize the books in this collection`
-5. Verify the skill auto-triggers by checking `/skills list`
-6. Try invoking it directly with `/book-summary Summarize the books in this collection`
+1. 現在の skills を一覧する: Copilot を起動して `/skills list` を実行します。project skills は `ls .github/skills/`、personal skills は `ls ~/.copilot/skills/` でも確認できます。
+2. `.github/skills/book-summary/SKILL.md` に `book-summary` skill を作成し、book collection の整形済み markdown summary を生成できるようにする
+3. skill に含める内容:
+   - 明確な name と description（description は matching にとても重要）
+   - 具体的な formatting rules（例: title、author、year、read status を含む markdown table）
+   - output conventions（例: read status に ✅/❌ を使う、year で sort する）
+4. skill を test する: `@samples/book-app-project/data.json Summarize the books in this collection`
+5. `/skills list` を確認し、skill が auto-trigger される前提を確認する
+6. `/book-summary Summarize the books in this collection` で直接呼び出してみる
 
-**Success criteria**: You have a working `book-summary` skill that Copilot automatically applies when you ask about the book collection.
+**成功条件**: book collection について依頼したとき、Copilot が自動適用できる `book-summary` skill が動作していること。
 
 <details>
-<summary>💡 Hints (click to expand)</summary>
+<summary>💡 ヒント（クリックで展開）</summary>
 
-**Starter template**: Create `.github/skills/book-summary/SKILL.md`:
+**Starter template**: `.github/skills/book-summary/SKILL.md` を作成します。
 
 ```markdown
 ---
@@ -770,52 +766,52 @@ Example:
 **Total: 2 books (1 read, 1 unread)**
 ```
 
-**Test it:**
+**Test する**
 ```bash
 copilot
 > @samples/book-app-project/data.json Summarize the books in this collection
-# The skill should auto-trigger based on the description match
+# description の match により skill が auto-trigger されるはず
 ```
 
-**If it doesn't trigger:** Try `/skills reload` then ask again.
+**もし trigger されない場合:** `/skills reload` を実行してから、もう一度試してください。
 
 </details>
 
 ### Bonus Challenge: Commit Message Skill
 
-1. Create a `commit-message` skill that generates conventional commit messages with a consistent format
-2. Test it by staging a change and asking: "Generate a commit message for my staged changes"
-3. Document your skill and share it on GitHub with the `copilot-skill` topic
+1. 一貫した format の conventional commit messages を生成する `commit-message` skill を作る
+2. 変更を stage したうえで、`"Generate a commit message for my staged changes"` と依頼して test する
+3. skill を documentation にまとめ、GitHub で `copilot-skill` topic を付けて共有する
 
 ---
 
 <details>
-<summary>🔧 <strong>Common Mistakes & Troubleshooting</strong> (click to expand)</summary>
+<summary>🔧 <strong>よくあるミスと troubleshooting</strong>（クリックで展開）</summary>
 
-### Common Mistakes
+### よくあるミス
 
-| Mistake | What Happens | Fix |
+| Mistake | 起きること | 対処法 |
 |---------|--------------|-----|
-| Naming the file something other than `SKILL.md` | Skill won't be recognized | The file must be named exactly `SKILL.md` |
-| Vague `description` field | Skill never gets loaded automatically | Description is the PRIMARY discovery mechanism. Use specific trigger words |
-| Missing `name` or `description` in frontmatter | Skill fails to load | Add both fields in YAML frontmatter |
-| Wrong folder location | Skill not found | Use `.github/skills/skill-name/` (project) or `~/.copilot/skills/skill-name/` (personal) |
+| `SKILL.md` 以外の名前を file に付ける | skill が認識されない | file 名は必ず正確に `SKILL.md` にする |
+| `description` field が曖昧 | skill が自動で読み込まれない | description は主要な discovery 手段。具体的な trigger word を使う |
+| frontmatter に `name` または `description` がない | skill の読み込みに失敗する | YAML frontmatter に両方の field を追加する |
+| folder の位置が違う | skill が見つからない | `.github/skills/skill-name/`（project）または `~/.copilot/skills/skill-name/`（personal）を使う |
 
 ### Troubleshooting
 
-**Skill not being used** - If Copilot isn't using your skill when expected:
+**skill が使われない** - 期待どおり Copilot が skill を使わないときは、次を確認してください。
 
-1. **Check the description**: Does it match how you're asking?
+1. **description を確認する**: 自分の頼み方と一致していますか？
    ```markdown
-   # Bad: Too vague
+   # Bad: 曖昧すぎる
    description: Reviews code
 
-   # Good: Includes trigger words
+   # Good: trigger word を含んでいる
    description: Use for code reviews, checking code quality,
      finding bugs, security issues, and best practice violations
    ```
 
-2. **Verify the file location**:
+2. **file の配置場所を確認する**:
    ```bash
    # Project skills
    ls .github/skills/
@@ -824,7 +820,7 @@ copilot
    ls ~/.copilot/skills/
    ```
 
-3. **Check SKILL.md format**: Frontmatter is required:
+3. **SKILL.md format を確認する**: frontmatter は必須です。
    ```markdown
    ---
    name: skill-name
@@ -834,34 +830,34 @@ copilot
    # Instructions here
    ```
 
-**Skill not appearing** - Verify the folder structure:
+**skill が表示されない** - folder structure が正しいか確認してください。
 ```
 .github/skills/
 └── my-skill/           # Folder name
-    └── SKILL.md        # Must be exactly SKILL.md (case-sensitive)
+    └── SKILL.md        # 必ず正確に SKILL.md（case-sensitive）
 ```
 
-Run `/skills reload` after creating or editing skills to ensure changes are picked up.
+skill を作成または編集した後は、変更を反映するために `/skills reload` を実行してください。
 
-**Testing if a skill loads** - Ask Copilot directly:
+**skill が読み込まれるか test する** - Copilot に直接聞くこともできます。
 ```bash
 > What skills do you have available for checking code quality?
-# Copilot will describe relevant skills it found
+# Copilot は見つけた relevant skills を説明する
 ```
 
-**How do I know my skill is actually working?**
+**自分の skill が本当に動いているか、どう確認する？**
 
-1. **Check the output format**: If your skill specifies an output format (like `[CRITICAL]` tags), look for that in the response
-2. **Ask directly**: After getting a response, ask "Did you use any skills for that?"
-3. **Compare with/without**: Try the same prompt with `--no-custom-instructions` to see the difference:
+1. **output format を確認する**: skill に `[CRITICAL]` tag などの output format を指定しているなら、response にそれが現れているか確認する
+2. **直接たずねる**: response を受け取った後で `"Did you use any skills for that?"` と聞く
+3. **あり / なしで比較する**: 同じ prompt を `--no-custom-instructions` 付きでも試して差分を見る
    ```bash
-   # With skills
+   # skills あり
    copilot --allow-all -p "Review @file.py for security issues"
 
-   # Without skills (baseline comparison)
+   # skills なし（baseline 比較）
    copilot --allow-all -p "Review @file.py for security issues" --no-custom-instructions
    ```
-4. **Check for specific checks**: If your skill includes specific checks (like "functions over 50 lines"), see if those appear in the output
+4. **特定の確認項目が出ているかを見る**: たとえば "functions over 50 lines" のような具体的な確認項目を skill に含めたなら、それが output に現れているか確認する
 
 </details>
 
@@ -871,27 +867,27 @@ Run `/skills reload` after creating or editing skills to ensure changes are pick
 
 ## 🔑 Key Takeaways
 
-1. **Skills are automatic**: Copilot loads them when your prompt matches the skill's description
-2. **Direct invocation**: You can also invoke skills directly with `/skill-name` as a slash command
-3. **SKILL.md format**: YAML frontmatter (name, description, optional license) plus markdown instructions
-4. **Location matters**: `.github/skills/` for project/team sharing, `~/.copilot/skills/` for personal use
-5. **Description is key**: Write descriptions that match how you naturally ask questions
+1. **skills は自動**: prompt が skill の description に一致すると Copilot が読み込む
+2. **直接呼び出しも可能**: `/skill-name` という slash command で skills を直接呼び出せる
+3. **SKILL.md format**: YAML frontmatter（name、description、optional な license）+ markdown instructions
+4. **場所が重要**: `.github/skills/` は project / team 共有用、`~/.copilot/skills/` は personal 用
+5. **description が鍵**: 自分が自然に質問する表現に合う description を書く
 
-> 📋 **Quick Reference**: See the [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) for a complete list of commands and shortcuts.
+> 📋 **Quick Reference**: command と shortcut の完全な一覧は [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) を参照してください。
 
 ---
 
 ## ➡️ What's Next
 
-Skills extend what Copilot can do with auto-loaded instructions. But what about connecting to external services? That's where MCP comes in.
+skills は、自動読み込みされる instructions によって Copilot にできることを広げます。では、外部 service と接続したい場合はどうするのでしょうか。そこで登場するのが MCP です。
 
-In **[Chapter 06: MCP Servers](../06-mcp-servers/README.md)**, you'll learn:
+**[Chapter 06: MCP Servers](../06-mcp-servers/README.md)** では、次のことを学びます。
 
-- What MCP (Model Context Protocol) is
-- Connecting to GitHub, filesystem, and documentation services
-- Configuring MCP servers
-- Multi-server workflows
+- MCP (Model Context Protocol) とは何か
+- GitHub、filesystem、documentation services への接続
+- MCP servers の設定方法
+- 複数 server を使った workflow
 
 ---
 
-**[← Back to Chapter 04](../04-agents-custom-instructions/README.md)** | **[Continue to Chapter 06 →](../06-mcp-servers/README.md)**
+**[← Chapter 04 に戻る](../04-agents-custom-instructions/README.md)** | **[Chapter 06 に進む →](../06-mcp-servers/README.md)**

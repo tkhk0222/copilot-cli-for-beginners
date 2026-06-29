@@ -11,6 +11,8 @@ class Book:
     author: str
     year: int
     read: bool = False
+    rating: Optional[int] = None
+    review: str = ""
 
 
 def get_book_statistics(books: List[Book]) -> dict[str, int | Book | None]:
@@ -36,11 +38,11 @@ def get_book_statistics(books: List[Book]) -> dict[str, int | Book | None]:
 
 
 class BookCollection:
-    def __init__(self):
+    def __init__(self) -> None:
         self.books: List[Book] = []
         self.load_books()
 
-    def load_books(self):
+    def load_books(self) -> None:
         """Load books from the JSON file if it exists."""
         try:
             with open(DATA_FILE, "r", encoding="utf-8") as f:
@@ -55,7 +57,7 @@ class BookCollection:
             )
             self.books = []
 
-    def save_books(self):
+    def save_books(self) -> None:
         """Save the current book collection to JSON."""
         with open(DATA_FILE, "w", encoding="utf-8") as f:
             json.dump([asdict(b) for b in self.books], f, indent=2)
@@ -67,11 +69,11 @@ class BookCollection:
         return book
 
     def list_books(self) -> List[Book]:
-        return self.books
+        return list(self.books)
 
     def find_book_by_title(self, title: str) -> Optional[Book]:
         for book in self.books:
-            if book.title.lower() == title.lower():
+            if book.title.casefold() == title.casefold():
                 return book
         return None
 
@@ -94,4 +96,35 @@ class BookCollection:
 
     def find_by_author(self, author: str) -> List[Book]:
         """Find all books by a given author."""
-        return [b for b in self.books if b.author.lower() == author.lower()]
+        return [b for b in self.books if b.author.casefold() == author.casefold()]
+
+    def search_books(self, query: str) -> List[Book]:
+        """Search books by title or author with case-insensitive partial matching."""
+        normalized_query = query.strip().casefold()
+        if not normalized_query:
+            return []
+
+        return [
+            book for book in self.books
+            if normalized_query in book.title.casefold()
+            or normalized_query in book.author.casefold()
+        ]
+
+    def rate_book(self, title: str, rating: int) -> bool:
+        if rating < 1 or rating > 5:
+            raise ValueError("Rating must be between 1 and 5.")
+
+        book = self.find_book_by_title(title)
+        if book:
+            book.rating = rating
+            self.save_books()
+            return True
+        return False
+
+    def review_book(self, title: str, review: str) -> bool:
+        book = self.find_book_by_title(title)
+        if book:
+            book.review = review.strip()
+            self.save_books()
+            return True
+        return False

@@ -1,81 +1,81 @@
 <!--
 ---
 id: CopilotCLI-03
-title: !translate Development Workflows
-description: !translate Apply GitHub Copilot CLI to everyday development workflows including code review, refactoring, debugging, test generation, and Git.
-audience: Developers / Students / Terminal users
+title: !translate 開発ワークフロー
+description: !translate コードレビュー、リファクタリング、デバッグ、テスト生成、Git 連携など、日々の開発ワークフローで GitHub Copilot CLI を活用する方法を学びます。
+audience: 開発者 / 学生 / 端末ユーザー
 slug: development-workflows
 weight: 4
 ---
 -->
 
-![Chapter 03: Development Workflows](assets/chapter-header.png)
+![第 03 章: 開発ワークフロー](assets/chapter-header.png)
 
-> **What if the AI could find bugs you didn't even know to ask about?**
+> **AI が、質問することさえ知らなかったバグを見つけてくれたらどうなるでしょうか?**
 
-In this chapter, GitHub Copilot CLI becomes your daily driver. You'll use it inside the workflows you already rely on every day: testing, refactoring, debugging, and Git.
+この章では、GitHub Copilot CLI を日々の開発作業の中心で使っていきます。テスト、リファクタリング、デバッグ、Git など、すでに普段使っているワークフローの中で活用する方法を学びます。
 
-## 🎯 Learning Objectives
+## 🎯 学習目標
 
-By the end of this chapter, you'll be able to:
+この章を終えると、次のことができるようになります。
 
-- Run comprehensive code reviews with Copilot CLI
-- Refactor legacy code safely
-- Debug issues with AI assistance
-- Generate tests automatically
-- Integrate Copilot CLI with your git workflow
+- Copilot CLI を使用して包括的なコード レビューを実行する
+- レガシーコードを安全にリファクタリングする
+- AI 支援による問題のデバッグ
+- テストを自動的に生成する
+- Copilot CLI を git ワークフローと統合する
 
-> ⏱️ **Estimated Time**: ~60 minutes (15 min reading + 45 min hands-on)
+> ⏱️ **推定時間**: ~60 分 (15 分間の読書 + 45 分間の実践)
 
 ---
 
-## 🧩 Real-World Analogy: A Carpenter's Workflow
+## 🧩 現実世界の例え: 大工のワークフロー
 
-A carpenter doesn't just know how to use tools, they have *workflows* for different jobs:
+大工は道具の使い方を知っているだけではなく、さまざまな仕事の *ワークフロー* を持っています。
 
 <img src="assets/carpenter-workflow-steps.png" alt="Craftsman workshop showing three workflow lanes: Building Furniture (Measure, Cut, Assemble, Finish), Fixing Damage (Assess, Remove, Repair, Match), and Quality Check (Inspect, Test Joints, Check Alignment)" width="800"/>
 
-Similarly, developers have workflows for different tasks. GitHub Copilot CLI enhances each of these workflows, making you more efficient and effective in your daily coding tasks.
+同様に、開発者にはさまざまなタスクのワークフローがあります。 GitHub Copilot CLI はこれらの各ワークフローを強化し、日常のコーディング タスクをより効率的かつ効果的に行えるようにします。
 
 ---
 
-# The Five Workflows
+# 5つのワークフロー
 
 <img src="assets/five-workflows.png" alt="Five glowing neon icons representing code review, testing, debugging, refactoring, and git integration workflows" width="800"/>
 
-Each workflow below is self-contained. Pick the ones that match your current needs, or work through them all.
+以下の各ワークフローは、それぞれ単独で読める構成です。今の課題に合うものだけ選んでも、順番に全部試しても構いません。
 
 ---
 
-## Choose Your Own Adventure
+## 必要なワークフローから選ぶ
 
-This chapter covers five workflows that developers typically use. **However, you don't need to read them all at once!** Each workflow is self-contained in a collapsible section below. Pick the ones that match what you need and that fits best with your current project. You can always come back and explore the others later.
+この章では、開発でよく使う 5 つのワークフローを扱います。**ただし、最初から全部読む必要はありません。** 下の各セクションは折りたたみ式で独立しているので、今のプロジェクトに合うものから選んで読めます。残りは後から戻って確認できます。
 
 <img src="assets/five-workflows-swimlane.png" alt="Five Development Workflows: Code Review, Refactoring, Debugging, Test Generation, and Git Integration shown as horizontal swimlanes" width="800"/>
 
-| I want to... | Jump to |
+|やりたいこと|移動先|
 |---|---|
-| Review code before merging | [Workflow 1: Code Review](#workflow-1-code-review) |
-| Clean up messy or legacy code | [Workflow 2: Refactoring](#workflow-2-refactoring) |
-| Track down and fix a bug | [Workflow 3: Debugging](#workflow-3-debugging) |
-| Generate tests for my code | [Workflow 4: Test Generation](#workflow-4-test-generation) |
-| Write better commits and PRs | [Workflow 5: Git Integration](#workflow-5-git-integration) |
-| Research before coding | [Quick Tip: Research Before You Plan or Code](#quick-tip-research-before-you-plan-or-code) |
-| See a full bug-fix workflow end to end | [Putting It All Together](#putting-it-all-together-bug-fix-workflow) |
+|マージ前にコードを確認する|[ワークフロー 1: コードレビュー](#workflow-1-code-review)|
+|乱雑なコードまたはレガシーコードをクリーンアップする|[ワークフロー 2: リファクタリング](#workflow-2-refactoring)|
+|バグを追跡して修正する|[ワークフロー 3: デバッグ](#workflow-3-debugging)|
+|コードのテストを生成する|[ワークフロー 4: テストの生成](#workflow-4-test-generation)|
+|よりよい commit や PR を作成する|[ワークフロー 5: Git 連携](#workflow-5-git-integration)|
+|実装前にリサーチする|[クイックヒント: Plan やコードを書く前に調べる](#quick-tip-research-before-you-plan-or-code)|
+|バグ修正の流れを最初から最後まで見る|[すべてをまとめる: バグ修正ワークフロー](#putting-it-all-together-bug-fix-workflow)|
 
-**Select a workflow below to expand it** and see how GitHub Copilot CLI can enhance your development process in that area. 
+**気になるワークフローを開いて**、GitHub Copilot CLI がその作業をどう支援できるか確認してみてください。
 
 ---
 
 <a id="workflow-1-code-review"></a>
 <details>
-<summary><strong>Workflow 1: Code Review</strong> - Review files, use the /review agent, create severity checklists</summary>
+<summary><strong>ワークフロー 1: コードレビュー</strong> - ファイルを確認し、/review agent を使い、重要度別のチェックリストを作る</summary>
 
 <img src="assets/code-review-swimlane-single.png" alt="Code review workflow: review, identify issues, prioritize, generate checklist." width="800"/>
 
-### Basic Review
+### 基本的なレビュー
 
-This example uses the `@` symbol to reference a file, giving Copilot CLI direct access to its contents for review.
+この例では、`@` シンボルを使用してファイルを参照し、Copilot CLI がレビューのためにその内容に直接アクセスできるようにします。
 
 ```bash
 copilot
@@ -86,19 +86,19 @@ copilot
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際に見てみましょう!</summary>
 
-![Code Review Demo](assets/code-review-demo.gif)
+![コードレビューデモ](assets/code-review-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
 ---
 
-### Input Validation Review
+### 入力検証のレビュー
 
-Ask Copilot CLI to focus its review on a specific concern (here, input validation) by listing the categories you care about in the prompt.
+プロンプトに確認してほしい観点を書いておくと、Copilot CLI に特定のテーマだけを重点的にレビューしてもらえます。ここでは入力検証に絞っています。
 
 ```text
 copilot
@@ -107,9 +107,9 @@ copilot
 ```
 
 
-### Cross-File Project Review
+### プロジェクト全体のレビュー
 
-Reference an entire directory with `@` to let Copilot CLI scan every file in the project at once.
+`@` でディレクトリ全体を参照すると、Copilot CLI はプロジェクト内のすべてのファイルを一度にスキャンできます。
 
 ```bash
 copilot
@@ -117,9 +117,9 @@ copilot
 > @samples/book-app-project/ Review this entire project. Create a markdown checklist of issues found, categorized by severity
 ```
 
-### Interactive Code Review
+### Interactive なコードレビュー
 
-Use a multi-turn conversation to drill deeper. Start with a broad review, then ask follow-up questions without restarting.
+複数ターンの会話を使えば、最初のレビュー結果を踏まえてそのまま深掘りできます。最初からやり直さずに、続けて質問していきましょう。
 
 ```bash
 copilot
@@ -140,9 +140,9 @@ copilot
 # Copilot CLI generates prioritized action items
 ```
 
-### Review Checklist Template
+### レビューチェックリストテンプレート
 
-Ask Copilot CLI to structure its output in a specific format (here, a severity-categorized markdown checklist you can paste into an issue).
+Copilot CLI に出力形式まで指定すると、たとえば issue にそのまま貼れる重要度別の markdown チェックリストとして整理してもらえます。
 
 ```bash
 copilot
@@ -154,14 +154,14 @@ copilot
 > - Low (style, minor improvements)
 ```
 
-### Understanding Git Changes (Important for /review)
+### Git の変更を理解する (/review にとって重要)
 
-Before using the `/review` command, you need to understand two types of changes in git:
+`/review` コマンドを使用する前に、git の 2 種類の変更について理解しておく必要があります。
 
-| Change Type | What It Means | How to See |
+|変更の種類|意味|確認方法|
 |-------------|---------------|------------|
-| **Staged changes** | Files you've marked for the next commit with `git add` | `git diff --staged` |
-| **Unstaged changes** | Files you've modified but haven't added yet | `git diff` |
+|**Staged changes**|`git add` で次の commit に含めるよう登録した変更|`git diff --staged`|
+|**Unstaged changes**|変更したがまだ追加していない変更|`git diff`|
 
 ```bash
 # Quick reference
@@ -171,9 +171,9 @@ git diff             # Shows unstaged changes
 git diff --staged    # Shows staged changes
 ```
 
-### Using the /review Command
+### /review コマンドの使用
 
-The `/review` command invokes the built-in **code-review agent**, which is optimized for analyzing staged and unstaged changes with high signal-to-noise output. Use a slash command to trigger a specialized built-in agent instead of writing a free-form prompt.
+`/review` コマンドは、組み込みの **code-review agent** を呼び出します。この agent は staged / unstaged changes を、ノイズの少ない形で確認できるよう最適化されています。自由文の prompt を書く代わりに、slash command で専用 agent を起動します。
 
 ```bash
 copilot
@@ -186,7 +186,7 @@ copilot
 # Run review with specific focus area
 ```
 
-> 💡 **Tip**: The code-review agent works best when you have pending changes. Stage your files with `git add` for more focused reviews.
+> 💡 **ヒント**: コードレビュー エージェントは、保留中の変更がある場合に最も効果的に機能します。 `git add` を使用してファイルをステージングすると、より焦点を絞ったレビューが可能になります。
 
 </details>
 
@@ -194,15 +194,15 @@ copilot
 
 <a id="workflow-2-refactoring"></a>
 <details>
-<summary><strong>Workflow 2: Refactoring</strong> - Restructure code, separate concerns, improve error handling</summary>
+<summary><strong>ワークフロー 2: リファクタリング</strong> - コード構造を整理し、責務を分離し、エラー処理を改善する</summary>
 
 <img src="assets/refactoring-swimlane-single.png" alt="Refactoring workflow: assess code, plan changes, implement, verify behavior." width="800"/>
 
-### Simple Refactoring
+### 単純なリファクタリング
 
-> **Try this first:** `@samples/book-app-project/book_app.py The command handling uses if/elif chains. Refactor it to use a dictionary dispatch pattern.`
+> **最初にこれを試してください:** `@samples/book-app-project/book_app.py The command handling uses if/elif chains. Refactor it to use a dictionary dispatch pattern.`
 
-Start with straightforward improvements. Try these on the book app. Each prompt uses an `@` file reference paired with a specific refactoring instruction so Copilot CLI knows exactly what to change.
+まずは簡単な改善から始めましょう。書籍アプリで試してみてください。各プロンプトは、特定のリファクタリング命令と組み合わせた `@` ファイル参照を使用するため、Copilot CLI は何を変更すべきかを正確に認識できます。
 
 ```bash
 copilot
@@ -214,24 +214,24 @@ copilot
 > @samples/book-app-project/book_app.py Extract the book display logic into utils.py for better separation of concerns
 ```
 
-> 💡 **New to refactoring?** Start with simple requests like adding type hints or improving variable names before tackling complex transformations.
+> 💡 **リファクタリングは初めてですか?** 複雑な変換に取り組む前に、型ヒントの追加や変数名の改善などの単純なリクエストから始めてください。
 
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際に見てみましょう!</summary>
 
-![Refactor Demo](assets/refactor-demo.gif)
+![リファクタリング デモ](assets/refactor-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
 ---
 
-### Separate Concerns
+### 責務を分離する
 
-Reference multiple files with `@` in a single prompt so Copilot CLI can move code between them as part of the refactor.
+1 つの prompt で `@` を使って複数ファイルを参照すると、Copilot CLI はリファクタリングの一部としてファイル間でコードを移動しやすくなります。
 
 ```bash
 copilot
@@ -240,9 +240,9 @@ copilot
 > The utils.py file has print statements mixed with logic. Refactor to separate display functions from data processing.
 ```
 
-### Improve Error Handling
+### エラー処理の改善
 
-Provide two related files and describe the cross-cutting concern so Copilot CLI can suggest a consistent fix across both.
+2 つの関連ファイルを一緒に渡し、共通の課題を説明すると、Copilot CLI が両方にまたがる一貫した修正案を出しやすくなります。
 
 ```bash
 copilot
@@ -251,9 +251,9 @@ copilot
 > These files have inconsistent error handling. Suggest a unified approach using custom exceptions.
 ```
 
-### Add Documentation
+### ドキュメントの追加
 
-Use a detailed bullet list to specify exactly what each docstring should contain.
+詳細な箇条書きリストを使用して、各 docstring に何を含める必要があるかを正確に指定します。
 
 ```bash
 copilot
@@ -265,9 +265,9 @@ copilot
 > - Add usage examples
 ```
 
-### Safe Refactoring with Tests
+### テストによる安全なリファクタリング
 
-Chain two related requests in a multi-turn conversation. First generate tests, then refactor with those tests as a safety net.
+複数ターンの会話で関連する依頼を続けて行います。先にテストを生成し、そのテストを安全網として使いながらリファクタリングします。
 
 ```bash
 copilot
@@ -287,15 +287,15 @@ copilot
 
 <a id="workflow-3-debugging"></a>
 <details>
-<summary><strong>Workflow 3: Debugging</strong> - Track down bugs, security audits, trace issues across files</summary>
+<summary><strong>ワークフロー 3: デバッグ</strong> - バグの原因特定、セキュリティ確認、複数ファイルにまたがる問題の追跡</summary>
 
 <img src="assets/debugging-swimlane-single.png" alt="Debugging workflow: understand error, locate root cause, fix, test." width="800"/>
 
-### Simple Debugging
+### 簡単なデバッグ
 
-> **Try this first:** `@samples/book-app-buggy/books_buggy.py Users report that searching for "The Hobbit" returns no results even though it's in the data. Debug why.`
+> **最初にこれを試してください:** `@samples/book-app-buggy/books_buggy.py Users report that searching for "The Hobbit" returns no results even though it's in the data. Debug why.`
 
-Start by describing what's wrong. Here are common debugging patterns you can try with the buggy book app. Each prompt pairs an `@` file reference with a clear symptom description so Copilot CLI can locate and diagnose the bug.
+まずは「何がおかしいのか」を説明するところから始めます。以下は、バグ入りの book app で試せる代表的なデバッグパターンです。`@` でファイルを渡しつつ症状を具体的に書くことで、Copilot CLI が原因を特定しやすくなります。
 
 ```bash
 copilot
@@ -310,24 +310,24 @@ copilot
 > @samples/book-app-buggy/books_buggy.py When I mark one book as read, ALL books get marked. What's the bug?
 ```
 
-> 💡 **Debugging tip**: Describe the *symptom* (what you see) and the *expectation* (what should happen). Copilot CLI figures out the rest.
+> 💡 **デバッグのヒント**: *症状*（実際に起きていること）と *期待*（本来起きるべきこと）を伝えましょう。残りの切り分けは Copilot CLI が手伝ってくれます。
 
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際に見てみましょう!</summary>
 
-![Fix Bug Demo](assets/fix-bug-demo.gif)
+![バグ修正デモ](assets/fix-bug-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
 ---
 
-### The "Bug Detective" - AI Finds RELATED Bugs
+### 「バグ探偵」: AI が関連するバグまで見つける
 
-This is where context-aware debugging shines. Try this scenario with the buggy book app. Provide the whole file via `@` and describe only the user-reported symptom. Copilot CLI will trace the root cause and may spot additional bugs nearby.
+ここで context を活かしたデバッグの強みが出ます。バグ入りの書籍 app でこのシナリオを試してみてください。ファイル全体を `@` で渡し、ユーザー報告の症状だけを書くと、Copilot CLI が根本原因をたどり、近くにある別の不具合にも気づくことがあります。
 
 ```bash
 copilot
@@ -338,7 +338,7 @@ copilot
 > Debug why this happens
 ```
 
-**What Copilot CLI does**:
+**Copilot CLI の機能**:
 ```
 Root Cause: Line 80 uses exact match (==) instead of partial match (in).
 
@@ -351,13 +351,13 @@ Fix: Change to case-insensitive partial match:
 return [b for b in self.books if author.lower() in b.author.lower()]
 ```
 
-**Why this matters**: Copilot CLI reads the whole file, understands the context of your bug report, and gives you a specific fix with a clear explanation.
+**これが重要な理由**: Copilot CLI はファイル全体を読み取り、バグ レポートの context を理解し、明確な説明とともに特定の修正を提供します。
 
-> 💡 **Bonus**: Because Copilot CLI analyzes the entire file, it often discovers *other* issues you didn't ask about. For example, while fixing the author search, Copilot CLI might also notice the case-sensitivity bug in `find_book_by_title`!
+> 💡 **ボーナス**: Copilot CLI はファイル全体を分析するため、ユーザーが尋ねなかった *その他* の問題を発見することがよくあります。たとえば、著者検索を修正しているときに、Copilot CLI は `find_book_by_title` の大文字と小文字の区別のバグにも気づくかもしれません。
 
-### Real-World Security Sidebar
+### 実務で役立つセキュリティ補足
 
-While debugging your own code is important, understanding security vulnerabilities in production applications is critical. Try this example: Point Copilot CLI at an unfamiliar file and ask it to audit for security issues.
+自分のコードをデバッグすることはもちろん大切ですが、本番環境で起こりうるセキュリティ上の問題を理解することも重要です。次の例では、見慣れないファイルを Copilot CLI に渡し、脆弱性の観点で監査してもらいます。
 
 ```bash
 copilot
@@ -365,19 +365,19 @@ copilot
 > @samples/buggy-code/python/user_service.py Find all security vulnerabilities in this Python user service
 ```
 
-This file demonstrates real-world security patterns you'll encounter in production apps.
+このファイルは、運用アプリで遭遇する実際のセキュリティ パターンを示しています。
 
-> 💡 **Common security terms you'll encounter:**
-> - **SQL Injection**: When user input is put directly into a database query, allowing attackers to run malicious commands
-> - **Parameterized queries**: The safe alternative - placeholders (`?`) separate user data from SQL commands
-> - **Race condition**: When two operations happen at the same time and interfere with each other
-> - **XSS (Cross-Site Scripting)**: When attackers inject malicious scripts into web pages
+> 💡 **遭遇する一般的なセキュリティ用語:**
+> - **SQL Injection**: ユーザー入力をそのままデータベース query に埋め込むことで、攻撃者に意図しない command を実行される問題
+> - **Parameterized queries**: プレースホルダ（`?`）を使ってユーザーデータと SQL command を分離する安全な方法
+> - **Race condition**: 2 つの処理が同時に走ることで、互いに干渉して不整合が起きる問題
+> - **XSS (Cross-Site Scripting)**: 攻撃者が Web ページに悪意のある script を埋め込む問題
 
 ---
 
-### Understanding an Error
+### エラーを理解する
 
-Paste a stack trace directly into your prompt along with an `@` file reference so Copilot CLI can map the error to the source code.
+スタックトレースを `@` で指定したファイルと一緒に貼ると、Copilot CLI がエラーとソースコードを結び付けて説明しやすくなります。
 
 ```bash
 copilot
@@ -389,9 +389,9 @@ copilot
 > @samples/book-app-project/book_app.py Explain why and how to fix it
 ```
 
-### Debugging with Test Case
+### テストケースを使用したデバッグ
 
-Describe the exact input and observed output to give Copilot CLI a concrete, reproducible test case to reason about.
+Copilot CLI が再現手順を具体的にイメージできるよう、入力内容と実際に起きた結果をセットで伝えます。
 
 ```bash
 copilot
@@ -400,9 +400,9 @@ copilot
 > it also removes "Dune Messiah". Debug this: explain the root cause and provide a fix.
 ```
 
-### Trace an Issue Through Code
+### コードを通じて問題を追跡する
 
-Reference multiple files and ask Copilot CLI to follow the data flow across them to locate where the issue originates.
+複数ファイルを参照し、Copilot CLI にデータの流れを追わせることで、どこで問題が発生しているかを見つけやすくなります。
 
 ```bash
 copilot
@@ -412,9 +412,9 @@ copilot
 > Trace through the list display flow and identify where the issue occurs
 ```
 
-### Understanding Data Issues
+### データの問題を理解する
 
-Include a data file alongside the code that reads it so Copilot CLI understands the full picture when suggesting error-handling improvements.
+データ ファイルをそれを読み取るコードと一緒に含めると、Copilot CLI がエラー処理の改善を提案するときに全体像を理解できるようになります。
 
 ```bash
 copilot
@@ -429,20 +429,20 @@ copilot
 
 <a id="workflow-4-test-generation"></a>
 <details>
-<summary><strong>Workflow 4: Test Generation</strong> - Generate comprehensive tests and edge cases automatically</summary>
+<summary><strong>ワークフロー 4: テスト生成</strong> - 包括的なテストとエッジケースを自動的に生成します。</summary>
 
 <img src="assets/test-gen-swimlane-single.png" alt="Test Generation workflow: analyze function, generate tests, include edge cases, run." width="800"/>
 
-> **Try this first:** `@samples/book-app-project/books.py Generate pytest tests for all functions including edge cases`
+> **最初にこれを試してください:** `@samples/book-app-project/books.py Generate pytest tests for all functions including edge cases`
 
-### The "Test Explosion" - 2 Tests vs 15+ Tests
+### 「テスト爆発」: 2 本のテストが 15 本以上になる
 
-Manually writing tests, developers typically create 2-3 basic tests:
-- Test valid input
-- Test invalid input
-- Test an edge case
+テストを手動で作成する場合、開発者は通常、2 ～ 3 つの基本テストを作成します。
+- 有効な入力をテストする
+- 無効な入力をテストする
+- エッジケースをテストする
 
-Watch what happens when you ask Copilot CLI to generate comprehensive tests! This prompt uses a structured bullet list with an `@` file reference to guide Copilot CLI toward thorough test coverage:
+Copilot CLI に包括的なテストの生成を依頼すると何が起こるか見てみましょう。このプロンプトは、`@` ファイル参照を含む構造化された箇条書きリストを使用して、Copilot CLI を徹底的なテスト カバレッジに導きます。
 
 ```bash
 copilot
@@ -459,17 +459,17 @@ copilot
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際に見てみましょう!</summary>
 
-![Test Generation Demo](assets/test-gen-demo.gif)
+![テスト生成デモ](assets/test-gen-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
 ---
 
-**What you get**: 15+ comprehensive tests including:
+**得られるもの**: 以下を含む 15 以上の包括的なテスト:
 
 ```python
 class TestBookCollection:
@@ -512,13 +512,13 @@ class TestBookCollection:
         ...
 ```
 
-**Result**: In 30 seconds, you get edge case tests that would take an hour to think through and write.
+**結果**: 考えて作成するには 1 時間かかるようなエッジケースのテストを 30 秒で取得できます。
 
 ---
 
-### Unit Tests
+### 単体テスト
 
-Target a single function and enumerate the input categories you want tested so Copilot CLI generates focused, thorough unit tests.
+単一の関数をターゲットにし、テストする入力カテゴリを列挙すると、Copilot CLI は焦点を絞った徹底的な単体テストを生成します。
 
 ```bash
 copilot
@@ -531,9 +531,9 @@ copilot
 > - Special characters in author names
 ```
 
-### Running Tests
+### テストの実行
 
-Ask Copilot CLI a plain-English question about your toolchain. It can generate the right shell command for you.
+ツールチェーンについて Copilot CLI に簡単な英語で質問してください。適切なシェル コマンドを生成できます。
 
 ```bash
 copilot
@@ -546,9 +546,9 @@ copilot
 # To see print statements: python -m pytest tests/ -s
 ```
 
-### Test for Specific Scenarios
+### 特定のシナリオのテスト
 
-List advanced or tricky scenarios you want covered so Copilot CLI goes beyond the happy path.
+Copilot CLI が幸せな道を超えられるように、カバーしたい高度なシナリオや難しいシナリオをリストしてください。
 
 ```bash
 copilot
@@ -561,9 +561,9 @@ copilot
 > - Concurrent access to the book collection
 ```
 
-### Add Tests to Existing File
+### 既存のファイルにテストを追加
 
-Ask for *additional* tests for a single function so Copilot CLI generates new cases that complement what you already have.
+Copilot CLI が既存のケースを補完する新しいケースを生成できるように、単一関数の *追加* テストを要求します。
 
 ```bash
 copilot
@@ -582,17 +582,17 @@ copilot
 
 <a id="workflow-5-git-integration"></a>
 <details>
-<summary><strong>Workflow 5: Git Integration</strong> - Commit messages, PR descriptions, /pr, /delegate, and /diff</summary>
+<summary><strong>ワークフロー 5: Git 連携</strong> - commit message、PR description、/pr、/delegate、/diff</summary>
 
 <img src="assets/git-integration-swimlane-single.png" alt="Git Integration workflow: stage changes, generate message, commit, create PR." width="800"/>
 
-> 💡 **This workflow assumes basic git familiarity** (staging, committing, branches). If git is new to you, try the other four workflows first.
+> 💡 **このワークフローは、基本的な git 操作**（staging、commit、branch）を知っている前提です。git にまだ慣れていない場合は、先に他の 4 つのワークフローを試してください。
 
-### Generate Commit Messages
+### コミットメッセージの生成
 
-> **Try this first:** `copilot -p "Generate a conventional commit message for: $(git diff --staged)"` — stage some changes, then run this to see Copilot CLI write your commit message.
+> **最初にこれを試してください:** `copilot -p "Generate a conventional commit message for: $(git diff --staged)"` — いくつか変更を staging してから実行し、Copilot CLI が commit message をどう書くか見てみましょう。
 
-This example uses the `-p` inline prompt flag with shell command substitution to pipe `git diff` output directly into Copilot CLI for a one-shot commit message. The `$(...)` syntax runs the command inside the parentheses and inserts its output into the outer command.
+この例では、`-p` の inline prompt と shell command substitution を組み合わせて、`git diff` の出力を Copilot CLI に直接渡しています。`$(...)` は括弧内の command を実行し、その結果を外側の command に埋め込む構文です。
 
 ```bash
 
@@ -613,28 +613,28 @@ copilot -p "Generate a conventional commit message for: $(git diff --staged)"
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際に見てみましょう!</summary>
 
-![Git Integration Demo](assets/git-integration-demo.gif)
+![Git 統合デモ](assets/git-integration-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
 ---
 
-### Explain Changes
+### 変更の説明
 
-Pipe the output of `git show` into a `-p` prompt to get a plain-English summary of the last commit.
+`git show` の出力を `-p` prompt に渡すと、直前の commit が何を変えたかを自然な言葉で要約してもらえます。
 
 ```bash
 # What did this commit change?
 copilot -p "Explain what this commit does: $(git show HEAD --stat)"
 ```
 
-### PR Description
+### PR 説明
 
-Combine `git log` output with a structured prompt template to auto-generate a complete pull request description.
+`git log` の出力にテンプレート付きの prompt を組み合わせると、pull request の説明文をまとめて生成できます。
 
 ```bash
 # Generate PR description from branch changes
@@ -648,9 +648,9 @@ Include:
 - Breaking changes? (yes/no)"
 ```
 
-### Using /pr in Interactive Mode for the Current Branch
+### Interactive モードで現在のブランチに対して /pr を使う
 
-If you're working with a branch in Copilot CLI's interactive mode, you can use the `/pr` command to work with pull requests. Use `/pr` to view a PR, create a new PR, fix an existing PR, or let Copilot CLI auto-decide based on the branch state.
+Copilot CLI の Interactive モードで branch を操作しているなら、`/pr` で pull request を扱えます。PR の表示、新規作成、既存 PR の修正、branch 状態に応じた自動判断まで任せられます。
 
 ```bash
 copilot
@@ -658,9 +658,9 @@ copilot
 > /pr [view|create|fix|auto]
 ```
 
-### Review Before Push
+### push 前の最終確認
 
-Use `git diff main..HEAD` inside a `-p` prompt for a quick pre-push sanity check across all branch changes.
+branch 全体の変更を push 前にざっと確認したいときは、`git diff main..HEAD` を `-p` prompt に渡すのが便利です。
 
 ```bash
 # Last check before pushing
@@ -668,9 +668,9 @@ copilot -p "Review these changes for issues before I push:
 $(git diff main..HEAD)"
 ```
 
-### Using /delegate for Background Tasks
+### /delegate でバックグラウンド作業を任せる
 
-The `/delegate` command hands off work to the GitHub Copilot cloud agent. Use the `/delegate` slash command (or the `&` shortcut) to offload a well-defined task to a background agent.
+`/delegate` コマンドは、作業を GitHub Copilot クラウド エージェントに渡します。 `/delegate` スラッシュ コマンド (または `&` ショートカット) を使用して、明確に定義されたタスクをバックグラウンド エージェントにオフロードします。
 
 ```bash
 copilot
@@ -687,11 +687,11 @@ copilot
 # 4. Requests your review when done
 ```
 
-This is great for well-defined tasks you want completed while you focus on other work.
+これは、要件がはっきりしていて、自分は別の作業に集中していたいときに向いています。
 
-### Using /diff to Review Session Changes
+### /diff でセッション中の変更を確認する
 
-The `/diff` command shows all changes made during your current session. Use this slash command to see a visual diff of everything Copilot CLI has modified before you commit.
+`/diff` は、現在の session で行われた変更を一覧で確認する command です。commit 前に、Copilot CLI がどこをどう変えたかを視覚的に見直せます。
 
 ```bash
 copilot
@@ -707,9 +707,9 @@ copilot
 
 ---
 
-## Quick Tip: Research Before You Plan or Code
+## クイックヒント: Plan やコードを書く前に調べる
 
-When you need to investigate a library, understand best practices, or explore an unfamiliar topic, use `/research` to run a deep research investigation before writing any code:
+ライブラリの比較、best practice の確認、知らない分野の把握が必要なときは、コードを書き始める前に `/research` で深掘りすると判断しやすくなります。
 
 ```bash
 copilot
@@ -717,15 +717,15 @@ copilot
 > /research What are the best Python libraries for validating user input in CLI apps?
 ```
 
-Copilot searches GitHub repositories and web sources, then returns a summary with references. This is useful when you're about to start a new feature and want to make informed decisions first. You can share the results using `/share`.
+Copilot は GitHub repository や Web 上の情報を調べ、参照付きの要約を返します。新機能に着手する前に、根拠を持って方針を決めたいときに便利です。結果は `/share` で共有できます。
 
-> 💡 **Tip**: `/research` works well *before* `/plan`. Research the approach, then plan the implementation.
+> 💡 **ヒント**: `/research` は `/plan` の前に使うのが効果的です。まず調べて、次に実装計画を立てましょう。
 
 ---
 
-## Putting It All Together: Bug Fix Workflow
+## すべてをまとめる: バグ修正ワークフロー
 
-Here's a complete workflow for fixing a reported bug:
+報告されたバグを修正するための完全なワークフローは次のとおりです。
 
 ```bash
 
@@ -766,16 +766,16 @@ copilot -p "Generate commit message for: $(git diff --staged)"
 git commit -m "<paste generated message>"
 ```
 
-### Bug Fix Workflow Summary
+### バグ修正ワークフローの概要
 
-| Step | Action | Copilot Command |
+|ステップ|作業|Copilot command|
 |------|--------|-----------------|
-| 1 | Understand the bug | `> [describe bug] @relevant-file.py Analyze the likely cause` |
-| 2 | Analysis and fix | `> Show me the function and fix the issue` |
-| 3 | Generate tests | `> Generate tests for [specific scenarios]` |
-| 4 | Stage changes | `git add .` |
-| 5 | Generate commit message | `copilot -p "Generate commit message for: $(git diff --staged)"` |
-| 6 | Commit changes| `git commit -m "<paste generated message>"` |
+| 1 |バグを理解する|`> [describe bug] @relevant-file.py Analyze the likely cause`|
+| 2 |分析と修正|`> Show me the function and fix the issue`|
+| 3 |テストを生成する|`> Generate tests for [specific scenarios]`|
+| 4 |ステージの変更|`git add .`|
+| 5 |コミットメッセージを生成する|`copilot -p "Generate commit message for: $(git diff --staged)"`|
+| 6 |変更をコミットする|`git commit -m "<paste generated message>"`|
 
 ---
 
@@ -783,50 +783,50 @@ git commit -m "<paste generated message>"
 
 <img src="../assets/practice.png" alt="Warm desk setup with monitor showing code, lamp, coffee cup, and headphones ready for hands-on practice" width="800"/>
 
-Now it's your turn to apply these workflows.
+次は、ここまで紹介したワークフローを自分で試す番です。
 
 ---
 
-## ▶️ Try It Yourself
+## ▶️ 自分で試してみる
 
-After completing the demos, try these variations:
+デモが完了したら、次のバリエーションを試してください。
 
-1. **Bug Detective Challenge**: Ask Copilot CLI to debug the `mark_as_read` function in `samples/book-app-buggy/books_buggy.py`. Did it explain why the function marks ALL books as read instead of just one?
+1. **バグ発見チャレンジ**: Copilot CLI に、`samples/book-app-buggy/books_buggy.py` の `mark_as_read` 関数をデバッグするよう依頼します。この関数が 1 冊だけではなくすべての本を既読としてマークする理由は説明されましたか?
 
-2. **Test Challenge**: Generate tests for the `add_book` function in the book app. Count how many edge cases Copilot CLI includes that you wouldn't have thought of.
+2. **テスト チャレンジ**: book app の `add_book` 関数のテストを生成します。自分では思いつかなかった edge case がいくつ含まれているか数えてみてください。
 
-3. **Commit Message Challenge**: Make any small change to a book app file, stage it (`git add .`), then run:
+3. **コミット メッセージ チャレンジ**: ブック アプリ ファイルに小さな変更を加え、ステージング (`git add .`) してから、次を実行します。
    ```bash
    copilot -p "Generate a conventional commit message for: $(git diff --staged)"
    ```
-   Is the message better than what you would have written quickly?
+そのメッセージは、あなたが急いで書いたものよりも優れていますか?
 
-**Self-Check**: You understand development workflows when you can explain why "debug this bug" is more powerful than "find bugs" (context matters!).
+**セルフチェック**: 「バグを見つけて」よりも「このバグをデバッグして」の方が強い理由を説明できれば、開発ワークフローの考え方をつかめています（context が重要です）。
 
 ---
 
-## 📝 Assignment
+## 📝 課題
 
-### Main Challenge: Refactor, Test, and Ship
+### 主な課題: リファクタリングして、テストして、仕上げる
 
-The hands-on examples focused on `find_book_by_title` and code reviews. Now practice the same workflow skills on different functions in `book-app-project`:
+実践例では、`find_book_by_title` とコード レビューに焦点を当てました。次に、`book-app-project` のさまざまな関数で同じワークフロー スキルを練習します。
 
-1. **Review**: Ask Copilot CLI to review `remove_book()` in `books.py` for edge cases and potential issues:
-   `@samples/book-app-project/books.py Review the remove_book() function. What happens if the title partially matches another book (e.g., "Dune" vs "Dune Messiah")? Are there any edge cases not handled?`
-2. **Refactor**: Ask Copilot CLI to improve `remove_book()` to handle edge cases like case-insensitive matching and returning useful feedback when a book isn't found
-3. **Test**: Generate pytest tests specifically for the improved `remove_book()` function, covering:
-   - Removing a book that exists
-   - Case-insensitive title matching
-   - A book that doesn't exist returns appropriate feedback
-   - Removing from an empty collection
-4. **Review**: Stage your changes and run `/review` to check for any remaining issues
-5. **Commit**: Generate a conventional commit message:
-   `copilot -p "Generate a conventional commit message for: $(git diff --staged)"`
+1. **レビュー**: `books.py` の `remove_book()` について、edge case や潜在的な問題がないか Copilot CLI に確認してもらいます。
+`@samples/book-app-project/books.py Review the remove_book() function. What happens if the title partially matches another book (e.g., "Dune" vs "Dune Messiah")? Are there any edge cases not handled?`
+2. **リファクタリング**: title の大文字小文字を区別しない一致や、本が見つからない場合の分かりやすいフィードバックなどを扱えるように、Copilot CLI に `remove_book()` の改善を依頼します。
+3. **テスト**: 改善された `remove_book()` 関数専用の pytest テストを生成し、以下をカバーします。
+   - 存在するブックを削除する
+   - 大文字と小文字を区別しないタイトル マッチング
+   - 存在しない本は適切なフィードバックを返します
+   - 空のコレクションからの削除
+4. **確認**: 変更をステージングし、`/review` を実行して残りの問題がないか確認します。
+5. **コミット**: 従来のコミット メッセージを生成します。
+`copilot -p "Generate a conventional commit message for: $(git diff --staged)"`
 
 <details>
-<summary>💡 Hints (click to expand)</summary>
+<summary>💡 ヒント (クリックして展開)</summary>
 
-**Sample prompts for each step:**
+**各ステップのプロンプトの例:**
 
 ```bash
 copilot
@@ -851,35 +851,35 @@ copilot
 > Generate a conventional commit message for this refactor
 ```
 
-**Tip:** After improving `remove_book()`, try asking Copilot CLI: "Are there any other functions in this file that could benefit from the same improvements?". It may suggest similar changes to `find_book_by_title()` or `find_by_author()`.
+**ヒント:** `remove_book()` を改善した後、Copilot CLI に「同じ改善によって恩恵を受ける可能性のある他の関数がこのファイルにありますか?」と尋ねてみてください。 `find_book_by_title()` または `find_by_author()` に対する同様の変更が提案される場合があります。
 
 </details>
 
-### Bonus Challenge: Create an application with the Copilot CLI
+### ボーナス チャレンジ: Copilot CLI を使用してアプリケーションを作成する
 
-> 💡 **Note**: This GitHub Skills exercise uses **Node.js** rather than Python. The GitHub Copilot CLI techniques you'll practice - creating issues, generating code, and collaborating from the terminal - apply to any language.
+> 💡 **注**: この GitHub Skills の演習では、Python ではなく **Node.js** を使います。ただし、ここで練習する GitHub Copilot CLI の使い方（issue 作成、コード生成、ターミナルでの共同作業）は、どの言語でも応用できます。
 
-The exercise shows developers how to use GitHub Copilot CLI to create issues, generate code, and collaborate from the terminal while building a Node.js calculator app. You'll install the CLI, use templates and agents, and practice iterative, command-line driven development.
+この演習では、GitHub Copilot CLI を使って issue を作成し、コードを生成し、Node.js 製の電卓 app をターミナルから共同で作っていく流れを体験できます。CLI のインストール、template や agent の利用、反復的な command-line 開発まで一通り試せます。
 
-##### <img src="../assets/github-skills-logo.png" width="28" align="center" /> [Start the "Create applications with the Copilot CLI" Skills Exercise](https://github.com/skills/create-applications-with-the-copilot-cli)
+##### <img src="../assets/github-skills-logo.png" width="28" align="center" /> [スキル演習「Copilot CLI を使用してアプリケーションを作成する」を開始します](https://github.com/skills/create-applications-with-the-copilot-cli)
 
 ---
 
 <details>
-<summary>🔧 <strong>Common Mistakes & Troubleshooting</strong> (click to expand)</summary>
+<summary>🔧 <strong>よくある間違いとトラブルシューティング</strong> (クリックして展開)</summary>
 
-### Common Mistakes
+### よくある間違い
 
-| Mistake | What Happens | Fix |
+|間違い|起きること|対処法|
 |---------|--------------|-----|
-| Using vague prompts like "Review this code" | Generic feedback that misses specific issues | Be specific: "Review for SQL injection, XSS, and auth issues" |
-| Not using `/review` for code reviews | Missing the optimized code-review agent | Use `/review` which is tuned for high signal-to-noise output |
-| Asking to "find bugs" without context | Copilot CLI doesn't know what bug you're experiencing | Describe the symptom: "Users report X happens when Y" |
-| Generating tests without specifying framework | Tests may use wrong syntax or assertion library | Specify: "Generate tests using Jest" or "using pytest" |
+|「このコードを見て」のように曖昧な prompt を使う|具体的な問題を拾いにくい一般論のフィードバックになる|「SQL Injection、XSS、認証まわりを確認して」のように観点を指定する|
+|コードレビューで `/review` を使わない|専用の code-review agent の利点を活かせない|高い signal-to-noise で確認できる `/review` を使う|
+|context なしで「バグを見つけて」と頼む|どの不具合を調べるべきか絞れない|「Y したときに X が起きる」と症状を書く|
+|framework を指定せずにテスト生成を頼む|期待と違う syntax や assertion library になることがある|「Jest で」「pytest で」のように framework を明示する|
 
-### Troubleshooting
+### トラブルシューティング
 
-**Review seems incomplete** - Be more specific about what to look for:
+**レビューは不完全なようです** - 何を探すべきかをより具体的にしてください:
 
 ```bash
 copilot
@@ -891,7 +891,7 @@ copilot
 > Review @samples/book-app-project/book_app.py for input validation, error handling, and edge cases
 ```
 
-**Tests don't match my framework** - Specify the framework:
+**テストが私のフレームワークと一致しません** - フレームワークを指定します:
 
 ```bash
 copilot
@@ -899,7 +899,7 @@ copilot
 > @samples/book-app-project/books.py Generate tests using pytest (not unittest)
 ```
 
-**Refactoring changes behavior** - Ask Copilot CLI to preserve behavior:
+**リファクタリングにより動作が変更される** - Copilot CLI に動作を保持するように依頼します。
 
 ```bash
 copilot
@@ -911,73 +911,73 @@ copilot
 
 ---
 
-# Summary
+# まとめ
 
-## 🔑 Key Takeaways
+## 🔑 重要なポイント
 
 <img src="assets/specialized-workflows.png" alt="Specialized Workflows for Every Task: Code Review, Refactoring, Debugging, Testing, and Git Integration" width="800"/>
 
-1. **Code review** becomes comprehensive with specific prompts
-2. **Refactoring** is safer when you generate tests first
-3. **Debugging** benefits from showing Copilot CLI the error AND the code
-4. **Test generation** should include edge cases and error scenarios
-5. **Git integration** automates commit messages and PR descriptions
+1. **コードレビュー** は、観点を具体的に指定するほど実用的になる
+2. **リファクタリング** は、先にテストを用意すると安全に進めやすい
+3. **デバッグ** は、エラー内容とコードを Copilot CLI に一緒に見せると精度が上がる
+4. **テスト生成** では、edge case やエラー系の条件まで含めるのが重要
+5. **Git 連携** を使うと、commit message や PR description の作成を自動化できる
 
-> 📋 **Quick Reference**: See the [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) for a complete list of commands and shortcuts.
+> 📋 **クイック リファレンス**: コマンドとショートカットの完全なリストについては、[GitHub Copilot CLI コマンド リファレンス](https://docs.github.com/en/copilot/reference/cli-command-reference) を参照してください。
 
 ---
 
-## ✅ Checkpoint: You've Mastered the Essentials
+## ✅ チェックポイント: 基本事項をマスターしました
 
-**Congratulations!** You now have all the core skills to be productive with GitHub Copilot CLI:
+**おめでとうございます!** これで、GitHub Copilot CLI を実務で活用するための基本スキルがそろいました。
 
-| Skill | Chapter | You Can Now... |
+|スキル|章|今すぐできる...|
 |-------|---------|----------------|
-| Basic Commands | Ch 01 | Use interactive mode, plan mode, programmatic mode (-p), and slash commands |
-| Context | Ch 02 | Reference files with `@`, manage sessions, understand context windows |
-| Workflows | Ch 03 | Review code, refactor, debug, generate tests, integrate with git |
+|基本コマンド|Chapter 01|interactive mode、plan mode、programmatic mode（`-p`）、slash command を使える|
+|コンテキスト|Chapter 02|`@` でファイル参照し、session を管理し、context window を理解できる|
+|ワークフロー|Chapter 03|コードレビュー、リファクタリング、デバッグ、テスト生成、git 連携ができる|
 
-Chapters 04-06 cover additional features that add even more power and are worthwhile to learn.
-
----
-
-## 🛠️ Building Your Personal Workflow
-
-There's no single "right" way to use GitHub Copilot CLI. Here are a few tips as you develop your own patterns:
-
-> 📚 **Official Documentation**: [Copilot CLI best practices](https://docs.github.com/copilot/how-tos/copilot-cli/cli-best-practices) for recommended workflows and tips from GitHub.
-
-- **Start with `/plan`** for anything non-trivial. Refine the plan before execution - a good plan leads to better results.
-- **Save prompts that work well.** When Copilot CLI makes a mistake, note what went wrong. Over time, this becomes your personal playbook.
-- **Experiment freely.** Some developers prefer long, detailed prompts. Others prefer short prompts with follow-ups. Try different approaches and notice what feels natural.
-
-> 💡 **Coming up**: In Chapters 04 and 05, you'll learn how to codify your best practices into custom instructions and skills that Copilot CLI loads automatically.
+Chapter 04〜06 では、さらに便利で応用範囲の広い追加機能を学びます。
 
 ---
 
-## ➡️ What's Next
+## 🛠️ 個人的なワークフローを構築する
 
-The remaining chapters cover additional features that extend Copilot CLI's capabilities:
+GitHub Copilot CLI の使い方に唯一の正解はありません。自分なりの使い方を作っていくときのヒントをいくつか紹介します。
 
-| Chapter | What It Covers | When You'll Want It |
+> 📚 **公式ドキュメント**: GitHub からの推奨ワークフローとヒントについては、[Copilot CLI ベスト プラクティス](https://docs.github.com/copilot/how-tos/copilot-cli/cli-best-practices) を参照してください。
+
+- **少しでも複雑なら `/plan` から始める。** 実行前に計画を整えるほど、結果も安定しやすくなります。
+- **うまくいった prompt は保存する。** Copilot CLI が外したときは、何が足りなかったかもメモしておくと、だんだん自分専用の playbook になっていきます。
+- **自由に実験してください。** 開発者の中には、長く詳細なプロンプトを好む人もいます。フォローアップ付きの短いプロンプトを好む人もいます。さまざまなアプローチを試して、何が自然に感じられるかに注目してください。
+
+> 💡 **この先の章で扱うこと**: Chapter 04 と Chapter 05 では、ベストプラクティスを custom instructions や skills として整理し、Copilot CLI に自動で読み込ませる方法を学びます。
+
+---
+
+## ➡️ 次に学ぶこと
+
+残りの章では、Copilot CLI の機能を拡張する追加機能について説明します。
+
+|Chapter|扱う内容|役立つ場面|
 |---------|----------------|---------------------|
-| Ch 04: Agents | Create specialized AI personas | When you want domain experts (frontend, security) |
-| Ch 05: Skills | Auto-load instructions for tasks | When you repeat the same prompts often |
-| Ch 06: MCP | Connect external services | When you need live data from GitHub, databases |
+|Ch 04: Agents|専門特化した AI persona を作る|frontend や security など、分野別の視点が欲しいとき|
+|Ch 05: Skills|タスク用の指示を自動読み込みする|同じ prompt を何度も繰り返すとき|
+|Ch 06: MCP|外部サービスと接続する|GitHub や database などの最新データを使いたいとき|
 
-**Recommendation**: Try the core workflows for a week, then return to Chapters 04-06 when you have specific needs.
-
----
-
-## Continue to Additional Topics
-
-In **[Chapter 04: Agents and Custom Instructions](../04-agents-custom-instructions/README.md)**, you'll learn:
-
-- Using built-in agents (`/plan`, `/review`)
-- Creating specialized agents (frontend expert, security auditor) with `.agent.md` files
-- Multi-agent collaboration patterns
-- Custom instruction files for project standards
+**おすすめ**: まずは基本のワークフローを 1 週間ほど試し、必要性を感じたタイミングで Chapter 04〜06 に戻ると理解しやすいです。
 
 ---
 
-**[← Back to Chapter 02](../02-context-conversations/README.md)** | **[Continue to Chapter 04 →](../04-agents-custom-instructions/README.md)**
+## 追加トピックへ進む
+
+**[第 04 章: Agents and Custom Instructions](../04-agents-custom-instructions/README.md)** では、次のことを学びます。
+
+- 組み込み agent（`/plan`、`/review`）の使い方
+- `.agent.md` ファイルを使った専門 agent（frontend expert、security auditor など）の作り方
+- マルチ agent の連携パターン
+- プロジェクト標準を表す custom instruction file の使い方
+
+---
+
+**[← 第 02 章に戻る](../02-context-conversations/README.md)** | **[第 04 章へ続く→](../04-agents-custom-instructions/README.md)**

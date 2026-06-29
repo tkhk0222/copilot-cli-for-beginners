@@ -1,8 +1,8 @@
 <!--
 ---
 id: CopilotCLI-06
-title: !translate Connect to GitHub, Databases, and APIs
-description: !translate Configure MCP servers so GitHub Copilot CLI can connect to GitHub, local files, documentation, databases, and other live data sources.
+title: !translate GitHub、Databases、API に接続する
+description: !translate MCP server を設定して、GitHub Copilot CLI が GitHub、local files、documentation、databases、そのほかの live data sources に接続できるようにします。
 audience: Developers / Students / Terminal users
 slug: connect-to-github-databases-and-apis
 weight: 7
@@ -11,68 +11,70 @@ weight: 7
 
 ![Chapter 06: MCP Servers](assets/chapter-header.png)
 
-> **What if Copilot could read your GitHub issues, check your database, and create PRs... all from the terminal?**
+> **もし Copilot が GitHub issues を読み、database を確認し、PR を作成できたら... しかも terminal から全部できたらどうでしょう？**
 
-So far, Copilot can only work with what you give it directly: files you reference with `@`, conversation history, and its own training data. But what if it could reach out on its own to check your GitHub repository, browse your project files, or look up the latest documentation for a library?
+これまでの Copilot は、直接渡されたものだけを使って作業してきました。たとえば `@` で参照した file、conversation history、そして自分の training data です。では、Copilot 自身が GitHub repository を確認したり、project files を参照したり、library の最新 documentation を調べたりできたらどうでしょうか。
 
-That's what MCP (Model Context Protocol) does. It's a way to connect Copilot to external services so it has access to live, real-world data. Each service Copilot connects to is called an "MCP server." In this chapter, you'll set up a few of these connections and see how they make Copilot dramatically more useful.
+それを実現するのが MCP (Model Context Protocol) です。これは Copilot を外部 service に接続し、live で現実の data にアクセスできるようにする仕組みです。Copilot が接続する各 service は "MCP server" と呼ばれます。この章では、いくつかの接続を設定し、それによって Copilot がどれだけ便利になるかを見ていきます。
 
-> 💡 **Already familiar with MCP?** [Jump to the quick start](#-use-the-built-in-github-mcp) to confirm it's working and start configuring servers.
+> 💡 **すでに MCP に慣れている方へ**: [quick start に進む](#-use-the-built-in-github-mcp) と、動作確認をしてすぐに server 設定に進めます。
 
-## 🎯 Learning Objectives
+## 🎯 学習目標
 
-By the end of this chapter, you'll be able to:
+この章を終えるころには、次のことができるようになります。
 
-- Understand what MCP is and why it matters
-- Manage MCP servers using `/mcp` commands
-- Configure MCP servers for GitHub, filesystem, and documentation
-- Use MCP-powered workflows with the book app project
-- Know when and how to build a custom MCP server (optional)
+- MCP とは何か、そしてなぜ重要なのかを理解する
+- `/mcp` commands を使って MCP servers を管理する
+- GitHub、filesystem、documentation 用の MCP servers を設定する
+- book app project で MCP を使った workflow を実践する
+- custom MCP server を作るべき場面と方法を理解する（任意）
 
-> ⏱️ **Estimated Time**: ~50 minutes (15 min reading + 35 min hands-on)
+> ⏱️ **想定時間**: 約 50 分（読む時間 15 分 + hands-on 35 分）
 
 ---
 
-## 🧩 Real-World Analogy: Browser Extensions
+## 🧩 現実世界のたとえ: Browser Extensions
 
 <img src="assets/browser-extensions-analogy.png" alt="MCP Servers are like Browser Extensions" width="800"/>
 
-Think of MCP servers like browser extensions. Your browser on its own can display web pages, but extensions connect it to extra services:
+MCP server は browser extension のようなものだと考えてください。browser 単体でも web page は表示できますが、extension を入れると追加 service とつながります。
 
-| Browser Extension | What It Connects To | MCP Equivalent |
+| Browser Extension | 接続先 | MCP での対応例 |
 |-------------------|---------------------|----------------|
-| Password manager | Your password vault | **GitHub MCP** → your repos, issues, PRs |
-| Grammarly | Writing analysis service | **Context7 MCP** → library documentation |
-| File manager | Cloud storage | **Filesystem MCP** → local project files |
+| Password manager | password vault | **GitHub MCP** → repos、issues、PRs |
+| Grammarly | writing analysis service | **Context7 MCP** → library documentation |
+| File manager | cloud storage | **Filesystem MCP** → local project files |
 
-Without extensions, your browser is still useful, but with them, it becomes a powerhouse. MCP servers do the same for Copilot. They connect it to real, live data sources so it can read your GitHub issues, explore your file system, fetch up-to-date documentation, and more.
+extension がなくても browser は使えますが、入れることで一気に強力になります。MCP servers も同じです。Copilot を現実の live data source につなぎ、GitHub issues を読んだり、file system を調べたり、最新 documentation を取得したりできるようにします。
 
-***MCP servers connect Copilot to the outside world: GitHub, repositories, documentation, and more***
+***MCP servers は Copilot を外の世界につなぎます: GitHub、repositories、documentation、そのほかさまざまな場所へ***
 
-> 💡 **Key insight**: Without MCP, Copilot can only see files you explicitly share with `@`. With MCP, it can proactively explore your project, check your GitHub repo, and look up documentation, all automatically.
+> 💡 **Key insight**: MCP がないと、Copilot は `@` で明示的に共有された files しか見られません。MCP があれば、project を自発的に探索し、GitHub repo を確認し、documentation を調べることが自動でできます。
 
 ---
 
 <img src="assets/quick-start-mcp.png" alt="Power cable connecting with bright electrical spark surrounded by floating tech icons representing MCP server connections" width="800"/>
 
-# Quick Start: MCP in 30 Seconds
+# Quick Start: 30 秒でわかる MCP
 
-## Get started with the built-in GitHub MCP server
-Let's see MCP in action right now, before configuring anything.
-The GitHub MCP server is included by default. Try this:
+<a id="-use-the-built-in-github-mcp"></a>
+## built-in GitHub MCP server を使ってみる
+
+設定を始める前に、まず MCP が動くところを見てみましょう。
+GitHub MCP server は default で含まれています。次を試してください。
 
 ```bash
 copilot
 > List the recent commits in this repository
 ```
 
-If Copilot returns real commit data, you've just seen MCP in action. That's the GitHub MCP server reaching out to GitHub on your behalf. But GitHub is just *one* server. This chapter shows you how to add more (filesystem access, up-to-date documentation, and others) so Copilot can do even more.
+Copilot が実際の commit data を返したら、それが MCP の動作です。GitHub MCP server があなたの代わりに GitHub に問い合わせています。ただし GitHub は *1 つの server* にすぎません。この章では、filesystem access や最新 documentation 取得など、さらに server を追加して Copilot のできることを広げていきます。
 
 ---
 
-## The `/mcp show` Command
+## `/mcp show` Command
 
-Use `/mcp show` to see which MCP servers are configured and whether they're enabled:
+どの MCP servers が設定されていて、有効かどうかを見るには `/mcp show` を使います。
 
 ```bash
 copilot
@@ -84,33 +86,33 @@ MCP Servers:
 ✓ filesystem (enabled) - File system access
 ```
 
-> 💡 **Only seeing the GitHub server?** That's expected! If you haven't added any additional MCP servers yet, GitHub is the only one listed. You'll add more in the next section.
+> 💡 **GitHub server しか表示されなくても大丈夫？** はい、問題ありません。まだ追加の MCP server を設定していないなら、表示されるのは GitHub だけです。次の section で追加していきます。
 
-> 📚 **Want to see all MCP management commands?** You can manage servers with `/mcp` slash commands inside chat, or with `copilot mcp` directly from your terminal. See the [full command reference](#-additional-mcp-commands) at the end of this chapter.
+> 📚 **MCP 管理 command を全部見たい場合**: chat 内では `/mcp` slash commands、terminal からは `copilot mcp` を使って server を管理できます。この章の最後にある [full command reference](#-additional-mcp-commands) を参照してください。
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際の動きを見る</summary>
 
 ![MCP Status Demo](assets/mcp-status-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*demo の出力は環境によって変わります。使用する model、tools、responses はここに示したものと異なる場合があります。*
 
 </details>
 
 ---
 
-## What Changes with MCP?
+## MCP があると何が変わるのか？
 
-Here's the difference MCP makes in practice:
+実際の違いは次のとおりです。
 
-**Without MCP:**
+**MCP なし:**
 ```bash
 > What's in GitHub issue #42?
 
 "I don't have access to GitHub. You'll need to copy and paste the issue content."
 ```
 
-**With MCP:**
+**MCP あり:**
 ```bash
 > What's in GitHub issue #42 of this repository?
 
@@ -120,23 +122,23 @@ Labels: bug, priority-high
 Description: Users report that passwords containing...
 ```
 
-MCP makes Copilot aware of your actual development environment.
+MCP によって、Copilot はあなたの実際の development environment を前提に動けるようになります。
 
-> 📚 **Official Documentation**: [About MCP](https://docs.github.com/copilot/concepts/context/mcp) for a deeper look at how MCP works with GitHub Copilot.
+> 📚 **公式ドキュメント**: GitHub Copilot で MCP がどう動くかをより深く知りたい場合は [About MCP](https://docs.github.com/copilot/concepts/context/mcp) を参照してください。
 
 ---
 
-# Configuring MCP Servers
+# MCP Servers を設定する
 
 <img src="assets/configuring-mcp-servers.png" alt="Hands adjusting knobs and sliders on a professional audio mixing board representing MCP server configuration" width="800"/>
 
-Now that you've seen MCP in action, let's set up additional servers. You can add servers in two ways: **from the built-in registry** (easiest — guided setup right in the CLI) or by **editing the config file** manually (more flexible). Start with the registry option if you're not sure which to choose.
+MCP がどう動くかを見たところで、次は追加 server を設定していきましょう。server の追加方法は 2 つあります。**built-in registry から追加する方法**（もっとも簡単。CLI 内で案内付きで設定できる）と、**config file を手動で編集する方法**（より柔軟）です。迷うなら、まず registry から始めるのがおすすめです。
 
 ---
 
-## Installing MCP Servers from the Registry
+## Registry から MCP Servers を install する
 
-The CLI has a built-in MCP server registry that lets you discover and install popular servers with a guided setup — no JSON editing required.
+CLI には built-in の MCP server registry があり、人気の server を見つけて案内付きで install できます。JSON を自分で編集する必要はありません。
 
 ```bash
 copilot
@@ -144,17 +146,17 @@ copilot
 > /mcp search
 ```
 
-Copilot opens an interactive picker showing available servers. Select one, and the CLI walks you through any required configuration (API keys, paths, etc.) and adds it to your config automatically.
+Copilot が interactive picker を開き、利用可能な server を表示します。1 つ選ぶと、必要な設定（API keys、paths など）を CLI が案内し、自動で config に追加してくれます。
 
-> 💡 **Why use the registry?** It's the easiest way to get started — you don't need to know the npm package name, command arguments, or JSON structure. The CLI handles all of that for you.
+> 💡 **なぜ registry を使うのか？** もっとも始めやすいからです。npm package 名、command arguments、JSON structure を覚える必要がありません。CLI がそのあたりを全部処理してくれます。
 
 ---
 
 ## MCP Configuration File
 
-MCP servers can be configured at the user level in `~/.copilot/mcp-config.json`, which applies across projects, at the project level in `.mcp.json`, or in the workspace config file `.github/mcp.json`. `.github/mcp.json` is auto-loaded alongside `.mcp.json`. If you used `/mcp search`, the CLI created or updated your user-level `~/.copilot/mcp-config.json`, but understanding the JSON format is useful when you want to customize or share project-level MCP configuration.
+MCP servers は user level では `~/.copilot/mcp-config.json` に設定でき、これは project をまたいで適用されます。project level では `.mcp.json`、または workspace config file の `.github/mcp.json` にも設定できます。`.github/mcp.json` は `.mcp.json` とあわせて自動読み込みされます。`/mcp search` を使った場合、CLI は user level の `~/.copilot/mcp-config.json` を作成または更新しますが、project level で custom したり共有したりしたいときには JSON format を理解しておくと便利です。
 
-> ⚠️ **Note**: `.vscode/mcp.json` is no longer supported as an MCP config source. If you have an existing `.vscode/mcp.json`, migrate it to `.mcp.json` in your project root. The CLI will show a migration hint if it detects an old config file.
+> ⚠️ **Note**: `.vscode/mcp.json` は、現在は MCP config source としてサポートされていません。既存の `.vscode/mcp.json` がある場合は、project root の `.mcp.json` に移行してください。古い config file を検出すると、CLI が migration hint を表示します。
 
 ```json
 {
@@ -169,41 +171,41 @@ MCP servers can be configured at the user level in `~/.copilot/mcp-config.json`,
 }
 ```
 
-*Most MCP servers are distributed as npm packages and run via the `npx` command.*
+*多くの MCP server は npm package として配布され、`npx` command で実行されます。*
 
 <details>
-<summary>💡 <strong>New to JSON?</strong> Click here to learn what each field means</summary>
+<summary>💡 <strong>JSON が初めての方へ</strong> 各 field の意味を見る</summary>
 
-| Field | What It Means |
+| Field | 意味 |
 |-------|---------------|
-| `"mcpServers"` | Container for all your MCP server configurations |
-| `"server-name"` | A name you choose (e.g., "github", "filesystem") |
-| `"type": "local"` | The server runs on your machine |
-| `"command": "npx"` | The program to run (npx runs npm packages) |
-| `"args": [...]` | Arguments passed to the command |
-| `"tools": ["*"]` | Allow all tools from this server |
+| `"mcpServers"` | すべての MCP server 設定をまとめる container |
+| `"server-name"` | 自分で付ける名前（例: `github`, `filesystem`） |
+| `"type": "local"` | その server が自分の machine 上で動くことを示す |
+| `"command": "npx"` | 実行する program（npx は npm packages を実行する） |
+| `"args": [...]` | command に渡す arguments |
+| `"tools": ["*"]` | その server から使えるすべての tools を許可する |
 
-**Important JSON rules:**
-- Use double quotes `"` for strings (not single quotes)
-- No trailing commas after the last item
-- File must be valid JSON (use a [JSON validator](https://jsonlint.com/) if unsure)
+**JSON で重要なルール:**
+- 文字列は double quotes `"` を使う（single quotes ではない）
+- 最後の item の後ろに trailing comma を付けない
+- file 全体が正しい JSON である必要がある（不安なら [JSON validator](https://jsonlint.com/) を使う）
 
 </details>
 
 ---
 
-## Adding MCP Servers
+## MCP Servers を追加する
 
-The GitHub MCP server is built-in and requires no setup. Below are additional servers you can add. **Pick what interests you, or work through them in order.**
+GitHub MCP server は built-in なので setup は不要です。以下では、追加で設定できる servers を紹介します。**興味のあるものから試してもよいですし、順番に進めても構いません。**
 
-| I want to... | Jump to |
+| やりたいこと | ジャンプ先 |
 |---|---|
-| Let Copilot browse my project files | [Filesystem Server](#filesystem-server) |
-| Get up-to-date library documentation | [Context7 Server](#context7-server-documentation) |
-| Explore optional extras (custom servers, web_fetch) | [Beyond the Basics](#beyond-the-basics) |
+| Copilot に project files を見せたい | [Filesystem Server](#filesystem-server) |
+| 最新の library documentation を参照したい | [Context7 Server](#context7-server-documentation) |
+| optional な拡張（custom servers、web_fetch）を試したい | [Beyond the Basics](#beyond-the-basics) |
 
 <details>
-<summary><strong>Filesystem Server</strong> - Let Copilot explore your project files</summary>
+<summary><strong>Filesystem Server</strong> - Copilot に project files を探索させる</summary>
 <a id="filesystem-server"></a>
 
 ### Filesystem Server
@@ -221,19 +223,19 @@ The GitHub MCP server is built-in and requires no setup. Below are additional se
 }
 ```
 
-> 💡 **The `.` path**: The `.` means "current directory". Copilot can access files relative to where you launched it. In a Codespace, this is your workspace root. You can also use an absolute path like `/workspaces/copilot-cli-for-beginners` if you prefer.
+> 💡 **`.` path の意味**: `.` は「current directory」を意味します。Copilot は起動した場所からの相対 path で files にアクセスできます。Codespace では workspace root が基準になります。必要なら `/workspaces/copilot-cli-for-beginners` のような absolute path も使えます。
 
-Add this to your `~/.copilot/mcp-config.json` and restart Copilot.
+これを `~/.copilot/mcp-config.json` に追加して、Copilot を再起動してください。
 
 </details>
 
 <details>
-<summary><strong>Context7 Server</strong> - Get up-to-date library docs</summary>
+<summary><strong>Context7 Server</strong> - 最新の library docs を取得する</summary>
 <a id="context7-server-documentation"></a>
 
 ### Context7 Server (Documentation)
 
-Context7 gives Copilot access to up-to-date documentation for popular frameworks and libraries. Instead of relying on training data that might be outdated, Copilot fetches the actual current documentation.
+Context7 を使うと、Copilot は人気 framework や library の最新 documentation にアクセスできます。古くなっているかもしれない training data に頼る代わりに、実際の current documentation を取得して使えます。
 
 ```json
 {
@@ -248,33 +250,34 @@ Context7 gives Copilot access to up-to-date documentation for popular frameworks
 }
 ```
 
-- ✅ **No API key required** 
-- ✅ **No account needed** 
-- ✅ **Your code stays local**
+- ✅ **API key 不要**
+- ✅ **account 不要**
+- ✅ **code は local のまま**
 
-Add this to your `~/.copilot/mcp-config.json` and restart Copilot.
+これを `~/.copilot/mcp-config.json` に追加して、Copilot を再起動してください。
 
 </details>
 
 <details>
-<summary><strong>Beyond the Basics</strong> - Custom servers and web access (optional)</summary>
+<summary><strong>Beyond the Basics</strong> - Custom servers と web access（任意）</summary>
 <a id="beyond-the-basics"></a>
 
-These are optional extras for when you're comfortable with the core servers above.
+ここから先は optional な内容です。上の core servers に慣れてから試してください。
 
+<a id="microsoft-learn-mcp-server"></a>
 ### Microsoft Learn MCP Server
 
-Every MCP server you've seen so far (filesystem, Context7) runs locally on your machine. But MCP servers can also run remotely, meaning you just point Copilot CLI at a URL and it handles the rest. No `npx` or `python`, no local process, no dependencies to install.
+ここまでに見てきた MCP servers（filesystem、Context7）は、いずれも local で動きます。ですが MCP server は remote でも動かせます。つまり、Copilot CLI に URL を指定するだけで利用でき、あとは CLI が処理してくれます。`npx` も `python` も不要で、local process を起動したり dependencies を install したりする必要もありません。
 
-The [Microsoft Learn MCP Server](https://github.com/microsoftdocs/mcp) is a good example. It gives Copilot CLI direct access to official Microsoft documentation (Azure, Microsoft Foundry and other AI topics, .NET, Microsoft 365, and much more) so it can search docs, fetch full pages, and find official code samples instead of relying on a model's training data.
+[Microsoft Learn MCP Server](https://github.com/microsoftdocs/mcp) はそのよい例です。これを使うと Copilot CLI は Microsoft の公式 documentation（Azure、Microsoft Foundry やそのほかの AI topics、.NET、Microsoft 365 など）に直接アクセスでき、model の training data に頼らず docs を検索したり、全文を取得したり、公式 code samples を見つけたりできます。
 
-- ✅ **No API key required** 
-- ✅ **No account needed** 
-- ✅ **No local install required**
+- ✅ **API key 不要**
+- ✅ **account 不要**
+- ✅ **local install 不要**
 
-**Quick install with `/plugin install`:**
+**`/plugin install` による quick install:**
 
-Instead of editing your JSON config file manually, you can install it in one command:
+JSON config file を手で編集する代わりに、1 command で install できます。
 
 ```bash
 copilot
@@ -282,26 +285,26 @@ copilot
 > /plugin install microsoftdocs/mcp
 ```
 
-This adds the server and its associated agent skills automatically. The skills installed include:
+これにより server と関連する agent skills が自動で追加されます。install される skills には次のようなものがあります。
 
-- **microsoft-docs**: Concepts, tutorials, and factual lookups
-- **microsoft-code-reference**: API lookups, code samples, and troubleshooting
-- **microsoft-skill-creator**: A meta-skill for generating custom skills about Microsoft technologies
+- **microsoft-docs**: concepts、tutorials、事実確認向けの lookup
+- **microsoft-code-reference**: API lookup、code samples、troubleshooting
+- **microsoft-skill-creator**: Microsoft technologies 向けの custom skills を生成する meta-skill
 
-**Usage:**
+**使い方:**
 ```bash
 copilot
 
 > What's the recommended way to deploy a Python app to Azure App Service? Search Microsoft Learn.
 ```
 
-📚 Learn more: [Microsoft Learn MCP Server overview](https://learn.microsoft.com/training/support/mcp-get-started)
+📚 詳しくは: [Microsoft Learn MCP Server overview](https://learn.microsoft.com/training/support/mcp-get-started)
 
-### Web Access with `web_fetch`
+### `web_fetch` による Web Access
 
-Copilot CLI includes a built-in `web_fetch` tool that can fetch content from any URL. This is useful for pulling in READMEs, API docs, or release notes without leaving your terminal. No MCP server needed.
+Copilot CLI には、任意の URL から content を取得できる built-in の `web_fetch` tool が含まれています。terminal から離れずに README、API docs、release notes を取り込むのに便利です。MCP server は不要です。
 
-You can control which URLs are accessible via `~/.copilot/config.json` (general Copilot settings), which is separate from `~/.copilot/mcp-config.json` (MCP server definitions).
+どの URL にアクセスできるかは `~/.copilot/config.json`（Copilot 全体の一般設定）で制御できます。これは `~/.copilot/mcp-config.json`（MCP server 定義）とは別の file です。
 
 ```json
 {
@@ -318,20 +321,20 @@ You can control which URLs are accessible via `~/.copilot/config.json` (general 
 }
 ```
 
-**Usage:**
+**使い方:**
 ```bash
 copilot
 
 > Fetch and summarize the README from https://github.com/facebook/react
 ```
 
-### Building a Custom MCP Server
+### Custom MCP Server を作る
 
-Want to connect Copilot to your own APIs, databases, or internal tools? You can build a custom MCP server in Python. This is completely optional since the pre-built servers (GitHub, filesystem, Context7) cover most use cases.
+自分の APIs、databases、internal tools に Copilot をつなぎたいですか？ Python で custom MCP server を作れます。これは完全に任意です。というのも、既製の servers（GitHub、filesystem、Context7）だけで大半の use case は十分カバーできるからです。
 
-📖 See the [Custom MCP Server Guide](mcp-custom-server.md) for a complete walkthrough using the book app as an example.
+📖 具体例として book app を使った手順は [Custom MCP Server Guide](mcp-custom-server.md) を参照してください。
 
-📚 For more background, see the [MCP for Beginners course](https://github.com/microsoft/mcp-for-beginners).
+📚 背景知識としては [MCP for Beginners course](https://github.com/microsoft/mcp-for-beginners) も参考になります。
 
 </details>
 
@@ -339,9 +342,9 @@ Want to connect Copilot to your own APIs, databases, or internal tools? You can 
 
 ### Complete Configuration File
 
-Here's a full `mcp-config.json` with filesystem and Context7 servers:
+filesystem server と Context7 server を含む完全な `mcp-config.json` の例です。
 
-> 💡 **Note:** GitHub MCP is built-in. You don't need to add it to your config file.
+> 💡 **Note:** GitHub MCP は built-in です。config file に追加する必要はありません。
 
 ```json
 {
@@ -362,13 +365,13 @@ Here's a full `mcp-config.json` with filesystem and Context7 servers:
 }
 ```
 
-Save this as `~/.copilot/mcp-config.json` for global access or `.mcp.json` in the project root for project-specific configuration.
+これを global に使いたいなら `~/.copilot/mcp-config.json` として保存し、project 固有にしたいなら project root の `.mcp.json` として保存します。
 
 ---
 
-# Using MCP Servers
+# MCP Servers を使う
 
-Now that you have MCP servers configured, let's see what they can do.
+MCP servers を設定できたので、次はそれで何ができるかを見てみましょう。
 
 <img src="assets/using-mcp-servers.png" alt="Using MCP Servers - Hub-and-spoke diagram showing a Developer CLI connected to GitHub, Filesystem, Context7, and Custom/Web Fetch servers" width="800" />
 
@@ -376,58 +379,58 @@ Now that you have MCP servers configured, let's see what they can do.
 
 ## Server Usage Examples
 
-**Pick a server to explore, or work through them in order.**
+**試したい server から選んでもよいですし、順番に進めても構いません。**
 
-| I want to try... | Jump to |
+| 試したいもの | ジャンプ先 |
 |---|---|
-| GitHub repos, issues, and PRs | [GitHub Server](#github-server-built-in) |
-| Browsing project files | [Filesystem Server Usage](#filesystem-server-usage) |
-| Library documentation lookup | [Context7 Server Usage](#context7-server-usage) |
-| Custom server, Microsoft Learn MCP and web_fetch usage | [Beyond the Basics Usage](#beyond-the-basics-usage) |
+| GitHub repos、issues、PRs | [GitHub Server](#github-server-built-in) |
+| project files の参照 | [Filesystem Server Usage](#filesystem-server-usage) |
+| library documentation の lookup | [Context7 Server Usage](#context7-server-usage) |
+| custom server、Microsoft Learn MCP、web_fetch の使い方 | [Beyond the Basics Usage](#beyond-the-basics-usage) |
 
 <details>
-<summary><strong>GitHub Server (Built-in)</strong> - Access repos, issues, PRs, and more</summary>
+<summary><strong>GitHub Server (Built-in)</strong> - repos、issues、PRs などにアクセスする</summary>
 <a id="github-server-built-in"></a>
 
 ### GitHub Server (Built-in)
 
-The GitHub MCP server is **built-in**. If you logged into Copilot (which you did during initial setup), it already works. No configuration needed!
+GitHub MCP server は **built-in** です。Copilot に login していれば（初期 setup で行ったはずです）、すでに動いています。設定は不要です。
 
-> 💡 **Not working?** Run `/login` to re-authenticate with GitHub.
+> 💡 **動かない場合は？** `/login` を実行して GitHub で再認証してください。
 
 <details>
-<summary><strong>Authentication in Dev Containers</strong></summary>
+<summary><strong>Dev Containers での認証</strong></summary>
 
-- **GitHub Codespaces** (recommended): Authentication is automatic. The `gh` CLI inherits your Codespace token. No action needed.
-- **Local dev container (Docker)**: Run `gh auth login` after the container starts, then restart Copilot.
+- **GitHub Codespaces**（推奨）: 認証は自動です。`gh` CLI は Codespace token を引き継ぎます。追加作業は不要です。
+- **local dev container（Docker）**: container 起動後に `gh auth login` を実行し、その後 Copilot を再起動してください。
 
-**Troubleshooting authentication:**
+**認証の troubleshooting:**
 ```bash
-# Check if you're authenticated
+# 認証されているか確認
 gh auth status
 
-# If not, log in
+# まだなら login
 gh auth login
 
-# Verify GitHub MCP is connected
+# GitHub MCP が接続されているか確認
 copilot
 > /mcp show
 ```
 
 </details>
 
-| Feature | Example |
+| Feature | 例 |
 |---------|----------|
-| **Repository info** | View commits, branches, contributors |
-| **Issues** | List, create, search, and comment on issues |
-| **Pull requests** | View PRs, diffs, create PRs, check status |
-| **Code search** | Search code across repositories |
-| **Actions** | Query workflow runs and status |
+| **Repository info** | commits、branches、contributors を見る |
+| **Issues** | issue の一覧、作成、検索、comment 追加 |
+| **Pull requests** | PR の閲覧、diff の確認、PR の作成、status 確認 |
+| **Code search** | repositories を横断して code search |
+| **Actions** | workflow runs や status の確認 |
 
 ```bash
 copilot
 
-# See recent activity in this repo
+# この repo の最近の activity を見る
 > List the last 5 commits in this repository
 
 Recent commits:
@@ -436,33 +439,33 @@ Recent commits:
 3. ghi9012 - Fix typo in chapter 03 README (4 days ago)
 ...
 
-# Explore the repo structure
+# repo structure を確認する
 > What branches exist in this repository?
 
 Branches:
 - main (default)
 - chapter6 (current)
 
-# Search for code patterns across the repo
+# repo 全体で code pattern を検索する
 > Search this repository for files that import pytest
 
 Found 1 file:
 - samples/book-app-project/tests/test_books.py
 ```
 
-> 💡 **Working on your own fork?** If you forked this course repo, you can also try write operations like creating issues and pull requests. We'll practice that in the exercises below.
+> 💡 **自分の fork で作業している場合**: この course repo を fork しているなら、issue や pull request の作成といった write operations も試せます。後半の exercises で練習します。
 
-> ⚠️ **Don't see results?** The GitHub MCP operates on the repository's remote (on github.com), not just local files. Make sure your repo has a remote: run `git remote -v` to check.
+> ⚠️ **結果が出ない場合**: GitHub MCP は local files だけでなく、repository の remote（github.com 上）を対象に動きます。repo に remote が設定されているか `git remote -v` で確認してください。
 
 </details>
 
 <details>
-<summary><strong>Filesystem Server</strong> - Browse and analyze project files</summary>
+<summary><strong>Filesystem Server</strong> - project files を参照・分析する</summary>
 <a id="filesystem-server-usage"></a>
 
 ### Filesystem Server
 
-Once configured, the filesystem MCP provides tools that Copilot can use automatically:
+設定すると、filesystem MCP は Copilot が自動で使える tools を提供します。
 
 ```bash
 copilot
@@ -488,7 +491,7 @@ Found 2 functions without type hints:
 </details>
 
 <details>
-<summary><strong>Context7 Server</strong> - Look up library documentation</summary>
+<summary><strong>Context7 Server</strong> - library documentation を調べる</summary>
 <a id="context7-server-usage"></a>
 
 ### Context7 Server
@@ -531,12 +534,12 @@ Best practices:
 </details>
 
 <details>
-<summary><strong>Beyond the Basics</strong> - Custom server and web_fetch usage</summary>
+<summary><strong>Beyond the Basics</strong> - Custom server と web_fetch の使い方</summary>
 <a id="beyond-the-basics-usage"></a>
 
 ### Beyond the Basics
 
-**Custom MCP Server**: If you built the book-lookup server from the [Custom MCP Server Guide](mcp-custom-server.md), you can query your book collection directly:
+**Custom MCP Server**: [Custom MCP Server Guide](mcp-custom-server.md) を使って book-lookup server を作成していれば、book collection を直接 query できます。
 
 ```bash
 copilot
@@ -544,7 +547,7 @@ copilot
 > Look up information about "1984" using the book lookup server. Search for books by George Orwell
 ```
 
-**Microsoft Learn MCP**: If you installed the [Microsoft Learn MCP server](#microsoft-learn-mcp-server), you can look up official Microsoft documentation directly:
+**Microsoft Learn MCP**: [Microsoft Learn MCP server](#microsoft-learn-mcp-server) を install していれば、Microsoft の公式 documentation を直接参照できます。
 
 ```bash
 copilot
@@ -552,7 +555,7 @@ copilot
 > How do I configure managed identity for an Azure Function? Search Microsoft Learn.
 ```
 
-**Web Fetch**: Use the built-in `web_fetch` tool to pull in content from any URL:
+**Web Fetch**: built-in の `web_fetch` tool を使って、任意の URL から content を取得できます。
 
 ```bash
 copilot
@@ -566,30 +569,30 @@ copilot
 
 ## Multi-Server Workflows
 
-These workflows show why developers say "I never want to work without this again." Each example combines multiple MCP servers in a single session.
+こうした workflows を使うと、「もうこれなしでは作業したくない」と感じる developer が多い理由がわかります。以下の例では、それぞれ 1 つの session の中で複数の MCP server を組み合わせています。
 
 <img src="assets/issue-to-pr-workflow.png" alt="Issue to PR Workflow using MCP - Shows the complete flow from getting a GitHub issue through creating a pull request" width="800"/>
 
-*Complete MCP workflow: GitHub MCP retrieves repo data, Filesystem MCP finds code, Context7 MCP provides best practices, and Copilot handles analysis*
+*完全な MCP workflow: GitHub MCP が repo data を取得し、Filesystem MCP が code を見つけ、Context7 MCP が best practices を提供し、Copilot が分析をまとめる*
 
-Each example below is self-contained. **Pick one that interests you, or read them all.**
+以下の example はどれも独立しています。**気になるものだけ試してもよいですし、全部読んでも構いません。**
 
-| I want to see... | Jump to |
+| 見たいもの | ジャンプ先 |
 |---|---|
-| Multiple servers working together | [Multi-Server Exploration](#multi-server-exploration) |
-| Going from issue to PR in one session | [Issue-to-PR Workflow](#issue-to-pr-workflow) |
-| A quick project health check | [Health Dashboard](#health-dashboard) |
+| 複数 server が連携する様子 | [Multi-Server Exploration](#multi-server-exploration) |
+| 1 session で issue から PR まで進める流れ | [Issue-to-PR Workflow](#issue-to-pr-workflow) |
+| 手早い project health check | [Health Dashboard](#health-dashboard) |
 
 <details>
-<summary><strong>Multi-Server Exploration</strong> - Combine filesystem, GitHub, and Context7 in one session</summary>
+<summary><strong>Multi-Server Exploration</strong> - filesystem、GitHub、Context7 を 1 session で組み合わせる</summary>
 <a id="multi-server-exploration"></a>
 
-#### Exploring the Book App with Multiple MCP Servers
+#### 複数の MCP Servers を使って Book App を探索する
 
 ```bash
 copilot
 
-# Step 1: Use filesystem MCP to explore the book app
+# Step 1: filesystem MCP で book app を探索する
 > List all Python files in samples/book-app-project/ and summarize
 > what each file does
 
@@ -598,7 +601,7 @@ Found 3 Python files:
 - books.py: BookCollection class with data persistence via JSON
 - utils.py: Helper functions for user input and display
 
-# Step 2: Use GitHub MCP to check recent changes
+# Step 2: GitHub MCP で最近の変更を確認する
 > What were the last 3 commits that touched files in samples/book-app-project/?
 
 Recent commits affecting book app:
@@ -606,7 +609,7 @@ Recent commits affecting book app:
 2. def5678 - Add find_by_author method (5 days ago)
 3. ghi9012 - Initial book app setup (1 week ago)
 
-# Step 3: Use Context7 MCP for best practices
+# Step 3: Context7 MCP で best practices を調べる
 > What are Python best practices for JSON data persistence?
 
 From Python Documentation:
@@ -615,7 +618,7 @@ From Python Documentation:
 - Use dataclasses for structured data
 - Consider atomic writes to prevent data corruption
 
-# Step 4: Synthesize a recommendation
+# Step 4: recommendation にまとめる
 > Based on the book app code and these best practices,
 > what improvements would you suggest?
 
@@ -626,27 +629,27 @@ Suggestions:
 ```
 
 <details>
-<summary>🎬 See the MCP workflow in action!</summary>
+<summary>🎬 MCP workflow の実際の動きを見る</summary>
 
 ![MCP Workflow Demo](assets/mcp-workflow-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*demo の出力は環境によって変わります。使用する model、tools、responses はここに示したものと異なる場合があります。*
 
 </details>
 
-**The result**: Code exploration → history review → best practices lookup → improvement plan. **All from one terminal session, using three MCP servers together.**
+**結果**: code exploration → history review → best practices lookup → improvement plan。**1 つの terminal session の中で、3 つの MCP server を組み合わせて完結できます。**
 
 </details>
 
 <details>
-<summary><strong>Issue-to-PR Workflow</strong> - Go from a GitHub issue to a pull request without leaving the terminal</summary>
+<summary><strong>Issue-to-PR Workflow</strong> - terminal を離れずに GitHub issue から pull request まで進める</summary>
 <a id="issue-to-pr-workflow"></a>
 
-#### The Issue-to-PR Workflow (On Your Own Repo)
+#### Issue-to-PR Workflow（自分の Repo で）
 
-This works best on your own fork or repository where you have write access:
+これは、自分の fork や write access のある repository で試すのが最適です。
 
-> 💡 **Don't worry if you can't try this right now.** If you're on a read-only clone, you'll practice this in the assignment. For now, just read through to understand the flow.
+> 💡 **今すぐ試せなくても大丈夫です。** read-only clone で作業している場合は、assignment で練習できます。ここではまず流れを理解してください。
 
 ```bash
 copilot
@@ -670,12 +673,12 @@ All 8 tests passed ✓
 ✓ Created PR #2: Add year validation to book app
 ```
 
-**Zero copy-paste. Zero context switching. One terminal session.**
+**copy-paste なし。context switch なし。1 つの terminal session だけで完結します。**
 
 </details>
 
 <details>
-<summary><strong>Health Dashboard</strong> - Get a quick project health check using multiple servers</summary>
+<summary><strong>Health Dashboard</strong> - 複数 server を使って project の状態をすばやく確認する</summary>
 <a id="health-dashboard"></a>
 
 #### Book App Health Dashboard
@@ -712,7 +715,7 @@ Recommendations:
 - All files well-sized (<100 lines) - good structure!
 ```
 
-**The result**: Multiple data sources aggregated in seconds. Manually, this would mean running grep, counting lines, checking git log, and browsing test files. Easily 15+ minutes of work.
+**結果**: 複数 data source を数秒で集約できます。手作業なら、grep を実行し、line 数を数え、git log を確認し、test files を目で追う必要があります。簡単に 15 分以上かかる作業です。
 
 </details>
 
@@ -722,17 +725,17 @@ Recommendations:
 
 <img src="../assets/practice.png" alt="Warm desk setup with monitor showing code, lamp, coffee cup, and headphones ready for hands-on practice" width="800"/>
 
-**🎉 You now know the essentials!** You understand MCP, you've seen how to configure servers, and you've seen real workflows in action. Now it's time to try it yourself.
+**🎉 ここまでで基礎は押さえました。** MCP の考え方、server の設定方法、そして実際の workflow を確認できました。次は自分で試してみましょう。
 
 ---
 
-## ▶️ Try It Yourself
+## ▶️ 自分で試してみよう
 
-Now it's your turn! Complete these exercises to practice using MCP servers with the book app project.
+では実践です。以下の exercises を通して、book app project で MCP servers を使う練習をしてみましょう。
 
-### Exercise 1: Check Your MCP Status
+### Exercise 1: MCP Status を確認する
 
-Start by seeing what MCP servers are available:
+まずは、どの MCP servers が使えるか確認します。
 
 ```bash
 copilot
@@ -740,13 +743,13 @@ copilot
 > /mcp show
 ```
 
-You should see the GitHub server listed as enabled. If not, run `/login` to authenticate.
+GitHub server が enabled として表示されるはずです。表示されない場合は `/login` で認証してください。
 
 ---
 
-### Exercise 2: Explore the Book App with Filesystem MCP
+### Exercise 2: Filesystem MCP で Book App を探索する
 
-If you've configured the filesystem server, use it to explore the book app:
+filesystem server を設定しているなら、それを使って book app を探索してみましょう。
 
 ```bash
 copilot
@@ -755,15 +758,15 @@ copilot
 > What functions are defined in each file?
 ```
 
-**Expected result**: Copilot lists `book_app.py`, `books.py`, and `utils.py` with their functions.
+**期待される結果**: Copilot が `book_app.py`、`books.py`、`utils.py` と、それぞれに含まれる functions を一覧します。
 
-> 💡 **Don't have filesystem MCP configured yet?** Create the config file from the [Complete Configuration](#complete-configuration-file) section above. Then restart Copilot.
+> 💡 **まだ filesystem MCP を設定していない場合**: 上の [Complete Configuration](#complete-configuration-file) section の config file を作成し、その後 Copilot を再起動してください。
 
 ---
 
-### Exercise 3: Query Repository History with GitHub MCP
+### Exercise 3: GitHub MCP で Repository History を調べる
 
-Use the built-in GitHub MCP to explore this course repository:
+built-in の GitHub MCP を使って、この course repository を調べてみましょう。
 
 ```bash
 copilot
@@ -773,15 +776,15 @@ copilot
 > What branches exist in this repository?
 ```
 
-**Expected result**: Copilot shows recent commit messages and branch names from the GitHub remote.
+**期待される結果**: Copilot が GitHub remote から最近の commit message と branch 名を表示します。
 
-> ⚠️ **In a Codespace?** This works automatically. Authentication is inherited. If you're on a local clone, make sure `gh auth status` shows you're logged in.
+> ⚠️ **Codespace 内ですか？** その場合は自動で動きます。認証情報は引き継がれます。local clone の場合は、`gh auth status` で login 済みか確認してください。
 
 ---
 
-### Exercise 4: Combine Multiple MCP Servers
+### Exercise 4: 複数の MCP Servers を組み合わせる
 
-Now combine filesystem and GitHub MCP in a single session:
+次は filesystem MCP と GitHub MCP を 1 つの session の中で組み合わせます。
 
 ```bash
 copilot
@@ -791,52 +794,52 @@ copilot
 > file was last modified.
 ```
 
-**Expected result**: Copilot reads the JSON file (filesystem MCP), lists the 5 books including "The Hobbit", "1984", "Dune", "To Kill a Mockingbird", and "Mysterious Book", then queries GitHub for commit history.
+**期待される結果**: Copilot が JSON file を読み取り（filesystem MCP）、`"The Hobbit"`、`"1984"`、`"Dune"`、`"To Kill a Mockingbird"`、`"Mysterious Book"` を含む 5 冊を一覧し、その後 GitHub に問い合わせて commit history を確認します。
 
-**Self-Check**: You understand MCP when you can explain why "Check my repo's commit history" is better than manually running `git log` and pasting the output into your prompt.
+**Self-Check**: `"Check my repo's commit history"` が、手で `git log` を実行して出力を prompt に貼るよりも優れている理由を説明できれば、MCP の価値を理解できています。
 
 ---
 
 ## 📝 Assignment
 
-### Main Challenge: Book App MCP Exploration
+### メイン課題: Book App MCP Exploration
 
-Practice using MCP servers together on the book app project. Complete these steps in a single Copilot session:
+book app project で MCP servers を組み合わせて使う練習をします。1 つの Copilot session の中で次の手順をこなしてください。
 
-1. **Verify MCP is working**: Run `/mcp show` and confirm at least the GitHub server is enabled
-2. **Set up filesystem MCP** (if not already done): Create `~/.copilot/mcp-config.json` with the filesystem server configuration
-3. **Explore the code**: Ask Copilot to use the filesystem server to:
-   - List all functions in `samples/book-app-project/books.py`
-   - Check which functions in `samples/book-app-project/utils.py` are missing type hints
-   - Read `samples/book-app-project/data.json` and identify any data quality issues (hint: look at the last entry)
-4. **Check repository activity**: Ask Copilot to use GitHub MCP to:
-   - List recent commits that touched files in `samples/book-app-project/`
-   - Check if there are any open issues or pull requests
-5. **Combine servers**: In a single prompt, ask Copilot to:
-   - Read the test file at `samples/book-app-project/tests/test_books.py`
-   - Compare the tested functions against all functions in `books.py`
-   - Summarize what test coverage is missing
+1. **MCP が動いていることを確認する**: `/mcp show` を実行し、少なくとも GitHub server が enabled であることを確認する
+2. **filesystem MCP を設定する**（まだなら）: filesystem server の設定を入れた `~/.copilot/mcp-config.json` を作成する
+3. **code を探索する**: Copilot に filesystem server を使わせて次を行う
+   - `samples/book-app-project/books.py` にあるすべての functions を一覧する
+   - `samples/book-app-project/utils.py` で type hints が欠けている functions を確認する
+   - `samples/book-app-project/data.json` を読み、data quality issues を見つける（ヒント: 最後の entry に注目）
+4. **repository activity を確認する**: Copilot に GitHub MCP を使わせて次を行う
+   - `samples/book-app-project/` 配下の files に触れている最近の commits を一覧する
+   - open な issues や pull requests があるか確認する
+5. **servers を組み合わせる**: 1 つの prompt で Copilot に次を依頼する
+   - `samples/book-app-project/tests/test_books.py` の test file を読む
+   - そこで test されている functions と `books.py` 内の全 functions を比較する
+   - どの test coverage が不足しているかを要約する
 
-**Success criteria**: You can seamlessly combine filesystem and GitHub MCP data in a single Copilot session, and you can explain what each MCP server contributed to the response.
+**成功条件**: filesystem MCP と GitHub MCP の data を 1 つの Copilot session の中で自然に組み合わせて使え、それぞれの MCP server が response に何を提供したか説明できること。
 
 <details>
-<summary>💡 Hints (click to expand)</summary>
+<summary>💡 ヒント（クリックで展開）</summary>
 
-**Step 1: Verify MCP**
+**Step 1: MCP を確認する**
 ```bash
 copilot
 > /mcp show
-# Should show "github" as enabled
-# If not, run: /login
+# "github" が enabled と表示されるはず
+# そうでなければ: /login
 ```
 
-**Step 2: Create the config file**
+**Step 2: config file を作る**
 
-Use the JSON from the [Complete Configuration](#complete-configuration-file) section above and save it as `~/.copilot/mcp-config.json`.
+上の [Complete Configuration](#complete-configuration-file) section にある JSON を使い、`~/.copilot/mcp-config.json` として保存してください。
 
-**Step 3: Data quality issue to look for**
+**Step 3: 注目すべき data quality issue**
 
-The last book in `data.json` is:
+`data.json` の最後の本は次のようになっています。
 ```json
 {
   "title": "Mysterious Book",
@@ -845,110 +848,110 @@ The last book in `data.json` is:
   "read": false
 }
 ```
-An empty author and year of 0. That's the data quality issue!
+author が空で、year が 0 です。これが data quality issue です。
 
-**Step 5: Test coverage comparison**
+**Step 5: test coverage の比較**
 
-The tests in `test_books.py` cover: `add_book`, `mark_as_read`, `remove_book`, `get_unread_books`, and `find_book_by_title`. Functions like `load_books`, `save_books`, and `list_books` don't have direct tests. The CLI functions in `book_app.py` and helpers in `utils.py` have no tests at all.
+`test_books.py` が cover しているのは `add_book`、`mark_as_read`、`remove_book`、`get_unread_books`、`find_book_by_title` です。`load_books`、`save_books`、`list_books` には直接の test がありません。さらに `book_app.py` の CLI functions と `utils.py` の helper functions には test がありません。
 
-**If MCP isn't working:** Restart Copilot after editing the config file.
+**MCP が動かない場合:** config file を編集した後で Copilot を再起動してください。
 
 </details>
 
-### Bonus Challenge: Build a Custom MCP Server
+### Bonus Challenge: Custom MCP Server を作る
 
-Ready to go deeper? Follow the [Custom MCP Server Guide](mcp-custom-server.md) to build your own MCP server in Python that connects to any API.
+さらに深く学びたい場合は、[Custom MCP Server Guide](mcp-custom-server.md) に沿って、任意の API に接続する自分専用の MCP server を Python で作成してみてください。
 
 ---
 
 <details>
-<summary>🔧 <strong>Common Mistakes & Troubleshooting</strong> (click to expand)</summary>
+<summary>🔧 <strong>よくあるミスと troubleshooting</strong>（クリックで展開）</summary>
 
-### Common Mistakes
+### よくあるミス
 
-| Mistake | What Happens | Fix |
+| Mistake | 起きること | 対処法 |
 |---------|--------------|-----|
-| Not knowing GitHub MCP is built-in | Trying to install/configure it manually | GitHub MCP is included by default. Just try: "List the recent commits in this repo" |
-| Looking for config in wrong location | Can't find or edit MCP settings | User-level config is in `~/.copilot/mcp-config.json`, project-level is `.mcp.json` in the project root |
-| Invalid JSON in config file | MCP servers fail to load | Use `/mcp show` to check configuration; validate JSON syntax |
-| Forgetting to authenticate MCP servers | "Authentication failed" errors | Some MCPs need separate auth. Check each server's requirements |
+| GitHub MCP が built-in だと知らない | 手動で install / 設定しようとしてしまう | GitHub MCP は default で含まれているので、まず `"List the recent commits in this repo"` を試す |
+| config の場所を探し間違える | MCP settings を見つけられない / 編集できない | user level の config は `~/.copilot/mcp-config.json`、project level は project root の `.mcp.json` |
+| config file の JSON が不正 | MCP servers が読み込まれない | `/mcp show` で設定を確認し、JSON syntax を見直す |
+| MCP server の認証を忘れる | `"Authentication failed"` error が出る | MCP によっては個別認証が必要。各 server の要件を確認する |
 
 ### Troubleshooting
 
-**"MCP server not found"** - Check that:
-1. The npm package exists: `npm view @modelcontextprotocol/server-github`
-2. Your configuration is valid JSON
-3. The server name matches your config
+**"MCP server not found"** - 次を確認してください。
+1. npm package が存在する: `npm view @modelcontextprotocol/server-github`
+2. configuration が正しい JSON である
+3. server 名が config と一致している
 
-Use `/mcp show` to see the current configuration.
+現在の設定は `/mcp show` で確認できます。
 
-**"GitHub authentication failed"** - The built-in GitHub MCP uses your `/login` credentials. Try:
+**"GitHub authentication failed"** - built-in の GitHub MCP は `/login` の credentials を使います。次を試してください。
 
 ```bash
 copilot
 > /login
 ```
 
-This will re-authenticate you with GitHub. If issues persist, check that your GitHub account has the necessary permissions for the repository you're accessing.
+これで GitHub で再認証できます。問題が続く場合は、アクセス対象 repository に対して必要な権限を GitHub account が持っているか確認してください。
 
-**"MCP server failed to start"** - Check the server logs:
+**"MCP server failed to start"** - server logs を確認します。
 ```bash
-# Run the server command manually to see errors
+# server command を手で実行して error を確認
 npx -y @modelcontextprotocol/server-github
 ```
 
-**MCP tools not available** - Make sure the server is enabled:
+**MCP tools が使えない** - server が enabled か確認してください。
 ```bash
 copilot
 
 > /mcp show
-# Check if server is listed and enabled
+# server が listed され enabled か確認
 ```
 
-If a server is disabled, see the [additional `/mcp` commands](#-additional-mcp-commands) below for how to re-enable it.
+server が disabled なら、再度有効化する方法として下の [additional `/mcp` commands](#-additional-mcp-commands) を参照してください。
 
 </details>
 
 ---
 
 <details>
-<summary>📚 <strong>Additional MCP Commands</strong> (click to expand)</summary>
+<summary>📚 <strong>Additional MCP Commands</strong>（クリックで展開）</summary>
 <a id="-additional-mcp-commands"></a>
 
-You can manage MCP servers in two ways: using **slash commands inside a chat session**, or using the **`copilot mcp` command directly in your terminal** (no chat session needed).
+MCP servers の管理方法は 2 つあります。**chat session 内の slash commands** を使う方法と、**terminal から直接 `copilot mcp` command を使う方法** です（chat session を始める必要はありません）。
 
-### Option 1: Slash commands (inside a chat session)
+### Option 1: Slash commands（chat session 内）
 
-These work when you're already inside `copilot`:
+これらは `copilot` の中で使います。
 
-| Command | What It Does |
+| Command | できること |
 |---------|--------------|
-| `/mcp show` | Show all configured MCP servers and their status |
-| `/mcp add` | Interactive setup for adding a new server |
-| `/mcp edit <server-name>` | Edit an existing server configuration |
-| `/mcp enable <server-name>` | Enable a disabled server (persists across sessions) |
-| `/mcp disable <server-name>` | Disable a server (persists across sessions) |
-| `/mcp delete <server-name>` | Remove a server permanently |
-| `/mcp auth <server-name>` | Re-authenticate with an MCP server that uses OAuth (e.g., after switching accounts) |
+| `/mcp show` | 設定済み MCP servers とその status を表示する |
+| `/mcp add` | 新しい server を interactive に追加する |
+| `/mcp edit <server-name>` | 既存 server の設定を編集する |
+| `/mcp enable <server-name>` | disabled の server を有効にする（session をまたいで保持される） |
+| `/mcp disable <server-name>` | server を無効にする（session をまたいで保持される） |
+| `/mcp delete <server-name>` | server を完全に削除する |
+| `/mcp auth <server-name>` | OAuth を使う MCP server を再認証する（例: account を切り替えた後） |
 
-### Option 2: `copilot mcp` command (from your terminal)
+### Option 2: `copilot mcp` command（terminal から）
 
-You can also manage MCP servers directly from your terminal without starting a chat session first:
+chat session を始める前に、terminal から直接 MCP servers を管理することもできます。
 
 ```bash
-# List all configured MCP servers
+# 設定済み MCP servers を一覧
 copilot mcp list
 
-# Enable a server
+# server を有効化
 copilot mcp enable filesystem
 
-# Disable a server
+# server を無効化
 copilot mcp disable context7
 ```
 
-> 💡 **When to use which?** Use `/mcp` slash commands when you're already in a chat session. Use `copilot mcp` from the terminal when you want to quickly check or change your server settings before starting a session.
+> 💡 **どちらを使い分ける？** すでに chat session 内にいるなら `/mcp` slash commands を使うのが自然です。session を始める前に server settings をすばやく確認・変更したいなら、terminal から `copilot mcp` を使うのが便利です。
 
-For most of this course, `/mcp show` is all you need. The other commands become useful as you manage more servers over time.
+この course の大半では `/mcp show` だけで十分です。ほかの commands は、時間がたって server 数が増えてきたときに役立ちます。
 
 </details>
 
@@ -958,28 +961,28 @@ For most of this course, `/mcp show` is all you need. The other commands become 
 
 ## 🔑 Key Takeaways
 
-1. **MCP** connects Copilot to external services (GitHub, filesystem, documentation)
-2. **GitHub MCP is built-in** - no configuration needed, just `/login`
-3. **Filesystem and Context7** are configured via `~/.copilot/mcp-config.json`
-4. **Multi-server workflows** combine data from multiple sources in a single session
-5. **Manage servers two ways**: use `/mcp` slash commands inside chat, or `copilot mcp` from the terminal
-6. **Custom servers** let you connect any API (optional, covered in the appendix guide)
+1. **MCP** は Copilot を外部 service（GitHub、filesystem、documentation）につなぐ
+2. **GitHub MCP は built-in** - 設定不要で、必要なのは `/login` だけ
+3. **Filesystem と Context7** は `~/.copilot/mcp-config.json` で設定する
+4. **multi-server workflows** では、複数 source の data を 1 session の中で組み合わせられる
+5. **server 管理は 2 通り**: chat 内の `/mcp` slash commands、または terminal からの `copilot mcp`
+6. **custom servers** を使えば任意の API に接続できる（任意、appendix guide で扱う）
 
-> 📋 **Quick Reference**: See the [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) for a complete list of commands and shortcuts.
+> 📋 **Quick Reference**: command と shortcut の完全な一覧は [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) を参照してください。
 
 ---
 
 ## ➡️ What's Next
 
-You now have all the building blocks: modes, context, workflows, agents, skills, and MCP. Time to put them all together.
+modes、context、workflows、agents、skills、MCP と、ここまでで必要な building blocks はそろいました。次はいよいよ、それらをまとめて使います。
 
-In **[Chapter 07: Putting It All Together](../07-putting-it-together/README.md)**, you'll learn:
+**[Chapter 07: Putting It All Together](../07-putting-it-together/README.md)** では、次のことを学びます。
 
-- Combining agents, skills, and MCP in unified workflows
-- Complete feature development from idea to merged PR
-- Automation with hooks
-- Best practices for team environments
+- agents、skills、MCP を組み合わせた統合 workflow
+- idea から merged PR までの complete feature development
+- hooks を使った automation
+- team environment での best practices
 
 ---
 
-**[← Back to Chapter 05](../05-skills/README.md)** | **[Continue to Chapter 07 →](../07-putting-it-together/README.md)**
+**[← Chapter 05 に戻る](../05-skills/README.md)** | **[Chapter 07 に進む →](../07-putting-it-together/README.md)**

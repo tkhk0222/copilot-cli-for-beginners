@@ -53,6 +53,16 @@ def test_remove_book_invalid():
     assert result is False
 
 
+def test_list_books_returns_copy():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    listed_books = collection.list_books()
+    listed_books.clear()
+
+    assert len(collection.books) == 1
+
+
 def test_get_book_statistics():
     stats = get_book_statistics(
         [
@@ -79,3 +89,123 @@ def test_get_book_statistics_empty_list():
         "oldest_book": None,
         "newest_book": None,
     }
+
+
+def test_search_books_matches_title_partial_case_insensitive():
+    collection = BookCollection()
+    collection.add_book("The Hobbit", "J.R.R. Tolkien", 1937)
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    result = collection.search_books("hob")
+
+    assert len(result) == 1
+    assert result[0].title == "The Hobbit"
+
+
+def test_search_books_matches_author_partial_case_insensitive():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+    collection.add_book("1984", "George Orwell", 1949)
+
+    result = collection.search_books("HERB")
+
+    assert len(result) == 1
+    assert result[0].author == "Frank Herbert"
+
+
+def test_search_books_no_match_returns_empty_list():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    result = collection.search_books("asimov")
+
+    assert result == []
+
+
+def test_search_books_empty_query_returns_empty_list():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    result = collection.search_books("   ")
+
+    assert result == []
+
+
+def test_casefold_matching_for_title_and_author():
+    collection = BookCollection()
+    collection.add_book("Straße", "Groß", 2020)
+
+    title_book = collection.find_book_by_title("STRASSE")
+    author_books = collection.find_by_author("GROSS")
+
+    assert title_book is not None
+    assert title_book.title == "Straße"
+    assert len(author_books) == 1
+    assert author_books[0].author == "Groß"
+
+
+def test_rate_book_updates_rating():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    result = collection.rate_book("Dune", 5)
+
+    assert result is True
+    book = collection.find_book_by_title("Dune")
+    assert book is not None
+    assert book.rating == 5
+
+
+def test_rate_book_invalid_rating_raises_error():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    with pytest.raises(ValueError):
+        collection.rate_book("Dune", 6)
+
+
+def test_rate_book_nonexistent_title_returns_false():
+    collection = BookCollection()
+
+    result = collection.rate_book("Unknown", 3)
+
+    assert result is False
+
+
+def test_review_book_updates_and_overwrites_review():
+    collection = BookCollection()
+    collection.add_book("Dune", "Frank Herbert", 1965)
+
+    first_result = collection.review_book("Dune", "Great world-building.")
+    second_result = collection.review_book("Dune", "Masterpiece.")
+
+    assert first_result is True
+    assert second_result is True
+    book = collection.find_book_by_title("Dune")
+    assert book is not None
+    assert book.review == "Masterpiece."
+
+
+def test_review_book_nonexistent_title_returns_false():
+    collection = BookCollection()
+
+    result = collection.review_book("Unknown", "Nice")
+
+    assert result is False
+
+
+def test_load_books_backward_compatible_without_rating_and_review(tmp_path, monkeypatch):
+    temp_file = tmp_path / "legacy_data.json"
+    temp_file.write_text(
+        '[{"title":"Legacy","author":"Author","year":2000,"read":false}]',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(books, "DATA_FILE", str(temp_file))
+
+    collection = BookCollection()
+
+    assert len(collection.books) == 1
+    loaded = collection.books[0]
+    assert loaded.title == "Legacy"
+    assert loaded.rating is None
+    assert loaded.review == ""

@@ -1,67 +1,67 @@
 <!--
 ---
 id: CopilotCLI-02
-title: !translate Context and Conversations
-description: !translate Use file and directory context, resume previous sessions, and write effective multi-turn conversations with GitHub Copilot CLI.
-audience: Developers / Students / Terminal users
+title: !translate コンテキストと会話
+description: !translate ファイルやディレクトリのコンテキストを活用し、以前のセッションを再開しながら、GitHub Copilot CLI と効果的に複数ターンで対話する方法を学びます。
+audience: 開発者 / 学生 / 端末ユーザー
 slug: context-and-conversations
 weight: 3
 ---
 -->
 
-![Chapter 02: Context and Conversations](assets/chapter-header.png)
+![第 2 章: コンテキストと会話](assets/chapter-header.png)
 
-> **What if AI could see your entire codebase, not just one file at a time?**
+> **AI が一度に 1 つのファイルだけではなく、コードベース全体を認識できるとしたらどうなるでしょうか?**
 
-In this chapter, you'll unlock the real power of GitHub Copilot CLI: context. You'll learn to use the `@` syntax to reference files and directories, giving Copilot CLI deep understanding of your codebase. You'll discover how to maintain conversations across sessions, resume work days later exactly where you left off, and see how cross-file analysis catches bugs that single-file reviews miss entirely.
+この章では、GitHub Copilot CLI の真価であるコンテキスト活用を学びます。`@` 構文でファイルやディレクトリを参照し、Copilot CLI にコードベース全体を理解させる方法を身につけます。さらに、セッションをまたいで会話を継続する方法、数日後に中断地点から再開する方法、単一ファイルのレビューでは見逃しやすい問題をクロスファイル分析で見つける方法を確認します。
 
-## 🎯 Learning Objectives
+## 🎯 学習目標
 
-By the end of this chapter, you'll be able to:
+この章を終えると、次のことができるようになります。
 
-- Use the `@` syntax to reference files, directories, and images
-- Resume previous sessions with `--resume` and `--continue`
-- Understand how [context windows](../GLOSSARY.md#context-window) work
-- Write effective multi-turn conversations
-- Manage directory permissions for multi-project workflows
+- ファイル、ディレクトリ、イメージを参照するには、`@` 構文を使用します。
+- 前のセッションを `--resume` と `--continue` で再開する
+- [context window](../GLOSSARY.md#context-window) の仕組みを理解する
+- 効果的な複数ターンの会話を書く
+- マルチプロジェクトワークフローのディレクトリ権限を管理する
 
-> ⏱️ **Estimated Time**: ~50 minutes (20 min reading + 30 min hands-on)
+> ⏱️ **推定時間**: ~50 分 (20 分の読書 + 30 分の実践)
 
 ---
 
-## 🧩 Real-World Analogy: Working with a Colleague
+## 🧩 現実世界の例え: 同僚と働く
 
 <img src="assets/colleague-context-analogy.png" alt="Context Makes the Difference - Without vs With Context" width="800"/>
 
-*Just like your colleagues, Copilot CLI isn't a mind reader. Providing more information helps humans and Copilot alike provide targeted support!*
+*同僚と同じく、Copilot CLI も読心術は使えません。十分な情報を渡すほど、狙いを絞ったサポートを受けやすくなります。*
 
-Imagine explaining a bug to a colleague:
+同僚にバグを説明するところを想像してください。
 
-> **Without context**: "The book app doesn't work."
+> **context** がない場合: 「書籍アプリは動作しません。」
 
-> **With context**: "Look at `books.py`, especially the `find_book_by_title` function. It's not doing case-insensitive matching."
+> **context** の場合: 「`books.py`、特に `find_book_by_title` 関数に注目してください。大文字と小文字を区別しないマッチングが行われていません。」
 
-To provide context to Copilot CLI use *the `@` syntax* to point Copilot CLI at specific files.
+context を Copilot CLI に提供するには、*`@` 構文* を使用して、Copilot CLI が特定のファイルを指すようにします。
 
 ---
 
-# Essential: Basic Context
+# 必須: 基本的なコンテキスト
 
 <img src="assets/essential-basic-context.png" alt="Glowing code blocks connected by light trails representing how context flows through Copilot CLI conversations" width="800"/>
 
-This section covers everything you need to work effectively with context. Master these basics first.
+このセクションでは、context を効果的に使用するために必要なすべてについて説明します。まずはこれらの基本をマスターしましょう。
 
 ---
 
-## The @ Syntax
+## @ 構文
 
-The `@` symbol references files and directories in your prompts. It's how you tell Copilot CLI "look at this file."
+`@` シンボルは、プロンプト内のファイルとディレクトリを参照します。これは、Copilot CLI に「このファイルを見てください」と伝える方法です。
 
-> 💡 **Note**: All examples in this course use the `samples/` folder included in this repository, so you can try every command directly.
+> 💡 **注意**: このコースのすべての例では、このリポジトリに含まれる `samples/` フォルダーを使用するため、すべてのコマンドを直接試すことができます。
 
-### Try It Now (No Setup Required)
+### 今すぐ試してみましょう (セットアップは必要ありません)
 
-You can try this with any file on your computer:
+コンピュータ上の任意のファイルでこれを試すことができます。
 
 ```bash
 copilot
@@ -72,22 +72,22 @@ copilot
 > What's in @.gitignore and why?
 ```
 
-> 💡 **Don't have a project handy?** Create a quick test file:
+> 💡 **手元にプロジェクトがない場合は、** 簡単なテスト ファイルを作成します。
 > ```bash
 > echo "def greet(name): return 'Hello ' + name" > test.py
 > copilot
 > > What does @test.py do?
 > ```
 
-### Basic @ Patterns
+### 基本的な @ パターン
 
-| Pattern | What It Does | Example Use |
+|パターン|何をするのか|使用例|
 |---------|--------------|-------------|
-| `@file.py` | Reference a single file | `Review @samples/book-app-project/books.py` |
-| `@folder/` | Reference all files in a directory | `Review @samples/book-app-project/` |
-| `@file1.py @file2.py` | Reference multiple files | `Compare @samples/book-app-project/book_app.py @samples/book-app-project/books.py` |
+|`@file.py`|単一のファイルを参照する|`Review @samples/book-app-project/books.py`|
+|`@folder/`|ディレクトリ内のすべてのファイルを参照する|`Review @samples/book-app-project/`|
+|`@file1.py @file2.py`|複数のファイルを参照する|`Compare @samples/book-app-project/book_app.py @samples/book-app-project/books.py`|
 
-### Reference a Single File
+### 単一のファイルを参照する
 
 ```bash
 copilot
@@ -98,17 +98,17 @@ copilot
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際に見てみましょう!</summary>
 
-![File Context Demo](assets/file-context-demo.gif)
+![ファイルコンテキストのデモ](assets/file-context-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
 ---
 
-### Reference Multiple Files
+### 複数のファイルを参照する
 
 ```bash
 copilot
@@ -116,7 +116,7 @@ copilot
 > Compare @samples/book-app-project/book_app.py and @samples/book-app-project/books.py for consistency
 ```
 
-### Reference an Entire Directory
+### ディレクトリ全体を参照する
 
 ```bash
 copilot
@@ -128,11 +128,11 @@ copilot
 
 ## Cross-File Intelligence
 
-This is where context becomes a superpower. Single-file analysis is useful. Cross-file analysis is transformative.
+ここからがコンテキスト活用の本番です。単一ファイルの分析も有用ですが、複数ファイルを横断した分析で見える世界は大きく変わります。
 
 <img src="assets/cross-file-intelligence.png" alt="Cross-File Intelligence - comparing single-file vs cross-file analysis showing how analyzing files together reveals bugs, data flow, and patterns invisible in isolation" width="800"/>
 
-### Demo: Find Bugs That Span Multiple Files
+### デモ: 複数のファイルにまたがるバグの検索
 
 ```bash
 copilot
@@ -142,7 +142,7 @@ copilot
 > How do these files work together? What's the data flow?
 ```
 
-> 💡 **Advanced Option**: For security-focused cross-file analysis, try the Python security examples:
+> 💡 **高度なオプション**: セキュリティに重点を置いたクロスファイル分析の場合は、Python セキュリティの例を試してください。
 > ```bash
 > > @samples/buggy-code/python/user_service.py @samples/buggy-code/python/payment_processor.py
 > > Find security vulnerabilities that span BOTH files
@@ -151,17 +151,17 @@ copilot
 ---
 
 <details>
-<summary>🎬 See it in action!</summary>
+<summary>🎬 実際に見てみましょう!</summary>
 
-![Multi-File Demo](assets/multi-file-demo.gif)
+![複数ファイルのデモ](assets/multi-file-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
 ---
 
-**What Copilot CLI discovers**:
+**Copilot CLI が発見したもの**:
 
 ```
 Cross-Module Analysis
@@ -187,18 +187,18 @@ Cross-Module Analysis
    Pattern: No unified approach to error handling across modules
 ```
 
-**Why this matters**: A single-file review would miss the bigger picture. Only cross-file analysis reveals:
-- **Duplicate code** that should be consolidated
-- **Data flow patterns** showing how components interact
-- **Architectural issues** that affect maintainability
+**これが重要な理由**: 単一ファイルのレビューでは全体像が見えなくなります。ファイル間の分析のみで次のことが明らかになります。
+- **統合する必要がある重複コード**
+- **データ フロー パターン** コンポーネントがどのように相互作用するかを示します
+- 保守性に影響を与える **アーキテクチャの問題**
 
 ---
 
-### Demo: Understand a Codebase in 60 Seconds
+### デモ: 60 秒でコードベースを理解する
 
 <img src="assets/codebase-understanding.png" alt="Split-screen comparison showing manual code review taking 1 hour versus AI-assisted analysis taking 10 seconds" width="800" />
 
-New to a project? Learn about it quickly using Copilot CLI.
+新しいプロジェクトに参加したときも、Copilot CLI を使えば短時間で全体像を把握できます。
 
 ```bash
 copilot
@@ -208,7 +208,7 @@ copilot
 > In one paragraph, what does this app do and what are its biggest quality issues?
 ```
 
-**What you get**:
+**得られるもの**:
 ```
 This is a CLI book collection manager that lets users add, list, remove, and
 search books stored in a JSON file. The biggest quality issues are:
@@ -221,13 +221,13 @@ search books stored in a JSON file. The biggest quality issues are:
 Priority fix: Consolidate duplicate display functions and add input validation.
 ```
 
-**Result**: What takes an hour of code reading compressed into 10 seconds. You know exactly where to focus.
+**結果**: 1 時間かかるコード読み取りが 10 秒に圧縮されます。どこに焦点を当てるべきかを正確に知っています。
 
 ---
 
-## Practical Examples
+## 実践例
 
-### Example 1: Code Review with Context
+### 例 1: コンテキストを使用したコード レビュー
 
 ```bash
 copilot
@@ -243,7 +243,7 @@ copilot
 # Now reviewing book_app.py, but still aware of books.py context
 ```
 
-### Example 2: Understanding a Codebase
+### 例 2: コードベースを理解する
 
 ```bash
 copilot
@@ -262,15 +262,15 @@ copilot
 ```
 
 <details>
-<summary>🎬 See a multi-turn conversation in action!</summary>
+<summary>🎬 マルチターンの会話を実際に見てみましょう!</summary>
 
-![Multi-Turn Demo](assets/multi-turn-demo.gif)
+![マルチターンデモ](assets/multi-turn-demo.gif)
 
-*Demo output varies. Your model, tools, and responses will differ from what's shown here.*
+*デモ出力は異なります。実際のモデル、ツール、および応答は、ここに示されているものとは異なります。*
 
 </details>
 
-### Example 3: Multi-File Refactoring
+### 例 3: 複数ファイルのリファクタリング
 
 ```bash
 copilot
@@ -283,13 +283,13 @@ copilot
 
 ---
 
-## Session Management
+## セッション管理
 
-Sessions are automatically saved as you work. You can resume previous sessions to continue where you left off.
+セッションは作業中に自動保存されます。以前のセッションを再開して、中断したところから続けられます。
 
-### Sessions Auto-Save
+### セッションの自動保存
 
-Every conversation is automatically saved. Just exit normally:
+すべての会話は自動的に保存されます。普通に終了してください:
 
 ```bash
 copilot
@@ -301,14 +301,14 @@ copilot
 > /exit
 ```
 
-### Resume the Most Recent Session
+### 最新のセッションを再開する
 
 ```bash
 # Continue where you left off
 copilot --continue
 ```
 
-### Resume a Specific Session
+### 特定のセッションを再開する
 
 ```bash
 # Pick from a list of sessions interactively
@@ -324,19 +324,19 @@ copilot --resume=abc123
 copilot --resume="my book app review"
 ```
 
-> 💡 **How do I find a session ID?** You don't need to memorize them. Running `copilot --resume` without an ID shows an interactive list of your previous sessions, their names, IDs, and when they were last active. Just pick the one you want.
+> 💡 **session ID はどうやって見つけますか?** 覚える必要はありません。ID なしで `copilot --resume` を実行すると、過去のセッション（名前、ID、最終アクティブ時刻）の一覧が対話形式で表示されます。そこから選ぶだけです。
 >
-> **What about multiple terminals?** Each terminal window is its own session with its own context. If you have Copilot CLI open in three terminals, that's three separate sessions. Running `--resume` from any terminal lets you browse all of them. The `--continue` flag grabs the session from the current working directory first; if none exists there, it picks the most recently active session.
+> **複数の端末では?** 端末ウィンドウごとに独立した session/context が作られます。Copilot CLI を 3 つの端末で開けば、3 つの別セッションになります。`--resume` はどの端末からでも一覧を参照でき、`--continue` は現在の作業ディレクトリのセッションを優先し、なければ直近でアクティブだったセッションを再開します。
 >
-> **Can I switch sessions without restarting?** Yes. Use the `/resume` slash command from inside an active session:
+> **再起動せずにセッションを切り替えられますか?** はい。アクティブな session 内で `/resume` を使えます。
 > ```
 > > /resume
 > # Shows a list of sessions to switch to
 > ```
 
-### Organize Your Sessions
+### セッションを整理する
 
-Give sessions meaningful names so you can find them later. You can name a session when you start it, or rename it at any time while inside the session:
+後で見つけられるように、sessions に意味のある名前を付けます。 session の起動時に名前を付けることも、session 内でいつでも名前を変更することもできます。
 
 ```bash
 # Name a session right when you start it
@@ -349,13 +349,13 @@ copilot
 # Session renamed for easier identification
 ```
 
-Once a session is named, you can resume it directly by name without browsing through a list:
+session に名前を付けたら、リストを参照せずに名前で直接再開できます。
 
 ```bash
 copilot --resume=book-app-review
 ```
 
-To clean up sessions you no longer need, use `/session delete` from inside a session:
+不要になった sessions をクリーンアップするには、session 内から `/session delete` を使用します。
 
 ```bash
 copilot
@@ -365,9 +365,9 @@ copilot
 > /session delete-all        # Deletes all sessions (use with care!)
 ```
 
-### Persistent Memory Across Sessions
+### セッション間での永続的なメモリ
 
-Sessions save your conversation history, but **memory** goes one step further and lets Copilot CLI remember preferences and facts *across all sessions*, not just within a single one.
+セッションは会話履歴を保存しますが、**メモリ**はさらに一歩進んで、Copilot CLI が単一の会話内だけでなく、*すべての sessions* にわたって設定と事実を記憶できるようにします。
 
 ```bash
 copilot
@@ -382,13 +382,13 @@ copilot
 # Disables memory (useful if you prefer a fresh slate each time)
 ```
 
-For example, if you tell Copilot CLI "I always prefer pytest for Python testing", it can remember that preference and apply it automatically in future sessions. All without you having to repeat it.
+たとえば、Copilot CLI に「Python のテストではいつも pytest を使いたい」と伝えると、その好みを記憶し、今後のセッションで自動的に反映してくれます。毎回伝え直す必要はありません。
 
-> 💡 **Memory vs. Sessions**: Sessions save conversation history so you can resume a specific task. Memory saves reusable repository facts and user preferences that Copilot can apply in future work. Think of sessions as task notebooks, and memory as reusable context Copilot can carry forward.
+> 💡 **メモリとセッション**: セッションでは会話履歴が保存されるため、特定のタスクを再開できます。メモリには、Copilot が将来の作業に適用できる再利用可能なリポジトリ ファクトとユーザー設定が保存されます。 sessions はタスク ノートブック、メモリは Copilot が引き継ぐことができる再利用可能な context と考えてください。
 
-### Check and Manage Context
+### コンテキストの確認と管理
 
-As you add files and conversation, Copilot CLI's [context window](../GLOSSARY.md#context-window) fills up. Several commands are available to help you stay in control:
+ファイルや会話を追加すると、Copilot CLI の [context ウィンドウ](../GLOSSARY.md#context-window) がいっぱいになります。制御を維持するために役立ついくつかのコマンドが利用可能です。
 
 ```bash
 copilot
@@ -406,19 +406,19 @@ Context usage: 62k/200k tokens (31%)
 # Opens a timeline picker allowing you to roll back to an earlier point in your conversation
 ```
 
-> 💡 **When to use `/clear` or `/new`**: If you've been reviewing books.py and want to switch to discussing utils.py, run /new first (or /clear if you don't need the session history). Otherwise stale context from the old topic may confuse responses.
+> 💡 **`/clear` または `/new`** を使用する場合: Books.py をレビューしていて、utils.py の議論に切り替えたい場合は、最初に /new (または session 履歴が必要ない場合は /clear) を実行します。そうしないと、古いトピックの古い context が応答を混乱させる可能性があります。
 
-> 💡 **Made a mistake or want to try a different approach?** Use `/rewind` (or press Esc twice) to open a **timeline picker** that lets you roll back to any earlier point in your conversation, not just the most recent one. This is useful when you went down the wrong path and want to backtrack without starting over entirely.
+> 💡 **間違いを犯した場合、または別のアプローチを試したい場合は、** `/rewind` を使用して (または Esc を 2 回押して) **タイムライン ピッカー**を開き、会話の最新の時点だけでなく、以前の時点にロールバックできます。これは、間違った道をたどり、完全にやり直すことなく元に戻りたい場合に便利です。
 
 ---
 
-### Pick Up Where You Left Off
+### 中断したところから再開
 
 <img src="assets/session-persistence-timeline.png" alt="Timeline showing how GitHub Copilot CLI sessions persist across days - start on Monday, resume on Wednesday with full context restored" width="800"/>
 
-*Sessions auto-save when you exit. Resume days later with full context: files, issues, and progress all remembered.*
+*セッションは終了時に自動保存されます。数日後に完全な context で再開: ファイル、問題、進行状況はすべて記憶されています。*
 
-Imagine this workflow across multiple days:
+複数日に渡るこのワークフローを想像してください。
 
 ```bash
 # Monday: Start book app review with a name right from the beginning
@@ -457,47 +457,47 @@ Issue #1 (duplicate functions) was fixed on Monday.
 > Let's tackle issue #2 next
 ```
 
-**What makes this powerful**: Days later, Copilot CLI remembers:
-- The exact file you were working on
-- The numbered list of issues
-- Which ones you've already addressed
-- The context of your conversation
+**これが強力な理由**: 数日後、Copilot CLI は次のことを思い出します。
+- 作業していた正確なファイル
+- 問題の番号付きリスト
+- すでに対処したものはどれですか
+- あなたの会話のcontext
 
-No re-explaining. No re-reading files. Just continue working.
-
----
-
-**🎉 You now know the essentials!** The `@` syntax, session management (`--name`/`--continue`/`--resume`/`/rename`), and context commands (`/context`/`/clear`) are enough to be highly productive. Everything below is optional. Return to it when you're ready.
+再説明はありません。ファイルの再読み込みはありません。そのまま作業を続けてください。
 
 ---
 
-# Optional: Going Deeper
+**🎉 これで基本事項がわかりました!** `@` 構文、session 管理 (`--name`/`--continue`/`--resume`/`/rename`)、および context コマンド (`/context`/`/clear`) だけで生産性を高めるのに十分です。以下はすべてオプションです。準備ができたら戻ってください。
+
+---
+
+# オプション: さらに深く掘り下げる
 
 <img src="assets/optional-going-deeper.png" alt="Abstract crystal cave in blue and purple tones representing deeper exploration of context concepts" width="800"/>
 
-These topics build on the essentials above. **Pick what interests you, or skip ahead to [Practice](#practice).**
+これらは基本編を土台にした発展トピックです。**興味のあるものだけ読むか、[Practice](#practice) に進んでください。**
 
-| I want to learn about... | Jump to |
+|について学びたいのですが...|にジャンプ|
 |---|---|
-| Wildcard patterns and advanced session commands | [Additional @ Patterns & Session Commands](#additional-patterns) |
-| Building on context across multiple prompts | [Context-Aware Conversations](#context-aware-conversations) |
-| Token limits and `/compact` | [Understanding Context Windows](#understanding-context-windows) |
-| How to pick the right files to reference | [Choosing What to Reference](#choosing-what-to-reference) |
-| Analyzing screenshots and mockups | [Working with Images](#working-with-images) |
+|ワイルドカード パターンと高度な session コマンド|[追加の @ パターンとセッション コマンド](#additional-patterns)|
+|複数のプロンプトにわたる context に基づく構築|[コンテキストを意識した会話](#context-aware-conversations)|
+|トークン制限と`/compact`|[コンテキスト ウィンドウについて](#understanding-context-windows)|
+|参照する適切なファイルを選択する方法|[参照する内容の選択](#choosing-what-to-reference)|
+|スクリーンショットとモックアップの分析|[画像の操作](#working-with-images)|
 
 <details>
-<summary><strong>Additional @ Patterns & Session Commands</strong></summary>
+<summary><strong>追加の @ パターンとセッション コマンド</strong></summary>
 <a id="additional-patterns"></a>
 
-### Additional @ Patterns
+### 追加の @ パターン
 
-For power users, Copilot CLI supports wildcard patterns and image references:
+パワー ユーザー向けに、Copilot CLI はワイルドカード パターンと画像参照をサポートしています。
 
-| Pattern | What It Does |
+|パターン|何をするのか|
 |---------|--------------|
-| `@folder/*.py` | All .py files in folder |
-| `@**/test_*.py` | Recursive wildcard: find all test files anywhere |
-| `@image.png` | Image file for UI review |
+|`@folder/*.py`|フォルダー内のすべての .py ファイル|
+|`@**/test_*.py`|再帰的ワイルドカード: どこにでもあるすべてのテスト ファイルを検索します。|
+|`@image.png`|UI レビュー用の画像ファイル|
 
 ```bash
 copilot
@@ -505,7 +505,7 @@ copilot
 > Find all TODO comments in @samples/book-app-project/**/*.py
 ```
 
-### View Session Info
+### セッション情報の表示
 
 ```bash
 copilot
@@ -517,7 +517,7 @@ copilot
 # Shows session metrics and statistics
 ```
 
-### Share Your Session
+### セッションを共有する
 
 ```bash
 copilot
@@ -536,14 +536,14 @@ copilot
 </details>
 
 <details>
-<summary><strong>Context-Aware Conversations</strong></summary>
+<summary><strong>コンテキストを意識した会話</strong></summary>
 <a id="context-aware-conversations"></a>
 
-### Context-Aware Conversations
+### コンテキストを意識した会話
 
-The magic happens when you have multi-turn conversations that build on each other.
+魔法は、複数ターンの会話を重ねてお互いを構築するときに起こります。
 
-#### Example: Progressive Enhancement
+#### 例: プログレッシブエンハンスメント
 
 ```bash
 copilot
@@ -571,25 +571,25 @@ Copilot CLI: "Based on the class with types and error handling..."
 [Generates comprehensive tests]
 ```
 
-Notice how each prompt builds on the previous work. This is the power of context.
+各プロンプトが以前の作業に基づいてどのように構築されているかに注目してください。これがcontextの力です。
 
 </details>
 
 <details>
-<summary><strong>Understanding Context Windows</strong></summary>
+<summary><strong>コンテキスト ウィンドウについて</strong></summary>
 <a id="understanding-context-windows"></a>
 
 ### Understanding Context Windows
 
-You already know `/context` and `/clear` from the essentials. Here's the deeper picture of how context windows work.
+`/context` と `/clear` については、すでに基本事項を理解しています。 context ウィンドウがどのように機能するかを詳しく説明します。
 
-Every AI has a "context window," which is the amount of text it can consider at once.
+すべての AI には「context ウィンドウ」があり、これは一度に検討できるテキストの量です。
 
 <img src="assets/context-window-visualization.png" alt="Context Window Visualization" width="800"/>
 
-*The context window is like a desk: it can only hold so much at once. Files, conversation history, and system prompts all take space.*
+*context window は机のようなものです。一度に載せられる量には限りがあります。ファイル、会話履歴、system prompt はすべてその枠を使います。*
 
-#### What Happens at the Limit
+#### 限界で何が起こるか
 
 ```bash
 copilot
@@ -611,9 +611,9 @@ Context usage: 120,000 / 128,000 tokens (94%)
 Context limit reached. Older context will be summarized.
 ```
 
-#### The `/compact` Command
+#### `/compact` コマンド
 
-When your context is getting full but you don't want to lose the conversation, `/compact` summarizes your history to free up tokens:
+context がいっぱいになっても会話を失いたくない場合は、`/compact` が履歴を要約して tokens を解放します。
 
 ```bash
 copilot
@@ -623,7 +623,7 @@ copilot
 # Your key findings and decisions are preserved
 ```
 
-You can also give `/compact` optional focus instructions to shape what gets prioritized in the summary:
+また、`/compact` にオプションのフォーカス指示を与えて、要約内で何を優先するかを決定することもできます。
 
 ```bash
 copilot
@@ -632,70 +632,70 @@ copilot
 # Summarizes history, keeping bug list and decisions prominent
 ```
 
-> 💡 **When to use focus instructions**: If your conversation covered many topics, focus instructions help `/compact` retain the parts most relevant to your next steps so you don't lose the thread.
+> 💡 **フォーカス指示を使用する場合**: 会話で多くのトピックが取り上げられている場合、フォーカス指示を使用すると、`/compact` が次のステップに最も関連する部分を保持できるため、スレッドを見失うことがなくなります。
 
-#### Context Efficiency Tips
+#### コンテキスト効率のヒント
 
-| Situation | Action | Why |
+|状況|アクション|なぜ|
 |-----------|--------|-----|
-| Starting new topic | `/clear` | Removes irrelevant context |
-| Went down wrong path | `/rewind` | Roll back to any earlier point |
-| Long conversation | `/compact` | Summarizes history, frees tokens |
-| Need specific file | `@file.py` not `@folder/` | Loads only what you need |
-| Hitting limits | `/new` or `/clear` | Fresh context |
-| Multiple topics | Use `/rename` per topic | Easy to resume right session |
+|新しいトピックを始める|`/clear`|無関係なcontextを削除します|
+|間違った道を進んだ|`/rewind`|以前の時点にロールバックする|
+|長い会話|`/compact`|履歴を要約し、tokens を解放します|
+|特定のファイルが必要です|`@folder/` ではなく `@file.py`|必要なものだけをロードします|
+|限界に達する|`/new` または `/clear`|新鮮なcontext|
+|複数のトピック|トピックごとに `/rename` を使用する|再開は簡単です session|
 
-#### Best Practices for Large Codebases
+#### 大規模なコードベースのベスト プラクティス
 
-1. **Be specific**: `@samples/book-app-project/books.py` instead of `@samples/book-app-project/`
-2. **Clear context between topics**: Use `/new` or `/clear` when switching focus
-3. **Use `/compact`**: Summarize conversation to free up context
-4. **Use multiple sessions**: One session per feature or topic
+1. **具体的に指定してください**: `@samples/book-app-project/` ではなく `@samples/book-app-project/books.py`
+2. **トピック間で context をクリア**: フォーカスを切り替えるときは `/new` または `/clear` を使用します
+3. **`/compact`** を使う: 会話履歴を要約して context を空ける
+4. **複数の sessions を使用する**: 機能またはトピックごとに 1 つの session を使用します
 
 </details>
 
 <details>
-<summary><strong>Choosing What to Reference</strong></summary>
+<summary><strong>何を参照するかを選択する</strong></summary>
 <a id="choosing-what-to-reference"></a>
 
-### Choosing What to Reference
+### 何を参照するかを選択する
 
-Not all files are equal when it comes to context. Here's how to choose wisely:
+context に関しては、すべてのファイルが同じというわけではありません。賢明に選択する方法は次のとおりです。
 
-#### File Size Considerations
+#### ファイルサイズの考慮事項
 
-| File Size | Approximate [Tokens](../GLOSSARY.md#token) | Strategy |
+|ファイルサイズ|おおよその[トークン](../GLOSSARY.md#token)|戦略|
 |-----------|-------------------|----------|
-| Small (<100 lines) | ~500-1,500 tokens | Reference freely |
-| Medium (100-500 lines) | ~1,500-7,500 tokens | Reference specific files |
-| Large (500+ lines) | 7,500+ tokens | Be selective, use specific files |
-| Very Large (1000+ lines) | 15,000+ tokens | Consider splitting or targeting sections |
+|小規模 (100 行未満)|~500～1,500 tokens|ご自由に参照してください|
+|中 (100 ～ 500 行)|~1,500～7,500 tokens|特定のファイルを参照する|
+|大規模 (500 行以上)|7,500+ tokens|選択して特定のファイルを使用する|
+|非常に大きい (1000 行以上)|15,000+ tokens|セクションの分割または対象を絞り込むことを検討する|
 
-**Concrete examples:**
-- The book app's 4 Python files combined ≈ 2,000-3,000 tokens
-- A typical Python module (200 lines) ≈ 3,000 tokens
-- A Flask API file (400 lines) ≈ 6,000 tokens
-- Your package.json ≈ 200-500 tokens
-- A short prompt + response ≈ 500-1,500 tokens
+**具体的な例:**
+- ブック アプリの 4 Python ファイルを合計すると、およそ 2,000 ～ 3,000 tokens
+- 一般的な Python モジュール (200 行) ≈ 3,000 tokens
+- Flask API ファイル (400 行) ≈ 6,000 tokens
+- package.json ≈ 200-500 tokens
+- 短いプロンプト + 応答 ≈ 500-1,500 tokens
 
-> 💡 **Quick estimate for code:** Multiply lines of code by ~15 to get approximate tokens. Keep in mind this is only an estimate.
+> 💡 **コードの簡単な見積もり:** コード行を ~15 倍して、およそ tokens を取得します。これは単なる推定値であることに注意してください。
 
-#### What to Include vs. Exclude
+#### 含めるものと除外するもの
 
-**High value** (include these):
-- Entry points (`book_app.py`, `main.py`, `app.py`)
-- The specific files you're asking about
-- Files directly imported by your target file
-- Configuration files (`requirements.txt`, `pyproject.toml`)
-- Data models or dataclasses
+**高価値** (以下を含む):
+- エントリ ポイント (`book_app.py`、`main.py`、`app.py`)
+- 質問している特定のファイル
+- ターゲットファイルによって直接インポートされたファイル
+- 構成ファイル (`requirements.txt`、`pyproject.toml`)
+- データモデルまたはデータクラス
 
-**Lower value** (consider excluding):
-- Generated files (compiled output, bundled assets)
-- Node modules or vendor directories
-- Large data files or fixtures
-- Files unrelated to your question
+**下限値** (除外することを検討してください):
+- 生成されたファイル (コンパイルされた出力、バンドルされたアセット)
+- ノードモジュールまたはベンダーディレクトリ
+- 大きなデータ ファイルまたはフィクスチャ
+- 質問に関係のないファイル
 
-#### The Specificity Spectrum
+#### 特異性スペクトル
 
 ```
 Less specific ────────────────────────► More specific
@@ -705,17 +705,17 @@ Less specific ──────────────────────
         (uses more context)                      (preserves context)
 ```
 
-**When to go broad** (`@samples/book-app-project/`):
-- Initial codebase exploration
-- Finding patterns across many files
-- Architecture reviews
+**広範囲に展開すべき場合** (`@samples/book-app-project/`):
+- 初期のコードベースの探索
+- 多くのファイルからパターンを見つける
+- アーキテクチャのレビュー
 
-**When to go specific** (`@samples/book-app-project/books.py`):
-- Debugging a particular issue
-- Code review of a specific file
-- Asking about a single function
+**具体的なタイミング** (`@samples/book-app-project/books.py`):
+- 特定の問題のデバッグ
+- 特定のファイルのコードレビュー
+- 単一の機能について質問する
 
-#### Practical Example: Staged Context Loading
+#### 実践例: 段階的なコンテキストの読み込み
 
 ```bash
 copilot
@@ -733,17 +733,17 @@ copilot
 > @samples/book-app-project/book_app.py @samples/book-app-project/books.py How does the CLI use the BookCollection?
 ```
 
-This staged approach keeps context focused and efficient.
+この段階的なアプローチにより、context は集中力と効率性を維持できます。
 
 </details>
 
 <details>
-<summary><strong>Working with Images</strong></summary>
+<summary><strong>画像の操作</strong></summary>
 <a id="working-with-images"></a>
 
-### Working with Images
+### 画像の操作
 
-You can include images in your conversations using the `@` syntax, or simply **paste from your clipboard** (Cmd+V / Ctrl+V). Copilot CLI can analyze screenshots, mockups, and diagrams to help with UI debugging, design implementation, and error analysis.
+`@` 構文を使用して会話に画像を含めることも、**クリップボードから貼り付ける** (Cmd+V / Ctrl+V) こともできます。 Copilot CLI は、スクリーンショット、モックアップ、図を分析して、UI デバッグ、設計実装、エラー分析に役立てることができます。
 
 ```bash
 copilot
@@ -753,25 +753,26 @@ copilot
 > @assets/mockup.png Write the HTML and CSS to match this design. Place it in a new file called index.html and put the CSS in styles.css.
 ```
 
-> 📖 **Learn more**: See [Additional Context Features](../appendices/additional-context.md#working-with-images) for supported formats, practical use cases, and tips for combining images with code.
+> 📖 **詳細**: サポートされている形式、実用的な使用例、画像とコードを組み合わせるヒントについては、[追加のコンテキスト機能](../appendices/additional-context.md#working-with-images) を参照してください。
 
 </details>
 
 ---
 
+<a id="practice"></a>
 # Practice
 
 <img src="../assets/practice.png" alt="Warm desk setup with monitor showing code, lamp, coffee cup, and headphones ready for hands-on practice" width="800"/>
 
-Time to apply your context and session management skills.
+ここまで学んだ context と session 管理のスキルを実際に使ってみましょう。
 
 ---
 
-## ▶️ Try It Yourself
+## ▶️ 自分で試してみる
 
-### Full Project Review
+### プロジェクト全体のレビュー
 
-The course includes sample files you can review directly. Start copilot and run the prompt shown next:
+このコースには、そのまま試せるサンプルファイルが含まれています。copilot を起動して、次のプロンプトを実行してください。
 
 ```bash
 copilot
@@ -784,9 +785,9 @@ copilot
 # - Inconsistent error handling
 ```
 
-> 💡 **Want to try with your own files?** Create a small Python project (`mkdir -p my-project/src`), add some .py files, then use `@my-project/src/` to review them. You can ask copilot to create sample code for you if you'd like!
+> 💡 **独自のファイルで試してみますか?** 小さな Python プロジェクト (`mkdir -p my-project/src`) を作成し、いくつかの .py ファイルを追加して、`@my-project/src/` を使用してそれらを確認します。必要に応じて、copilot にサンプル コードの作成を依頼できます。
 
-### Session Workflow
+### セッションのワークフロー
 
 ```bash
 copilot
@@ -808,45 +809,45 @@ copilot --continue
 
 ---
 
-After completing the demos, try these variations:
+デモが完了したら、次のバリエーションを試してください。
 
-1. **Cross-File Challenge**: Analyze how book_app.py and books.py work together:
+1. **クロスファイル チャレンジ**: book_app.py とbooks.py がどのように連携するかを分析します。
    ```bash
    copilot
    > @samples/book-app-project/book_app.py @samples/book-app-project/books.py
    > What's the relationship between these files? Are there any code smells?
    ```
 
-2. **Session Challenge**: Start a session, name it with `/rename my-first-session`, work on something, exit with `/exit`, then run `copilot --continue`. Does it remember what you were doing?
+2. **セッション チャレンジ**: session を開始し、`/rename my-first-session` という名前を付けて、何か作業し、`/exit` で終了して、`copilot --continue` を実行します。あなたが何をしていたかを覚えていますか？
 
-3. **Context Challenge**: Run `/context` mid-session. How many tokens are you using? Try `/compact` and check again. (See [Understanding Context Windows](#understanding-context-windows) in Going Deeper for more on `/compact`.)
+3. **コンテキスト チャレンジ**: セッションの途中で `/context` を実行し、tokens の使用量を確認します。次に `/compact` を試し、もう一度確認してください。（`/compact` の詳細は「Going Deeper」の [Understanding Context Windows](#understanding-context-windows) を参照）
 
-**Self-Check**: You understand context when you can explain why `@folder/` is more powerful than opening each file individually.
+**セルフチェック**: `@folder/` が各ファイルを個別に開くより強力である理由を説明できれば、context を理解できます。
 
 ---
 
-## 📝 Assignment
+## 📝 課題
 
-### Main Challenge: Trace the Data Flow
+### 主な課題: データ フローのトレース
 
-The hands-on examples focused on code quality reviews and input validation. Now practice the same context skills on a different task, tracing how data moves through the app:
+実践的な例では、コード品質のレビューと入力検証に焦点を当てました。次に、別のタスクで同じ context スキルを練習し、アプリ内でデータがどのように移動するかを追跡します。
 
-1. Start an interactive session: `copilot`
-2. Reference `books.py` and `book_app.py` together:
-   `@samples/book-app-project/books.py @samples/book-app-project/book_app.py Trace how a book goes from user input to being saved in data.json. What functions are involved at each step?`
-3. Bring in the data file for additional context:
-   `@samples/book-app-project/data.json What happens if this JSON file is missing or corrupted? Which functions would fail?`
-4. Ask for a cross-file improvement:
-   `@samples/book-app-project/books.py @samples/book-app-project/utils.py Suggest a consistent error-handling strategy that works across both files.`
-5. Rename the session: `/rename data-flow-analysis`
-6. Exit with `/exit`, then resume with `copilot --continue` and ask a follow-up question about the data flow
+1. インタラクティブな session を開始します: `copilot`
+2. `books.py` と `book_app.py` を一緒に参照します。
+`@samples/book-app-project/books.py @samples/book-app-project/book_app.py Trace how a book goes from user input to being saved in data.json. What functions are involved at each step?`
+3. 追加の context のデータ ファイルを取り込みます。
+`@samples/book-app-project/data.json What happens if this JSON file is missing or corrupted? Which functions would fail?`
+4. ファイル間の改善を要求します。
+`@samples/book-app-project/books.py @samples/book-app-project/utils.py Suggest a consistent error-handling strategy that works across both files.`
+5. session の名前を `/rename data-flow-analysis` に変更します。
+6. `/exit` で終了し、`copilot --continue` で再開し、データ フローに関するフォローアップの質問をします。
 
-**Success criteria**: You can trace data across multiple files, resume a named session, and get cross-file suggestions.
+**成功基準**: 複数のファイルにわたってデータを追跡し、名前付き session を再開し、ファイル間の提案を取得できます。
 
 <details>
-<summary>💡 Hints (click to expand)</summary>
+<summary>💡 ヒント (クリックして展開)</summary>
 
-**Getting started:**
+**はじめる：**
 ```bash
 cd /path/to/copilot-cli-for-beginners
 copilot
@@ -856,41 +857,41 @@ copilot
 > /exit
 ```
 
-Then resume with: `copilot --continue`
+次に、`copilot --continue` で再開します。
 
-**Useful commands:**
-- `@file.py` - Reference a single file
-- `@folder/` - Reference all files in a folder (note the trailing `/`)
-- `/context` - Check how much context you're using
-- `/rename <name>` - Name your session for easy resuming
+**便利なコマンド:**
+- `@file.py` - 単一のファイルを参照する
+- `@folder/` - フォルダー内のすべてのファイルを参照します (末尾の `/` に注意してください)
+- `/context` - context の使用量を確認します
+- `/rename <name>` - 簡単に再開できるよう、session という名前を付けます
 
 </details>
 
-### Bonus Challenge: Context Limits
+### ボーナスチャレンジ: コンテキストの制限
 
-1. Reference all the book app files at once with `@samples/book-app-project/`
-2. Ask several detailed questions about different files (`books.py`, `utils.py`, `book_app.py`, `data.json`)
-3. Run `/context` to see usage. How quickly does it fill up?
-4. Practice using `/compact` to reclaim space, then continue the conversation
-5. Try being more specific with file references (e.g., `@samples/book-app-project/books.py` instead of the whole folder) and see how it affects context usage
+1. `@samples/book-app-project/` を使用して、すべてのブック アプリ ファイルを一度に参照します
+2. さまざまなファイル (`books.py`、`utils.py`、`book_app.py`、`data.json`) についていくつかの詳細な質問をします。
+3. `/context` を実行して使用状況を確認します。どれくらいですぐに埋まってしまいますか？
+4. `/compact` を使用してスペースを取り戻す練習をしてから、会話を続けてください
+5. ファイル参照をより具体的にして (フォルダー全体ではなく `@samples/book-app-project/books.py` など)、それが context の使用にどのような影響を与えるかを確認してください。
 
 ---
 
 <details>
-<summary>🔧 <strong>Common Mistakes & Troubleshooting</strong> (click to expand)</summary>
+<summary>🔧 <strong>よくある間違いとトラブルシューティング</strong> (クリックして展開)</summary>
 
-### Common Mistakes
+### よくある間違い
 
-| Mistake | What Happens | Fix |
+|間違い|起きること|対処法|
 |---------|--------------|-----|
-| Forgetting `@` before filenames | Copilot CLI treats "books.py" as plain text | Use `@samples/book-app-project/books.py` to reference files |
-| Expecting sessions to persist automatically | Starting `copilot` fresh loses all previous context | Use `--continue` (last session) or `--resume` (pick a session) |
-| Referencing files outside current directory | "Permission denied" or "File not found" errors | Use `/add-dir /path/to/directory` to grant access |
-| Not using `/clear` when switching topics | Old context confuses responses about the new topic | Run `/clear` before starting a different task |
+|ファイル名の前の`@`を忘れる|Copilot CLI は「books.py」をプレーンテキストとして扱います|ファイルを参照するには `@samples/book-app-project/books.py` を使用してください|
+|sessions が自動的に永続化されることを期待しています|`copilot` を新しく開始すると、以前の context はすべて失われます|`--continue` (最後の session) または `--resume` (session を選択) を使用してください|
+|現在のディレクトリ以外のファイルを参照する|「許可が拒否されました」または「ファイルが見つかりません」エラー|`/add-dir /path/to/directory` を使用してアクセスを許可します|
+|トピックを切り替えるときに `/clear` を使用しない|古い context は新しいトピックに関する回答を混乱させます|別のタスクを開始する前に `/clear` を実行してください|
 
-### Troubleshooting
+### トラブルシューティング
 
-**"File not found" errors** - Make sure you're in the correct directory:
+**「ファイルが見つかりません」エラー** - 正しいディレクトリにいることを確認してください。
 
 ```bash
 pwd  # Check current directory
@@ -902,7 +903,7 @@ copilot
 > Review @samples/book-app-project/books.py
 ```
 
-**"Permission denied"** - Add the directory to your allowed list:
+**「許可が拒否されました」** - ディレクトリを許可リストに追加します。
 
 ```bash
 copilot --add-dir /path/to/directory
@@ -911,45 +912,45 @@ copilot --add-dir /path/to/directory
 > /add-dir /path/to/directory
 ```
 
-**Context fills up too quickly**:
-- Be more specific with file references
-- Use `/clear` between different topics
-- Split work across multiple sessions
+**コンテキストがすぐに埋まってしまう**:
+- ファイル参照をより具体的にする
+- 異なるトピック間で `/clear` を使用する
+- 複数のsessionsに作業を分割する
 
 </details>
 
 ---
 
-# Summary
+# まとめ
 
-## 🔑 Key Takeaways
+## 🔑 重要なポイント
 
-1. **`@` syntax** gives Copilot CLI context about files, directories, and images
-2. **Multi-turn conversations** build on each other as context accumulates
-3. **Sessions auto-save**: name them at startup with `--name`, resume by name with `--resume=<name>`, or use `--continue` to pick up the most recent session
-4. **Context windows** have limits: manage them with `/clear`, `/compact`, `/context`, `/new`, and `/rewind`. Use `/compact focus on <topic>` to shape what gets kept in the summary
-5. **Persistent memory** (`/memory`) lets Copilot CLI remember preferences and facts across *all* sessions — not just the current one
-6. **Permission flags** (`--add-dir`, `--allow-all`) control multi-directory access. Use them wisely!
-7. **Image references** (`@screenshot.png`) help debug UI issues visually
+1. **`@` 構文** は、ファイル、ディレクトリ、およびイメージについて Copilot CLI context を提供します
+2. **複数ターンの会話**: context が蓄積されるほど精度が上がる
+3. **セッションの自動保存**: 起動時に `--name` と名前を付けるか、`--resume=<name>` と名前で再開するか、`--continue` を使用して最新の session を選択します。
+4. **コンテキスト ウィンドウ**には制限があります。`/clear`、`/compact`、`/context`、`/new`、`/rewind` を使用して管理します。 `/compact focus on <topic>` を使用して、概要に保持する内容を形成します
+5. **永続的なメモリ** (`/memory`) により、Copilot CLI は現在のものだけでなく、*すべて* sessions の設定と事実を記憶できます。
+6. **許可フラグ** (`--add-dir`、`--allow-all`) は、マルチディレクトリ アクセスを制御します。賢く利用しましょう！
+7. **画像参照** (`@screenshot.png`): UI の問題を視覚的にデバッグしやすくなる
 
-> 📚 **Official Documentation**: [Use Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli/use-copilot-cli) for the complete reference on context, sessions, and working with files.
+> 📚 **公式ドキュメント**: context、sessions、およびファイルの操作に関する完全なリファレンスについては、[Copilot CLI を使用してください](https://docs.github.com/copilot/how-tos/copilot-cli/use-copilot-cli)。
 
-> 📋 **Quick Reference**: See the [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/cli-command-reference) for a complete list of commands and shortcuts.
-
----
-
-## ➡️ What's Next
-
-Now that you can give Copilot CLI context, let's put it to work on real development tasks. The context techniques you just learned (file references, cross-file analysis, and session management) are the foundation for the powerful workflows in the next chapter.
-
-In **[Chapter 03: Development Workflows](../03-development-workflows/README.md)**, you'll learn:
-
-- Code review workflows
-- Refactoring patterns
-- Debugging assistance
-- Test generation
-- Git integration
+> 📋 **クイック リファレンス**: コマンドとショートカットの完全なリストについては、[GitHub Copilot CLI コマンド リファレンス](https://docs.github.com/en/copilot/reference/cli-command-reference) を参照してください。
 
 ---
 
-**[← Back to Chapter 01](../01-setup-and-first-steps/README.md)** | **[Continue to Chapter 03 →](../03-development-workflows/README.md)**
+## ➡️ 次は何ですか
+
+Copilot CLI context を指定できるようになったので、実際の開発タスクで実行してみましょう。学んだばかりの context テクニック (ファイル参照、ファイル間分析、および session 管理) は、次の章の強力なワークフローの基礎となります。
+
+**[第 3 章: 開発ワークフロー](../03-development-workflows/README.md)** では、次のことを学習します。
+
+- コードレビューのワークフロー
+- リファクタリングパターン
+- デバッグ支援
+- テストの生成
+- Gitの統合
+
+---
+
+**[← 第 01 章に戻る](../01-setup-and-first-steps/README.md)** | **[第03章へ続く→](../03-development-workflows/README.md)**

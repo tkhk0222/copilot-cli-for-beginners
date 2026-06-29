@@ -632,10 +632,10 @@ remote session の詳細は、[Copilot CLI docs](https://docs.github.com/copilot
 
 **試せる prompt 例:**
 ```bash
-> @samples/book-app-project/utils.py What does each function in this file do?
-> Add validation to get_user_choice() so it handles empty input and non-numeric entries
-> What happens if get_book_details() receives an empty string for the title? Add guards for that.
-> Add a comprehensive docstring to get_book_details() with parameter descriptions and return values
+> @samples/book-app-project/utils.py ファイル内の各関数が何をするのか説明してください
+> get_user_choice() 関数にバリデーションを追加し、何も入力されなかった場合や数値以外が入力された場合でも適切に処理できるようにしてください。
+> get_book_details() 関数でタイトルが空文字列だった場合の挙動を確認し、そのような入力を受け付けないようにガード処理を追加してください。
+> get_book_details() 関数に、処理内容・引数・戻り値を詳しく説明した docstring を追加してください。
 ```
 
 **よくあるつまずき:**
